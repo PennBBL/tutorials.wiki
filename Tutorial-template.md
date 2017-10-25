@@ -1,3 +1,4 @@
+This wiki provides a template for key elements which should be present for all tutorials. 
 
 ## Key elements of a tutorial wiki:
 
