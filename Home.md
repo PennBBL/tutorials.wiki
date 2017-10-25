@@ -1,0 +1,1 @@
+Many practices in the lab are used across projects, but documented poorly.  The purpose of this repo is to provide simple, transparent documentation for many of the most common procedures we use when preparing, analyzing, and visualizing imaging data.  This wiki provides a template for key elements which should be present for all tutorials.  
