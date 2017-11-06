@@ -9,8 +9,7 @@
 
 ##  Goal
 
-The Voxel Wrappers are a standardized way of performing statistical analysis, which are useful because they allow for better 
-documentation and reproducibility.
+The Voxel Wrappers are a standardized way of performing statistical analysis:
 
 
 ## Required Input
