@@ -17,7 +17,7 @@ documentation and reproducibility. By using this wrapper you can have a record o
 
 All of the data that will be analyzed should be inputed into the wrapper, consisting of two separate files:
 
-1.  **CSV file:**`/data/joy/BBL/tutorials/exampleData/roiWrapper/n20_jlfAntsCTIntersectionCT_20171108.csv`
+1. **CSV file:** `/data/joy/BBL/tutorials/exampleData/roiWrapper/n20_jlfAntsCTIntersectionCT_20171108.csv`
 
 The variables in this CSV file will be encrypted as the response variables, and should contain only the neuroimaging data that consists of regional values (GMD/CT/VOL).
 
@@ -45,9 +45,12 @@ Troubleshooting: When inputing the formula for the analysis, do not include the 
 
 If everything in the first two steps goes correctly then you should not have to edit this wrapper.
 
+**Example Call in roiWrapperCall.sh:** `Rscript /data/joy/BBL/tutorials/code/roiWrapper/gamROI.R -c $subjDataName -o $OutDirRoot -p ${input} -i $inclusionName -u $subjID -f $covsFormula -a $pAdjustMethod -r $residualMap -n 5`
+
+
 ## Output 
 
 A CSV file will be output from the wrapper, and will contain the t-values, uncorrected p-values, and corrected p-values for each predictor included in the model. Note, only 19 subjects were included in this analysis as 1 one excluded from the quality assurance T1exclude variable.
 
-Output: `/home/rjirsaraie/Testing/roiWrapper/n19_rds_n20_Demo+ARI+QA_20171108_inclusion_T1exclude_ROI_n20_jlfAntsCTIntersectionCT_20171108/gam_formula_sageatscank4_ari_total_ManualRating_sex_coefficients.csv`
+**Results:** `/home/rjirsaraie/Testing/roiWrapper/n19_rds_n20_Demo+ARI+QA_20171108_inclusion_T1exclude_ROI_n20_jlfAntsCTIntersectionCT_20171108/gam_formula_sageatscank4_ari_total_ManualRating_sex_coefficients.csv`
 
