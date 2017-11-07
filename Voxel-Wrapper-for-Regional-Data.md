@@ -21,7 +21,7 @@ All of the data that will be analyzed should be inputed into the wrapper, consis
 
 The variables in this CSV file will be encrypted as the response variables, and should contain only the neuroimaging data that consists of regional values (GMD/CT/VOL).
 
-Note: If a single variable is missing more than half of the values then the wrapper will not compute and the output will not be produced. If you encounter this error it is advised that you remove those incomplete variables, which has been done using the following script. (`/data/joy/BBL/projects/jirsaraieStructuralIrrit/scripts/jirsaraieStructuralIrritScripts/JLF/reduceGMD.R`) 
+Note: If a single variable is missing more than half of the values then the wrapper will not compute and the output will not be produced. If you encounter this error it is advised that you remove those incomplete variables, which has been done using the following script. (/data/joy/BBL/projects/jirsaraieStructuralIrrit/scripts/jirsaraieStructuralIrritScripts/JLF/reduceGMD.R) 
 
 2. RDS file: `/data/joy/BBL/tutorials/exampleData/roiWrapper/n118_Demo+ARI+QA_20171103.rds`
 
