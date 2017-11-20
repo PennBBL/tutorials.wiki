@@ -1,8 +1,4 @@
-Author: Lauren Beard
-
-Date: 20 November 2017
-
-Replicator: Graham Baum
+Author: Lauren Beard | Date: 20 November 2017 | Replicator: Graham Baum
 
 ### Goal
 The following tutorial goes through our BBL-specific method of running FreeSurfer vertex-wise analyses. 
