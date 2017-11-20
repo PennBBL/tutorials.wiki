@@ -15,7 +15,13 @@ Input data: Input for this analysis consists of a singular CSV file containing b
 Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n20_fsGLM_demos.csv```
 
 Code: /data/joy/BBL/tutorials/code/fsGLM.
+* Code to run analysis: fsGLM_tutorial.sh
+* Design matrix file (called within analysis code): fsGLM_designMatrix.R
+* Generate screenshots of models: fsGLM_screenshots.sh
 
-Syntax: how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.
+Syntax: 
+1. Create the concatenated input subject data and design files: ```fsGLM_tutorial.sh```
+2. Create screenshots: ```/data/joy/BBL/tutorials/code/tutorials/fsGLM/fsGLM_screenshots.sh``` ```/path/to/model/output``` lowerthresh,upperthresh contrast#
+
 
 Output: simple but comprehensive description of the output, again with examples from the example data. Output generally should not be stored in the tutorials folder. Users should test code in their home or project directory.
