@@ -14,7 +14,7 @@ Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n20_fsG
 
 ### Code
 
-Code location: ```/data/joy/BBL/tutorials/code/fsGLM```
+Code location: ```/data/joy/BBL/tutorials/code/tutorials/fsGLM```
 * Code to run analysis: ```fsGLM_tutorial.sh```
 * Design matrix file (called within analysis code): ```fsGLM_designMatrix.R```
 * Generate screenshots of models: ```fsGLM_screenshots.sh```
@@ -26,4 +26,15 @@ Code location: ```/data/joy/BBL/tutorials/code/fsGLM```
 
 
 ### Output
-simple but comprehensive description of the output, again with examples from the example data. Output generally should not be stored in the tutorials folder. Users should test code in their home or project directory.
+Model output folder:
+```
+C.dat                  cluster.id.p05fdr.asc   cluster.sig.p05fdr.mgh  cnr.mgh    gammavar.mgh
+cluster.id.p01fdr.asc  cluster.id.p05fdr.mgh   cluster.sum.p01fdr.txt  F.mgh      maxvox.dat
+cluster.id.p01fdr.mgh  cluster.sig.p01fdr.mgh  cluster.sum.p05fdr.txt  gamma.mgh  sig.mgh
+```
+
+(detailed description of files can be found here: https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/GroupAnalysis)
+
+Screenshot example:
+
+![](http://www.neuranalysis.com/uploads/3/6/3/9/3639551/1471987919.jpg)
