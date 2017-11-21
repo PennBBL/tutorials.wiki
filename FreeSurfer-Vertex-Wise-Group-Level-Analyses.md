@@ -15,9 +15,9 @@ Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n20_fsG
 ### Code
 
 Code location: ```/data/joy/BBL/tutorials/code/fsGLM```
-* Code to run analysis: fsGLM_tutorial.sh
-* Design matrix file (called within analysis code): fsGLM_designMatrix.R
-* Generate screenshots of models: fsGLM_screenshots.sh
+* Code to run analysis: ```fsGLM_tutorial.sh```
+* Design matrix file (called within analysis code): ```fsGLM_designMatrix.R```
+* Generate screenshots of models: ```fsGLM_screenshots.sh```
 
 ### Syntax 
 
