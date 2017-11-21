@@ -33,8 +33,11 @@ cluster.id.p01fdr.asc  cluster.id.p05fdr.mgh   cluster.sum.p01fdr.txt  F.mgh    
 cluster.id.p01fdr.mgh  cluster.sig.p01fdr.mgh  cluster.sum.p05fdr.txt  gamma.mgh  sig.mgh
 ```
 
-(detailed description of files can be found here: https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/GroupAnalysis)
-
 Screenshot example:
 
 ![](http://www.neuranalysis.com/uploads/3/6/3/9/3639551/1471987919.jpg)
+
+
+### Additional References
+FreeSurfer tutorial: https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/GroupAnalysis
+FreeSurfer PPT: http://ftp.nmr.mgh.harvard.edu/pub/docs/BostonMay2014/freesurfer.groupanalysis.pdf
