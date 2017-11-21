@@ -16,12 +16,13 @@ Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n20_fsG
 
 Code location: ```/data/joy/BBL/tutorials/code/tutorials/fsGLM```
 * Code to run analysis: ```fsGLM_tutorial.sh```
+    * This is the only script that needs to be edited internally. Update the homedir path to your chosen directory.
 * Design matrix file (called within analysis code): ```fsGLM_designMatrix.R```
 * Generate screenshots of models: ```fsGLM_screenshots.sh```
 
-### Syntax 
+### Command Syntax 
 
-1. Create the concatenated input subject data and design files: ```fsGLM_tutorial.sh```
+1. Create the concatenated input subject data and design files: ./```fsGLM_tutorial.sh```
 2. Create screenshots: ```/data/joy/BBL/tutorials/code/tutorials/fsGLM/fsGLM_screenshots.sh``` ```/path/to/model/output``` lowerthresh,upperthresh contrast#
 
 
