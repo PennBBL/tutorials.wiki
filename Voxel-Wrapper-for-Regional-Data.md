@@ -25,23 +25,23 @@ Troubleshooting: If a single variable is missing more than half of the values th
 
 Script: `/data/joy/BBL/projects/jirsaraieStructuralIrrit/scripts/jirsaraieStructuralIrritScripts/JLF/reduceGMD.R` 
 
-2. **RDS file:**`/data/joy/BBL/tutorials/exampleData/roiWrapper/n118_Demo+ARI+QA_20171103.rds`
+2. **RDS file:**`/data/joy/BBL/tutorials/exampleData/roiWrapper/n20_Demo+ARI+QA_20171103.rds`
 
 The variables in this RDS file will comprise of the predictors and should contain all of the data that is not neuroimaging, including the demographics, psychometrics, and quality assurance. To make an RDS file use the following script, which will essentially merge the data into one spreadsheet and define the nominal variables as factors.
 
-Script: `/data/joy/BBL/tutorials/code/roiWrapper/generateRDS_ROIWrapper.R`
+Script: `/data/joy/BBL/tutorials/code/tutorials/roiWrapper/generateRDS_ROIWrapper.R`
 
 ## Example Call
 
 To compute the analysis, use the "roiWrapperCall.sh" which will call the "gamROI.R" wrapper:
 
-1. **roiWrapperCall.sh:** `/data/joy/BBL/tutorials/code/roiWrapper/roiWrapperCall.sh`
+1. **roiWrapperCall.sh:** `/data/joy/BBL/tutorials/code/tutorials/roiWrapper/roiWrapperCall.sh`
 
 Inside this script you must specify the path to the input files, output director, formula for analysis, subject to exclude based on a binary variable (T1exclude), and other options for analysis.
 
 Troubleshooting: When inputing the formula for the analysis, do not include the method option as this will be automatically defined in the gamROI.R wrapper (method="REML"). Doing so will result in the output not being computed. 
 
-2. **gamROI.R:** `/data/joy/BBL/tutorials/code/roiWrapper/gamROI.R`
+2. **gamROI.R:** `/data/joy/BBL/tutorials/code/tutorials/roiWrapper/gamROI.R`
 
 If everything in the first two steps goes correctly then you should not have to edit this wrapper.
 
