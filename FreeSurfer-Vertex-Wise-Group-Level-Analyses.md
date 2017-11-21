@@ -10,7 +10,7 @@ The notation we use here is y=X*beta, where y is the vector observed data (e.g.,
 ### Input data
 Input for this analysis consists of a singular CSV file containing bblid and the variables to be included in the linear model.
 
-Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n20_fsGLM_demos.csv```
+Path to example input data: ```/data/joy/BBL/tutorials/exampleData/fsGLM/n13_fsGLM_demos.csv```
 
 ### Code
 
