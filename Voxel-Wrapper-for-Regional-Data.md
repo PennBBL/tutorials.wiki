@@ -50,7 +50,7 @@ If everything in the first two steps goes correctly then you should not have to 
 
 ## Output 
 
-A CSV file will be output from the wrapper, and will contain the t-values, uncorrected p-values, and corrected p-values for each predictor included in the model. Note, only 19 subjects were included in this analysis as 1 one excluded from the quality assurance T1exclude variable.
+A CSV file will be output from the wrapper, and will contain the t-values, uncorrected p-values, and corrected p-values for each predictor included in the model. Note, only 19 subjects were included in this analysis as 1 was excluded from the quality assurance T1exclude variable.
 
 **Results:** `/home/rjirsaraie/Testing/roiWrapper/n19_rds_n20_Demo+ARI+QA_20171108_inclusion_T1exclude_ROI_n20_jlfAntsCTIntersectionCT_20171108/gam_formula_sageatscank4_ari_total_ManualRating_sex_coefficients.csv`
 
