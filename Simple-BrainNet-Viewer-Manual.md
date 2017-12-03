@@ -18,7 +18,6 @@ BrainNet_MapCfg(varargin)
 <br>&emsp; (string) Path of the surface file (.nv file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv```
 2) Nifti image path
-<br>&emsp; Optional, for volume visualization
 <br>&emsp; (string) Path of the volume image (.nii.gz, .nii, .img file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/Volume_Visualization/OneSample_ROI11_NC.nii```
 3) Configuration file path
@@ -47,11 +46,9 @@ BrainNet_MapCfg(varargin)
 <br>&emsp; (string) Path of the surface file (.nv file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv```
 2) Node file path
-<br>&emsp; Optional, needed for network visualization
 <br>&emsp; (string) Path of the node file (.node file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/NodeFile/ROIv_scale125_Final.node``` 
 3) Edge file path
-<br>&emsp; Optional, needed for network visualization
 <br>&emsp; (string) Path of the edge file (.edge file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/Network_Visualizaition/Conn_Matrix.edge``` 
 4) Configuration file path
