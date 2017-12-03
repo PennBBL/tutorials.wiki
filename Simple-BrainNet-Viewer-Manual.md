@@ -19,7 +19,7 @@ BrainNet_MapCfg(varargin)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv```
 2) Nifti image path
 <br>&emsp; Optional, for volume visualization
-<br>&emsp; (string) Path of the volume image (.nii file)
+<br>&emsp; (string) Path of the volume image (.nii.gz, .nii, .img file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/Volume_Visualization/OneSample_ROI11_NC.nii```
 3) Configuration file path
 <br>&emsp; Optional, the parameters of BNV settings (.mat file)
