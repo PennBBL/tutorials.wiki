@@ -82,4 +82,4 @@ First add BNV in matlab path. Input the command ```addpath(genpath('/data/joy/BB
 
 # Others
 After running BrainNet_MapCfg.m function to create the image, users can click the Option in BNV GUI to set the colors and size of the nodes, connections and surfaces.
-Manual: ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/BrainNet_Manual.pdf``` 
+<br>Manual: ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/BrainNet_Manual.pdf``` 
