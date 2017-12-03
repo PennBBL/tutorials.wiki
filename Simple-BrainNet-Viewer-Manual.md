@@ -15,14 +15,14 @@ Two inputs are needed:
 ### BrainNet_MapCfg.m
 BrainNet_MapCfg(varargin)
 1) Surface file path
-<br>&emsp; (string) Path of the surface file, should be with .nv suffix in the filename
+<br>&emsp; (string) Path of the surface file (.nv file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv```
 2) Nifti image path
 <br>&emsp; Optional, for volume visualization
-<br>&emsp; (string) Path of the volume image, should be with .nii suffix in the filename
+<br>&emsp; (string) Path of the volume image (.nii file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/Volume_Visualization/OneSample_ROI11_NC.nii```
 3) Configuration file path
-<br>&emsp; Optional, the parameters of BNV settings
+<br>&emsp; Optional, the parameters of BNV settings (.mat file)
 <br>&emsp; Can be acquired by clicking 'Option->Save Option' in BNV GUI.
 
 ## For brain network visualization
@@ -44,18 +44,18 @@ BrainNet_GenCoord(filename, outputfilename, regions)
 ### BrainNet_MapCfg.m
 BrainNet_MapCfg(varargin)
 1) Surface file path
-<br>&emsp; (string) Path of the surface file, should be with .nv suffix in the filename
+<br>&emsp; (string) Path of the surface file (.nv file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv```
 2) Node file path
 <br>&emsp; Optional, needed for network visualization
-<br>&emsp; (string) Path of the node file, should be with .node suffix in the filename
+<br>&emsp; (string) Path of the node file (.node file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/NodeFile/ROIv_scale125_Final.node``` 
 3) Edge file path
 <br>&emsp; Optional, needed for network visualization
-<br>&emsp; (string) Path of the edge file, should be with .edge suffix in the filename
+<br>&emsp; (string) Path of the edge file (.edge file)
 <br>&emsp; e.g., ```/data/joy/BBL/tutorials/exampleData/BrainNetVeiwer/Network_Visualizaition/Conn_Matrix.edge``` 
 4) Configuration file path
-<br>&emsp; Optional, the parameters of BNV settings
+<br>&emsp; Optional, the parameters of BNV settings (.mat file)
 <br>&emsp; Can be acquired by clicking 'Option->Save Option' in BNV GUI.
 
 # Code
