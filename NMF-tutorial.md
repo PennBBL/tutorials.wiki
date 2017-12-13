@@ -143,7 +143,7 @@ every tutorial should have a small example dataset-- no more than n=20. Example 
 code should be in this tutorials repo and in /data/joy/BBL/tutorials/code.
 
 ## Syntax
- how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.
+how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.
 
 ## Output
 simple but comprehensive description of the output, again with examples from the example data. Output generally should not be stored in the tutorials folder. Users should test code in their home or project directory.
