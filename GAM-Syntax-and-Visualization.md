@@ -31,6 +31,6 @@ Code can be found here: `/data/joy/BBL/tutorials/code/gam/GAM_tutorial.R`
 Here, the _k_ term defines the number of knots for fitting penalized splines. Higher _k_ values will result in more flexible (nonlinear) fits. If you want the _mgcv_ to define the number knots in a data-driven fashion, using Generalized Cross Validation (GCV) instead of REML, set `k=-1`
 
 ### Basic visualization of nonlinear Age effect using visreg
-`visreg(ExecEff_Age_gam,'age_in_yrs', xlab=Age(years), ylab=Executive Efficiency (z-score))`
+`visreg(ExecEff_Age_gam, 'age_in_yrs', xlab="Age(years)", ylab="Executive Efficiency (z-score)")`
 
 The next part of the code uses _visreg_ and _ggplot2_ to visualize the nonlinear fits estimated by the GAM. This offers a more granular approach compared to using the basic options provided by _visreg_.
