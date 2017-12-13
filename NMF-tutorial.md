@@ -45,7 +45,7 @@ a. Combine the cortical and subcortical priors (areas of coverage).
    
 b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.
    
-NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil?s method.
+NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil's method.
 
 3. The CT and GMD scripts will:
    
