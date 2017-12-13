@@ -15,6 +15,7 @@ To implement non-negative matrix factorization (NMF), an advanced multivariate a
 ## PREP DATA
 
 1. Use the script "DataPrep.R" to preprocess the data. This script will:
+
 a. Load all data files
    b. Transform age from months to years
    c. Recode male as 0 and female as 1
