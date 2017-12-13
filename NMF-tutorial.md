@@ -35,25 +35,34 @@ h. Exclude those on psychiatric psychotropic meds and save as a separate data fi
 ## CREATE MODALITY-SPECIFIC MASKS
 
 1. Use the scripts "MakeCtMask," "MakeRavensMask," and "MakeGmdMask" to create modality-specific masks.
-   NOTE: For the Ravens and GMD masks, we decided not to include cerebellum.
+   
+NOTE: For the Ravens and GMD masks, we decided not to include cerebellum.
+
 2. The Ravens script will:
-   a. Combine the cortical and subcortical priors (areas of coverage).
-   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.
-   NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil?s method.
+   
+a. Combine the cortical and subcortical priors (areas of coverage).
+   
+b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.
+   
+NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil?s method.
+
 3. The CT and GMD scripts will:
-   a. Input the images that passed QA
-   b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each sub\
-ject that removes <.1 values.
-      1. Phils says "You want to avoid voxels where the data is all or mostly 0. That causes problems for any regression type model." Phil said this \
-is mostly important for CT data.
-   c. Average all individual subject masks together.
-   d. Binarize and threshold the averaged mask.
+   
+a. Input the images that passed QA
+   
+b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.
+      1. Phils says "You want to avoid voxels where the data is all or mostly 0. That causes problems for any regression type model." Phil said this is mostly important for CT data.
+   
+c. Average all individual subject masks together.
+   
+d. Binarize and threshold the averaged mask.
       1. We decided to use a threshold of .9 for the CT mask, which is conservative but Ted liked the output.
       2. The GMD mask uses a threshold of .6 to achieve a balance between being as liberal as possible but not trying not to include white matter.
-   e. For the GMD data only, mask the .6 threshold mask by a CorticalSubcortical mask to remove brainstem and cerebellum.
+   
+e. For the GMD data only, mask the .6 threshold mask by a CorticalSubcortical mask to remove brainstem and cerebellum.
+
 4. Look at the masks
-   fslview /data/joy/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz coverageMask.nii.gz n1396_gmdMask_thr6_2mm.nii.gz n1396_gmdMask_thr6_2mm_\
-withCerebellumBrainstem.nii.gz &
+fslview /data/joy/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz coverageMask.nii.gz n1396_gmdMask_thr6_2mm.nii.gz n1396_gmdMask_thr6_2mm_withCerebellumBrainstem.nii.gz &
 
 ## NMF ANALYSES
 
