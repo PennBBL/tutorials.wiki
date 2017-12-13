@@ -17,13 +17,20 @@ To implement non-negative matrix factorization (NMF), an advanced multivariate a
 1. Use the script "DataPrep.R" to preprocess the data. This script will:
 
 a. Load all data files
-   b. Transform age from months to years
-   c. Recode male as 0 and female as 1
-   d. Merge the data files
-   e. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)
-   f. Save the .rds subject level data file
-   g. Save the list of the bblids and scanids for the final sample (n=1396)
-   h. Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses.
+   
+b. Transform age from months to years
+   
+c. Recode male as 0 and female as 1
+   
+d. Merge the data files
+   
+e. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)
+   
+f. Save the .rds subject level data file
+   
+g. Save the list of the bblids and scanids for the final sample (n=1396)
+   
+h. Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses.
 
 ## CREATE MODALITY-SPECIFIC MASKS
 
