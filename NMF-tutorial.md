@@ -3,7 +3,7 @@ Author: Antonia Kaczkurkin    |    Date: Dec. 13, 2017.     |     Replicator: Ro
 WORK IN PROGRESS
 
 ## Goal
- To 
+To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015).
 
 ## Published examples
 1. Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (under review). Gestational age is dimensionally associated with structural brain network abnormalities in adolescence. Manuscript under review at Cerebral Cortex. 
@@ -132,18 +132,3 @@ uals one column (the output will be in results/NumBases26/OPNMF).
       scp n1396_Nmf26Bases_Ravens_bblids.csv akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData
 16. Merge the NMF and subject data with the script on chead, "MergeNmfSubjData.R".
 17. Run the gam models and FDR correct the p-values using the script "GamAnalyses.R".
-
-
- briefly describe the appropriate shape, class, and dimensionality of expected input data.
-
-## Path to example input data
-every tutorial should have a small example dataset-- no more than n=20. Example data should be placed here /data/joy/BBL/tutorials/exampleData.
-
-## Code
-code should be in this tutorials repo and in /data/joy/BBL/tutorials/code.
-
-## Syntax
-how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.
-
-## Output
-simple but comprehensive description of the output, again with examples from the example data. Output generally should not be stored in the tutorials folder. Users should test code in their home or project directory.
