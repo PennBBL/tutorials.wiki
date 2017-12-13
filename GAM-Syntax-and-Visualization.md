@@ -1,0 +1,25 @@
+# GAM Syntax and Visualization
+
+Author: Graham Baum | Date: 13 December 2017 | Replicator: Lauren Beard
+
+## Goal:
+This tutorial provides an example for how to run a generalized additive model (GAM) on PNC cognitive data using the _mgcv_ package in R. GAMs use penalized splines to estimate both linear and nonlinear patterns of brain development, but avoid over-fitting the data by applying a penalty for increasing levels of nonlinearity, which is estimated from the data using restricted maximum likelihood (REML). Moreover, for group-level statistical analysis, GAMs offer an attractive alternative to general linear models, which only account for linear relationships between age and brain/cognitive phenotypes.
+
+## Published Examples:
+1. Satterthwaite, Theodore D., et al. "Impact of puberty on the evolution of cerebral perfusion during adolescence." _Proceedings of the National Academy of Sciences_ 111.23 (2014): 8643-8648.
+2. Baum, Graham L., et al. "Modular Segregation of Structural Brain Networks Supports the Development of Executive Function in Youth." _Current Biology_ 27.11 (2017): 1561-1572.e8.
+
+## Input Data:
+The input dataset comes from Graham's _Current Biology_ paper, includes demographics, structural brain network measures, and cognitive performance measures. When running a GAM, it is imperative to make sure variables are assigned appropriate classes. In order to fit an interaction term in the model (e.g., Age x Sex), you must set Sex as an **ordered factor**.
+
+The input data can be found here: `/data/joy/BBL/tutorials/exampleData/gam/Baum_currBiol_n882_cog_structNet_20171212.csv`
+
+## Code:
+Code can be found here: `/data/joy/BBL/tutorials/code/gam/GAM_tutorial.R`
+
+## Syntax:
+`ExecEff_Age_gam <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)`
+
+Here, the _k_ term defines the number of knots for fitting penalized splines. Higher _k_ values will result in more flexible (nonlinear) fits. If you want the _mgcv_ to define the number knots in a data-driven fashion, using Generalized Cross Validation (GCV), set `k=1`
+
+The next part of the code uses _visreg_ and _ggplot2_ to visualize the nonlinear fits estimated by the GAM. This offers a more granular approach compared to using the basic options provided by _visreg_.
