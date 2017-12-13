@@ -154,9 +154,9 @@ e. We calculate the reconstruction error as the Frobenius between the data and t
    
 NOTE: We chose the following final components for each modality:
    
-a. CT: 18 (Aris preferred this over 22 because it is consistent with his PNAS paper)
+CT: 18 (Aris preferred this over 22 because it is consistent with his PNAS paper)
    
-b. Ravens: 26 (Aris preferred 26 components over 22 components since more components are more distinguishable from each other)
+Ravens: 26 (Aris preferred 26 components over 22 components since more components are more distinguishable from each other)
 
 3. Once you've decided on the ideal component number, update the script "formatNmfData.m" to convert the .mat output to .csv where each component equals one column (the output will be in results/NumBases26/OPNMF).
     
