@@ -13,10 +13,10 @@ Author: Cedric Huchuan Xia    |    Date: Dec. 13, 2017.     |     Replicator: An
 Type of the data needs to be a data frame of variables of interest. The dimensionality should be N x K, where N is the number of subjects or observations and K denotes the number of variables, such as age, sex, race and motion.
 
 ## Path to example input data
-`/data/joy/BBL/tutorials/exampleData/sample_split_data.csv`
+`/data/joy/BBL/tutorials/exampleData/sample_split/sample_split_data.csv`
 
 ## Code
-`/data/joy/BBL/tutorials/code/sample_split.R`.
+`/data/joy/BBL/tutorials/code/sample_split/sample_split.R`.
 
 ## Syntax
 Let's say we want to randomly split the n1601 PNC data into two subsamples but stratified with respect to overall psychopathology, with a one-third and two-thirds ratio.
