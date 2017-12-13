@@ -34,4 +34,4 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 4. git commit - used to commit the added files to the HEAD, but not to the remote repository.
   * Example: `git commit -m "I have added these files"`
 5. git push - Sends the changes made to HEAD to a remote repository
-  * Example: ``
+  * Example: `git push origin master`
