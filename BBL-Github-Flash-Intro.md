@@ -44,4 +44,8 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 
 ## Git and chead
 
-In order to best preserve data on chead, the BBL has instigated code and data best practices. In brief code should live on chead in the `/data/joy/bbl/projects/` directory. Data however should never be stored within a repository. More importantly PHI should *NEVER* be uploaded to github (This issue has been an issue whilst uploading date of scan in the past).
+Git repositories are amorphous in nature, that is the appeal of keeping a remote repository, you can clone the repo and store your code anywhere and work on it from any machine. However given that in the past version control has been an issue working within and across projects, the BBL has instigated several best practice rules for projects. Find them below: 
+
+1. Code should live in the following directory: `/data/joy/bbl/projects/`  
+2. PHI should *NEVER* be stored in a repo, this has historically been an issue with date of scan being included in paths and pushed into the remote repository  
+3. Data, should sparingly be uploaded to the remote repository. Neuroimages are considered PHI and require IRB approval in order to be uploaded, this is an example but displays the careful steps required in order to upload data to a public repository.
