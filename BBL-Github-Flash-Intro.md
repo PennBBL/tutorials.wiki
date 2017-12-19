@@ -22,12 +22,12 @@ A github repository is the specific file location that holds the data and the as
 Other then the source of the URL you are reading this wiki on, it can be described as an online service that holds git repositories.
 
 ## How to get git (basic git commands)
- 
-1. git init - Used to initialize a local repository
-  * Example: `git init .`   
-2. git clone - used to clone a repository, can be a remote or local repository
+  
+1. git clone - used to clone a repository, can be a remote or local repository
   * Local Example: `git clone /path/to/repo`  
   * Remote example: `git clone git@github.com:PennBBL/yourRepo`
+2. git status - run this command to see which files have been modified in the working repository  
+  * Example: `git status` 
 3. git add - used to index changes made to a file **this is the first step in the basic git workflow**
   * Example: `git add the/name/of/your/file.extension`
 4. git commit - used to commit the added files to the HEAD, but not to the remote repository.
@@ -43,6 +43,22 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 2. [Github.com Git handbook](https://guides.github.com/introduction/git-handbook/)
 3. [git - the simple guide](http://rogerdudler.github.io/git-guide/)
 4. [A visual git reference](http://marklodato.github.io/visual-git-guide/index-en.html)
+
+## Quick chead specific git tutorial  
+
+1. Login to chead and clone the tutorial repository as follows  
+`cd && git clone git@github.com:PennBBL/tutorials.git`  
+2. Next make a new file in the repository with what ever method you prefer, such as the touch command
+`cd ~/tutorials/ && echo "Wowweee I'm learning git" >> file.1 && echo "I love reproducible science" >> file2.1` 
+3. Next lets see how the statue of this repository, by using git status
+`git status`
+4. We can now add the untracked file using `git add` and `git commit` as follows   
+`git add file.1 file2.1`  
+`git commit -m "I have added files, bow down to my git mastery"` 
+5. Now we can push this file to the remote repository  
+`git push`  
+6. Now that we are happy with the files we have just added lets update the corresponding repo in the projects directory  
+``  
 
 ## Git and chead
 
