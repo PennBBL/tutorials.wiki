@@ -50,15 +50,24 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 `cd && git clone git@github.com:PennBBL/tutorials.git`  
 2. Next make a new file in the repository with what ever method you prefer, such as the touch command
 `cd ~/tutorials/ && echo "Wowweee I'm learning git" >> file.1 && echo "I love reproducible science" >> file2.1` 
-3. Next lets see how the statue of this repository, by using git status
-`git status`
+3. Next lets see how the statue of this repository, by using git status  
+`git status`  
 4. We can now add the untracked file using `git add` and `git commit` as follows   
 `git add file.1 file2.1`  
-`git commit -m "I have added files, bow down to my git mastery"` 
+`git commit -m "I have added files, bow down to my git mastery"`  
 5. Now we can push this file to the remote repository  
 `git push`  
 6. Now that we are happy with the files we have just added lets update the corresponding repo in the projects directory  
-``  
+`cd /data/joy/BBL/tutorials && git pull`  
+7. Awesome you've done it! I can't believe how awesome of a person you're. Its to bad though, despite all of your hard work, we don't want these files in this directory. As important as adding files to a repository is, removing files is just as vital, so now lets remove these files, first from your home directory.
+`cd ~/tutorials/ && git rm file.1 file2.1`
+`git commit -m "Despite my trials and tribulations I have decided to rm this code"`
+8. Now make the modification to the remote repository  
+`git push` 
+9. Now again make this modification to the static directory  
+`cd /data/joy/BBL/tutorials && git pull`
+10. All done!
+
 
 ## Git and chead
 
@@ -68,4 +77,5 @@ Git repositories are amorphous in nature, that is the appeal of keeping a remote
 2. Data should sparingly be uploaded to the remote repository. Neuroimages are considered PHI and require IRB approval in order to be uploaded, this is an example but displays the careful steps required in order to upload data to a public repository.
 3. Creating a repository should be performed on github, so the BBL can retain ownership of the repository. The repository can be created from the [Penn BBL lab github page](https://github.com/PennBBL), preferably initialize the repo with a read me and then cloned the repo to the appropriate machine.
 4. Repo's should be created by the project lead so they retain admin status on the project they are working on.  
+5. When working on repo's with multiple collaborators, the collaborators should **NEVER** be working in the same local repository.
 
