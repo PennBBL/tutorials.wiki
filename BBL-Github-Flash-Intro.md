@@ -34,6 +34,8 @@ Other then the source of the URL you are reading this wiki on, it can be describ
   * Example: `git commit -m "I have added these files"`
 5. git push - Sends the changes made to HEAD to a remote repository
   * Example: `git push origin master`
+6. git pull - Updates the local repository with latest remote repository changes. This command should be run before performing any other steps.  
+  * Example: `git pull`
 
 ## Popular git/github introductions
 
@@ -45,7 +47,9 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 ## Git and chead
 
 Git repositories are amorphous in nature, that is the appeal of keeping a remote repository, you can clone the repo and store your code anywhere and work on it from any machine. However given that in the past version control has been an issue working within and across projects, the BBL has instigated several best practice rules for projects. Find them below: 
+ 
+1. PHI should *NEVER* be stored in a repo, this has historically been an issue with date of scan being included in paths and pushed into the remote repository  
+2. Data, should sparingly be uploaded to the remote repository. Neuroimages are considered PHI and require IRB approval in order to be uploaded, this is an example but displays the careful steps required in order to upload data to a public repository.
+3. Creating a repository should be performed on github, so the BBL can retain ownership of the repository. The repository can be created from the [Penn BBL lab github page](https://github.com/PennBBL), preferably initialize the repo with a read me and then clone the repo to the appropriate machine.
+4. Repo's should be created by the project lead so they retain admin status on the project they are working on.  
 
-1. Code should live in the following directory: `/data/joy/bbl/projects/`  
-2. PHI should *NEVER* be stored in a repo, this has historically been an issue with date of scan being included in paths and pushed into the remote repository  
-3. Data, should sparingly be uploaded to the remote repository. Neuroimages are considered PHI and require IRB approval in order to be uploaded, this is an example but displays the careful steps required in order to upload data to a public repository.
