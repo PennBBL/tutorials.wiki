@@ -21,6 +21,30 @@ A github repository is the specific file location that holds the data and the as
 ### What is GitHub  
 Other then the source of the URL you are reading this wiki on, it can be described as an online service that holds git repositories.
 
+## Quick chead specific git tutorial  
+
+1. Login to chead and clone the tutorial repository as follows  
+`cd && git clone git@github.com:PennBBL/tutorials.git`  
+2. Next make a new file in the repository with what ever method you prefer, such as the touch command  
+`cd ~/tutorials/ && echo "Wowweee I'm learning git" >> file.1 && echo "I love reproducible science" >> file2.1` 
+3. Next let's see how the statue of this repository, by using git status  
+`git status`  
+4. We can now add the untracked file using `git add` and `git commit` as follows   
+`git add file.1 file2.1`  
+`git commit -m "I have added files, bow down to my git mastery"`  
+5. Now we can push this file to the remote repository  
+`git push`  
+6. Now that we are happy with the files we have just added let's update the corresponding repo in the projects directory  
+`cd /data/joy/BBL/tutorials && git pull`  
+7. Awesome you've done it! I can't believe how awesome of a person you're, it's too bad though, despite all of your hard work, we don't want these files in this directory. As important as adding files to a repository is, removing files is just as vital, so now let's remove these files, first from your home directory.
+`cd ~/tutorials/ && git rm file.1 file2.1`  
+`git commit -m "Despite my trials and tribulations I have decided to rm this code"`  
+8. Now make the modification to the remote repository  
+`git push` 
+9. Now again make this modification to the static directory  
+`cd /data/joy/BBL/tutorials && git pull`
+10. All done!
+
 ## How to get git (basic git commands)
   
 1. git clone - used to clone a repository, can be a remote or local repository
@@ -37,38 +61,6 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 6. git pull - Updates the local repository with latest remote repository changes. This command should be run before performing any other steps.  
   * Example: `git pull`
 
-## Popular git/github introductions
-
-1. [Github.com interactive tutorial](https://try.github.io/levels/1/challenges/1)
-2. [Github.com Git handbook](https://guides.github.com/introduction/git-handbook/)
-3. [git - the simple guide](http://rogerdudler.github.io/git-guide/)
-4. [A visual git reference](http://marklodato.github.io/visual-git-guide/index-en.html)
-
-## Quick chead specific git tutorial  
-
-1. Login to chead and clone the tutorial repository as follows  
-`cd && git clone git@github.com:PennBBL/tutorials.git`  
-2. Next make a new file in the repository with what ever method you prefer, such as the touch command  
-`cd ~/tutorials/ && echo "Wowweee I'm learning git" >> file.1 && echo "I love reproducible science" >> file2.1` 
-3. Next lets see how the statue of this repository, by using git status  
-`git status`  
-4. We can now add the untracked file using `git add` and `git commit` as follows   
-`git add file.1 file2.1`  
-`git commit -m "I have added files, bow down to my git mastery"`  
-5. Now we can push this file to the remote repository  
-`git push`  
-6. Now that we are happy with the files we have just added lets update the corresponding repo in the projects directory  
-`cd /data/joy/BBL/tutorials && git pull`  
-7. Awesome you've done it! I can't believe how awesome of a person you're. Its to bad though, despite all of your hard work, we don't want these files in this directory. As important as adding files to a repository is, removing files is just as vital, so now lets remove these files, first from your home directory.
-`cd ~/tutorials/ && git rm file.1 file2.1`
-`git commit -m "Despite my trials and tribulations I have decided to rm this code"`
-8. Now make the modification to the remote repository  
-`git push` 
-9. Now again make this modification to the static directory  
-`cd /data/joy/BBL/tutorials && git pull`
-10. All done!
-
-
 ## Git and chead
 
 Git repositories are amorphous in nature, that is the appeal of keeping a remote repository, you can clone the repo and store your code anywhere and work on it from any machine. However given that in the past version control has been an issue working within and across projects, the BBL has instigated several best practice rules for projects. Find them below: 
@@ -79,3 +71,10 @@ Git repositories are amorphous in nature, that is the appeal of keeping a remote
 4. Repo's should be created by the project lead so they retain admin status on the project they are working on.  
 5. When working on repo's with multiple collaborators, the collaborators should **NEVER** be working in the same local repository.
 
+
+## Popular git/github introductions
+
+1. [Github.com interactive tutorial](https://try.github.io/levels/1/challenges/1)
+2. [Github.com Git handbook](https://guides.github.com/introduction/git-handbook/)
+3. [git - the simple guide](http://rogerdudler.github.io/git-guide/)
+4. [A visual git reference](http://marklodato.github.io/visual-git-guide/index-en.html)
