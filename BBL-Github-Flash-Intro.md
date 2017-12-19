@@ -48,7 +48,7 @@ Other then the source of the URL you are reading this wiki on, it can be describ
 
 1. Login to chead and clone the tutorial repository as follows  
 `cd && git clone git@github.com:PennBBL/tutorials.git`  
-2. Next make a new file in the repository with what ever method you prefer, such as the touch command
+2. Next make a new file in the repository with what ever method you prefer, such as the touch command  
 `cd ~/tutorials/ && echo "Wowweee I'm learning git" >> file.1 && echo "I love reproducible science" >> file2.1` 
 3. Next lets see how the statue of this repository, by using git status  
 `git status`  
