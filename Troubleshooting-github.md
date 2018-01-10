@@ -106,7 +106,7 @@ Permission denied (publickey).
 
 2) the "Trying private key" lines which indicate that no file was found. 
 
-If an appropriate key file existed, "identity file" would end with "1". And instead of "Trying private key", it would say "Offering public key"
+If an appropriate key file existed, "identity file" would end with "1". And instead of "Trying private key", it would say "Offering public key."
 
 ### 5. Verify that you have a private key generated and loaded into SSH. 
 
@@ -132,7 +132,7 @@ id_rsa.pub
 
 ### 7. Generate a new ssh key
 
-#### #Create a new ssh key, using the provided email as a label.
+#### #Create a new ssh key, using your email as a label.
 
 ssh-keygen -t rsa -b 4096 -C "{YOUREMAIL@example.com}"
 
