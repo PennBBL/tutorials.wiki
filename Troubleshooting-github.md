@@ -24,7 +24,7 @@ debug1: Reading configuration data /etc/ssh/ssh_config
 
 debug1: Applying options for *
 
-debug1: Connecting to github.com [192.30.253.113] port 22.
+debug1: Connecting to github.com [{IP ADDRESS}] port 22.
 
 debug1: Connection established.
 
