@@ -17,7 +17,7 @@ Path to example input data: ```/data/jux/BBL/projects/tutorials/exampleData_jux/
 
 Mediation code: ```/data/joy/BBL/tutorials/code/tutorials/mediationAnalysis/mediationAnalysis.R```
 
-This code can either be run in R using source("mediationAnalysis.R") or in rstudio from the terminal.
+This code can either be run in R using ```source("mediationAnalysis.R")``` or in rstudio from the terminal.
 
 ### Output
 
