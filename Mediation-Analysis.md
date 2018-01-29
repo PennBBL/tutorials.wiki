@@ -92,6 +92,8 @@ Defined Parameters:
     total             0.202    0.224    0.899    0.369    0.202    0.202
 ```
 ```
+> boot.fit <- parameterEstimates(fit_sem, boot.ci.type="perc",level=0.95, ci=TRUE,standardized = TRUE)
+> boot.fit
     lhs op     rhs label    est    se      z pvalue ci.lower ci.upper std.lv std.all std.nox
 1     Y  ~       X     c  0.083 0.247  0.336  0.737   -0.428    0.565  0.083   0.083   0.085
 2     M  ~       X     a -0.427 0.173 -2.468  0.014   -0.799   -0.104 -0.427  -0.427  -0.439
