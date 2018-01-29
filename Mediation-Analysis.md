@@ -17,11 +17,7 @@ Path to example input data: ```/data/jux/BBL/projects/tutorials/exampleData_jux/
 
 Mediation code: ```/data/joy/BBL/tutorials/code/tutorials/mediationAnalysis/mediationAnalysis.R```
 
-### Command Syntax 
-
-1. Create the concatenated input subject data and design files: ./```fsGLM_tutorial.sh```
-2. Create screenshots: ```/data/joy/BBL/tutorials/code/tutorials/fsGLM/fsGLM_screenshots.sh``` ```/path/to/model/output``` lowerthresh,upperthresh contrast#
-
+This code can simply be run using R.
 
 ### Output
 Model output folder:
