@@ -106,7 +106,8 @@ Defined Parameters:
 ```
 
 Output model example:
-![](https://drive.google.com/file/d/1ycFwAgAo5oCNdRy4u6Jau7MqeLU-QOUz/view?usp=sharing)
+
+[[https://drive.google.com/file/d/1ycFwAgAo5oCNdRy4u6Jau7MqeLU-QOUz/view?usp=sharing]]
 
 #####
 
