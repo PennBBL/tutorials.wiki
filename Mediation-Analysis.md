@@ -21,9 +21,9 @@ This code can either be run in R using ```source("mediationAnalysis.R")``` or in
 
 ### Output
 
-Note that the following is the primary significant output for analysis. The beta weights (estimates) for variables a, b, and c are produced in the regressions table. 
+Note that the following is the primary significant output for analysis. The beta weights (estimates) for variables a, b, and c are produced in the regressions table. The significance of the mediating variable is available in the boot.fit table under a*b p value. 
 
-**The significance of the mediating variable is available in the boot.fit table under a*b p value. These quantitative outputs can be compared to the model attached below for further clarification. 
+**These quantitative outputs can be compared to the model attached below for further clarification. 
 
 ```
 Regressions:
