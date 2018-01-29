@@ -11,12 +11,11 @@ In the case of this tutorial, the IV is SES, the DV is overall accuracy, and the
 ### Input data
 Input for this analysis consists of a singular CSV file containing bblid and the variables to be included in the linear model.
 
-Path to example input data: ```/data/jux/BBL/projects/tutorials/exampleData_jux/mediationAnalysis/n13_fsGLM_demos.csv```
+Path to example input data: ```/data/jux/BBL/projects/tutorials/exampleData_jux/mediationAnalysis/mediationExampleData.csv```
 
 ### Code
 
-Code location: ```/data/joy/BBL/tutorials/code/tutorials/mediationAnalysis```
-* Code to run analysis: ```mediationAnalysis.R```
+Mediation code: ```/data/joy/BBL/tutorials/code/tutorials/mediationAnalysis/mediationAnalysis.R```
 
 ### Command Syntax 
 
