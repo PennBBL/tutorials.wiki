@@ -34,13 +34,13 @@ Screenshot example:
 
 ###*Func:*
 
-This folder contains preprocessed functional resting-state data for all subjects projected to the Freesurfer surface which are needed for running the IndiPar parcellation code.  It also contains intermediary files and registrations needed for projecting to the surface.  See below for more details on what’s been done to these data.
+This folder contains preprocessed functional resting-state data for all subjects projected to the Freesurfer surface.  It also contains intermediary files and registrations needed for projecting to the surface.  See below for more details.
 
 #**Overview of data processing workflow:**
 
-I started by using the processed, denoised, unsmoothed resting-state functional data e.g. `/data/joy/BBL/studies/pnc/processedData/restbold/restbold_201607151621/100056/20101023x4008/regress/100056_20101023x4008_residualised.nii.gz`
+This process is carried out to project ALFF images to the surface:
 
-Next it underwent the following manipulations before being input into the IndividualParcellation.sh script.
+Next it underwent the following manipulations:
 
 1.	Coregistration to freesurfer T1 native structural volume – Done with freesurfers bbregister
      
