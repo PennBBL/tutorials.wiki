@@ -17,9 +17,9 @@ Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 * Code to run analysis: ```/data/joy/BBL/tutorials/code/vol2surf/vol2surf.sh```
 
 Code functions:
-1.	bbregister: co-register functional image to freesurfer T1 native structural volume
-2.	mri_surf2vol: project volume to freesurfer native surface
-3.      mri_surf2surf: re-sample from freesurfer native surface to freesurfer fsaverage5 atlas surface
+1. bbregister: co-register functional image to freesurfer T1 native structural volume
+2. mri_surf2vol: project volume to freesurfer native surface
+3. mri_surf2surf: re-sample from freesurfer native surface to freesurfer fsaverage5 atlas surface
 
 ### Output
 Model output folder:
