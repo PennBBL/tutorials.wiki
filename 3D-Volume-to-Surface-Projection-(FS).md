@@ -18,10 +18,11 @@ Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 
 Code functions:
 1. bbregister: co-register functional image to freesurfer T1 native structural volume
-* This creates a .dat (matrix) file that tells an image how to get from the functional space to freesurfer’s conformed space (i.e., the 256x256x256 1x1x1mm space of orig.mgz). The orig.mgz file lives in ```/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/${bblid}/${datexscanid}/mri/``` for each subject.
 2. mri_surf2vol: project volume to freesurfer native surface
 3. mri_surf2surf: re-sample from freesurfer native surface to freesurfer fsaverage5 atlas surface
 
+Code notes:
+* bbregister creates a .dat (matrix) file that tells an image how to get from the functional space to freesurfer’s conformed space (i.e., the 256x256x256 1x1x1mm space of orig.mgz). The orig.mgz file lives in ```/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/${bblid}/${datexscanid}/mri/``` for each subject.
 * More information about each of these functions is available on the command line using: "command --help"
 
 ### Output
