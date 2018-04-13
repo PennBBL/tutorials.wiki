@@ -9,7 +9,8 @@ Righart R, Schmidt P, Dahnke R, Biberacher V, Beer A, Buck D, et al. (2017) Volu
 ### Input data
 Input for this analysis consists of the subject-space functional images and a basic identifier csv. It further requires that FreeSurfer have been run on the subjects.
 
-Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/80199_*x2637_example.nii.gz```
+Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/80199_*x2637_example.nii.gz```,
+```/data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv```
 
 ### Code
 
@@ -18,7 +19,7 @@ Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 
 Code functions:
 1. bbregister: co-register functional image to freesurfer T1 native structural volume
-2. mri_surf2vol: project volume to freesurfer native surface
+2. mri_vol2surf: project volume to freesurfer native surface
 3. mri_surf2surf: re-sample from freesurfer native surface to freesurfer fsaverage5 atlas surface
 
 Code notes:
