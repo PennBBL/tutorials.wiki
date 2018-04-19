@@ -25,10 +25,6 @@ Code notes:
 ### Output
 Model output folder:
 ```
-./coreg:
-80199_coreg.log       fs_ep2struct_fsl.dat.log      fs_ep2struct_fsl.dat.mincost  fs_ep2struct_fsl.dat.sum
-fs_ep2struct_fsl.dat  fs_ep2struct_fsl.dat.log.old  fs_ep2struct_fsl.dat.param
-
 ./surf:
 80199_projection.log  lh_vol2surf.mgh  lh_fs5_vol2surf.mgh  rh_vol2surf.mgh  rh_fs5_vol2surf.mgh
 ```
