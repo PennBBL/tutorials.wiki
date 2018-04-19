@@ -13,6 +13,7 @@ Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/8019
 
 Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 * Code to run analysis: ```/data/joy/BBL/tutorials/code/vol2surf/vol2surf.sh```
+* Note: the user should change the target directory to their output directory of choice
 
 Code functions:
 1. mri_vol2surf: project volume to freesurfer native surface
