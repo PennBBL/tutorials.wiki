@@ -38,3 +38,7 @@ How to view the output:
 * Load the overlay onto surface of choice (in this case, the inflated brain):
 ```freeview -f /share/apps/freesurfer/5.3.0/subjects/fsaverage5/surf/lh.inflated:overlay=lh_fs5_vol2surf.mgh -viewport 3d```
 * Adjust the thresholding using the "Configure Overlay" button under the "Surfaces" tab (this can be used to compare the overlay to the same image opened using fslview).
+
+Screenshots
+![ALFF Image](https://drive.google.com/file/d/1jNyQLDL8Q8lmkf48uoy_Rv5TwpwjR_lp/view?usp=sharing)
+![ALFF Surface Projection](https://drive.google.com/file/d/1FtC-EICV0KD9PYdlGo1xQ-SnKBgIkY4h/view?usp=sharing)
