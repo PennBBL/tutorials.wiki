@@ -1,0 +1,1 @@
+Step by step tips for creating images in Adobe Photoshop
