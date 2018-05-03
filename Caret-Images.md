@@ -1,8 +1,8 @@
 ## Download Caret & Ted's Template 
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
-2. Download the templates that Ted uses. 
+2. Download the templates that Ted uses, then: 
      
-     a. Go to: /Applications/caret/data_files/standard_mesh_atlases/
+     a. Go to /Applications/caret/data_files/standard_mesh_atlases/
      
      b. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.
 
