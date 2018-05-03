@@ -12,63 +12,63 @@
 
 2. If opening a spec file for the first time:
 
-     1. Go to "File" -> "Open Spec file..."
+     1. Go to File -> Open Spec file...
 
      2. /Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT
 
-     3. "Load"
+     3. Load
 
 3. Or if you have already opened a spec file before:
 
-     1. "File" -> "Open recent Spec file" -> "/standard_mesh_atlases_TED/Human.PALS.LEFT"
+     1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT
 
-     2. "Load"
+     2. Load
 
-4. Go to "Attributes" -> "Map volume(s) to surface(s)"
+4. Go to Attributes -> Map volume(s) to surface(s)
 
-     1. Choose "Metric" -> "Next"
+     1. Choose Metric -> Next
 
-     2. "Add Volume from disk"
+     2. Click on "Add Volume from disk"
 
         a. Navigate to where you saved the NMF nii files
 
         b. Choose all the *.nii files you want to load
 
-        c. "Open"
+        c. Open
 
-        d. "Next"
+        d. Next
 
-     3. "Map to caret with atlas"
+     3. Click on "Map to caret with atlas"
 
-        a. Space: Choose "FLIRT"
+        a. Space: Choose FLIRT
 
-        b. Atlas: Choose the hemisphere that matches the spec file you loaded ("LEFT hemisphere").
+        b. Atlas: Choose the hemisphere that matches the spec file you loaded (LEFT hemisphere).
 
         c. Only select "Show Mapping to Average Fiducial Surface" (the first button).
 
-        d. "Okay"
+        d. Okay
 
-        e. "Next"
+        e. Next
 
-     4. "Data File naming"
+     4. Data File naming
 
         a. Don't change anything
 
-        b. "Next"
+        b. Next
 
-     5. "Mapping Algorithm"
+     5. Mapping Algorithm
 
         a. Choose: METRIC_MAXIMUM_VOXEL
 
-        b. "Next"
+        b. Next
 
-        c. "Finish"
+        c. Finish
 
-        d. Wait for the summary box to appear. "Close".
+        d. Wait for the summary box to appear. Close.
 
 5. On the caret diaglog box:
 
-     1. Click on "D/C"
+     1. Click on D/C
 
      2. Primary Overlay, Data type: Choose Metric.
 
@@ -76,7 +76,7 @@
 
      4. At the top of the D/C page, change Page Selection to Metric Settings
 
-        a. Click on "User scale", play with Pos Min/Max to get a good view of the results.
+        a. Click on User scale, play with Pos Min/Max to get a good view of the results.
 
         b. Change color palette, if desired
 
@@ -86,13 +86,13 @@
 
 6. OPTIONAL: Custom color palettes in caret:
 
-     1. Go to "Attributes"
+     1. Go to Attributes
 
-     2. "Palette"
+     2. Palette
 
-     3. "Edit..."
+     3. Edit...
 
-     4. "New..."
+     4. New...
 
      5. Give it a name, OK
 
@@ -114,11 +114,11 @@
 
 ## Capture high resolution pictures
 Once you are happy with the settings above:
-1. go to "File" -> "Capture image of window"
+1. go to File -> Capture image of window
 1. Check "Popup Dialogue to Adjust Captured Image Size"
 1. Check "Save to File"
 1. Click on "Name..."
 1. Navigate to folder where you want to save the image and name it. Choose Save to close window.
 1. Click on "Capture"
-1. When the image size box appears, change resolution to 300 Pixels/inch and choose "OK".
+1. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
 1. File should be saved in the folder you specified.
