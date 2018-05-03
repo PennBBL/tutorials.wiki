@@ -14,9 +14,9 @@
 
      1. Go to "File" -> "Open Spec file..."
 
-     2. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT
+     2. /Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT
 
-     3. Load
+     3. "Load"
 
 3. Or if you have already opened a spec file before:
 
