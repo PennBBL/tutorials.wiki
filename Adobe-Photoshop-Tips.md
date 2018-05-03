@@ -1,9 +1,6 @@
-Step by step tips for creating images in Adobe Photoshop
+### Step by step tips for creating images in Adobe Photoshop
 
-#######################################
-#### ADD DROP SHADOWS IN PHOTOSHOP ####
-#######################################
-
+# ADD DROP SHADOWS IN PHOTOSHOP
 1) Open Photoshop. File -> Open saved screen shot of caret brain image
 2) File -> New -> Preset: yourFile.png; Background Contents: White -> Okay
 3) Choose "Quick selection tool" and click on black background until all background is selected.
@@ -17,10 +14,7 @@ Step by step tips for creating images in Adobe Photoshop
 11) Crop image to remove excess white space using the Crop tool
 12) File -> Save as a .png file
 
-################################################
-#### CREATE GRADIENT COLOR BAR IN PHOTOSHOP ####
-################################################
-
+# CREATE GRADIENT COLOR BAR IN PHOTOSHOP
 1. Open Photoshop
 2. Go to File
    a. New...
