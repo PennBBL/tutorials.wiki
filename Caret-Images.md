@@ -1,7 +1,7 @@
 **Author**: xxx   
 **Date**: xx/xx/2018   
 **Replicator**: xxx  
-**Goal**: Generating brain images using Caret 
+**Goal**: To generate brain images using Caret 
 
 ## Download Caret & Ted's Template 
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
