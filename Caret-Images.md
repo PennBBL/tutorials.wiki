@@ -6,9 +6,9 @@
      
      b. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.
 
-3. Open Caret (Applications/caret/bin_macosx64/caret5)
-
-   a. If opening a spec file for the first time:
+## Setting Caret
+Open Caret (Applications/caret/bin_macosx64/caret5)
+If opening a spec file for the first time:
 
       1. Go to File -> Open Spec file...
 
@@ -16,13 +16,13 @@
 
       3. Load
 
-   b. Or if you have already opened a spec file before:
+Or if you have already opened a spec file before:
 
       1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT
 
       2. Load
 
-   c. Go to Attributes -> Map volume(s) to surface(s)
+Go to Attributes -> Map volume(s) to surface(s)
 
       1. Choose Metric -> Next
 
