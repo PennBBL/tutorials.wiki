@@ -114,11 +114,19 @@
 
 ## Capture high resolution pictures
 Once you are happy with the settings above:
+
 1. go to File -> Capture image of window
+
 1. Check "Popup Dialogue to Adjust Captured Image Size"
+
 1. Check "Save to File"
+
 1. Click on "Name..."
+
 1. Navigate to folder where you want to save the image and name it. Choose Save to close window.
+
 1. Click on "Capture"
+
 1. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
+
 1. File should be saved in the folder you specified.
