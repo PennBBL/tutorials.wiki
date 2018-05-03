@@ -1,13 +1,17 @@
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
-2. Download the templates that Ted uses. Put them here:
-/Applications/caret/data_files/standard_mesh_atlases/
-in a new folder called "standard_mesh_atlases_TED" so you don't overwrite the default templates.
+2. Download the templates that Ted uses. Go here: /Applications/caret/data_files/standard_mesh_atlases/, and make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.
 3. Open Caret (Applications/caret/bin_macosx64/caret5)
+
    a. If opening a spec file for the first time:
+
       1. Go to File -> Open Spec file...
+
       2. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT
+
       3. Load
+
    b. Or if you have already opened a spec file before:
+
       1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT
       2. Load
    c. Go to Attributes -> Map volume(s) to surface(s)
