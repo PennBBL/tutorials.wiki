@@ -1,18 +1,22 @@
 ## Download Caret & Ted's Template 
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
+
 2. Download the templates that Ted uses, then:   
    a. Go to /Applications/caret/data_files/standard_mesh_atlases/   
    b. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.
 
 ## Configurations and Settings in Caret   
 1. Open Caret (Applications/caret/bin_macosx64/caret5)   
+
 2. If opening a spec file for the first time:   
    a. Go to File -> Open Spec file...   
    b. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT   
    c. Load   
+
 3. Or if you have already opened a spec file before:   
    a. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT   
    b. Load   
+
 4. Go to Attributes -> Map volume(s) to surface(s)    
    a. Choose Metric -> Next   
    b. Add Volume from disk    
@@ -34,6 +38,7 @@
         2. Next   
         3. Finish   
         4. Wait for the summary box to appear. Close.   
+
 5. On the caret diaglog box:   
    a. Click on D/C   
    b. Primary Overlay, Data type: Choose Metric.   
@@ -43,6 +48,7 @@
         2. Change color palette, if desired   
         3. Display mode = Positive, Negative, or Both (depends if you have positive and negative results).   
         4. Check the box "Display color bar"   
+
 6. OPTIONAL: Custom color palettes in caret:   
    a. Go to Attributes   
    b. Palette    
