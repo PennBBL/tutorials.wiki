@@ -33,16 +33,11 @@
 
      1. Choose Metric -> Next
 
-     2. Click on "Add Volume from disk"
-
-        a. Navigate to where you saved the NMF nii files
-
-        b. Choose all the *.nii files you want to load
-
-        c. Open
-
-        d. Next
-
+     2. Click on "Add Volume from disk"   
+        a. Navigate to where you saved the NMF nii files   
+        b. Choose all the *.nii files you want to load   
+        c. Open   
+        d. Next   
      3. Click on "Map to caret with atlas"
 
         a. Space: Choose FLIRT
