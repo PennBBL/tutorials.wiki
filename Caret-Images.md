@@ -1,3 +1,4 @@
+## Download Caret & Ted's Template 
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
 2. Download the templates that Ted uses. 
      
@@ -115,12 +116,12 @@
 
 ## Capture high resolution pictures
 Once you are happy with the settings above, go to
-         a. File
-         b. Capture image of window
-         c. Check "Popup Dialogue to Adjust Captured Image Size"
-         d. Check "Save to File"
-         e. Click on "Name..."
-         f. Navigate to folder where you want to save the image and name it. Choose Save to close window.
-         g. Click on "Capture"
-         h. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
-         i. File should be saved in the folder you specified.
+1. File
+1. Capture image of window
+1. Check "Popup Dialogue to Adjust Captured Image Size"
+1. Check "Save to File"
+1. Click on "Name..."
+1. Navigate to folder where you want to save the image and name it. Choose Save to close window.
+1. Click on "Capture"
+1. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
+1. File should be saved in the folder you specified.
