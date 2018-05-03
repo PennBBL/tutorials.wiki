@@ -1,14 +1,8 @@
-7. Download caret
-
-http://brainvis.wustl.edu/wiki/index.php/Caret:Download
-
-8. Download the templates Ted likes to use. Put them here:
-
+1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
+2. Download the templates that Ted uses. Put them here:
 /Applications/caret/data_files/standard_mesh_atlases/
-
 in a new folder called "standard_mesh_atlases_TED" so you don't overwrite the default templates.
-
-9. Open Caret (Applications/caret/bin_macosx64/caret5)
+3. Open Caret (Applications/caret/bin_macosx64/caret5)
    a. If opening a spec file for the first time:
       1. Go to File -> Open Spec file...
       2. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT
