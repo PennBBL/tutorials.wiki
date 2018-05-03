@@ -1,4 +1,7 @@
-### Step by step tips for creating shadowed brain images in Adobe Photoshop
+**Author**: xxx   
+**Date**: xx/xx/2018   
+**Replicator**: xxx  
+**Goal**: Step by step tips for creating shadowed brain images in Adobe Photoshop
 
 ## ADD DROP SHADOWS IN PHOTOSHOP
 1. Open Photoshop. File -> Open saved screen shot of caret brain image
