@@ -16,33 +16,33 @@
 4. Go to Attributes -> Map volume(s) to surface(s)    
    a. Choose Metric -> Next   
    b. Add Volume from disk    
-        i. Navigate to where you saved the NMF nii files   
-        ii. Choose all the *.nii files you want to load   
-        iii. Open   
-        iv. Next   
+        1. Navigate to where you saved the NMF nii files   
+        2. Choose all the *.nii files you want to load   
+        3. Open   
+        4. Next   
    c. Map to caret with atlas   
-        i. Space: Choose FLIRT   
-        ii. Atlas: Choose the hemisphere that matches the spec file you loaded (LEFT hemisphere).   
-        iii. Only select "Show Mapping to Average Fiducial Surface" (the first button).   
-        iv. Okay   
-        v. Next   
+        1. Space: Choose FLIRT   
+        2. Atlas: Choose the hemisphere that matches the spec file you loaded (LEFT hemisphere).   
+        3. Only select "Show Mapping to Average Fiducial Surface" (the first button).   
+        4. Okay   
+        5. Next   
    d. Data File naming   
-        i. Don't change anything   
-        ii. Next   
+        1. Don't change anything   
+        2. Next   
    e. Mapping Algorithm   
-        i. Choose: METRIC_MAXIMUM_VOXEL   
-        ii. Next   
-        iii. Finish   
-        iv. Wait for the summary box to appear. Close.   
+        1. Choose: METRIC_MAXIMUM_VOXEL   
+        2. Next   
+        3. Finish   
+        4. Wait for the summary box to appear. Close.   
 5. On the caret diaglog box:   
    a. Click on D/C   
    b. Primary Overlay, Data type: Choose Metric.   
    c. Use the M and L buttons at the top of the screen to switch views quickly.   
    d At the top of the D/C page, change Page Selection to Metric Settings   
-        i. Click on User scale, play with Pos Min/Max to get a good view of the results.   
-        ii. Change color palette, if desired   
-        iii. Display mode = Positive, Negative, or Both (depends if you have positive and negative results).   
-        iv. Check the box "Display color bar"   
+        1. Click on User scale, play with Pos Min/Max to get a good view of the results.   
+        2. Change color palette, if desired   
+        3. Display mode = Positive, Negative, or Both (depends if you have positive and negative results).   
+        4. Check the box "Display color bar"   
 6. OPTIONAL: Custom color palettes in caret:   
    a. Go to Attributes   
    b. Palette    
@@ -55,10 +55,10 @@
    * NOTE: the numbers next to the palette color names define the range of the palette. Depending on the data you want to plot, you may need to do trial and error to get these numbers to cover the range of your data.   
    j. When done adjusting colors, take a screen shot (command-shift-4) to document the palette colors and numbers to recreate later. The palette will not be saved when you close Caret or load a new spec file.   
    k. To apply to your image:   
-         i. Click on D/C   
-         ii. Change Page Selection to Metric Settings   
-         iii. Your palette should now appear in the Palette dropdown menu.   
-         iv. You may need to choose Positive only if your palette range only contains positive numbers.   
+         1. Click on D/C   
+         2. Change Page Selection to Metric Settings   
+         3. Your palette should now appear in the Palette dropdown menu.   
+         4. You may need to choose Positive only if your palette range only contains positive numbers.   
 
 ## Capture high resolution pictures
 Once you are happy with the settings above:
