@@ -1,33 +1,42 @@
 ## Download Caret & Ted's Template 
 1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download
 
-2. Download the templates that Ted uses, then:   
-     a. Go to /Applications/caret/data_files/standard_mesh_atlases/   
+2. Download the templates that Ted uses, then:
+
+     a. Go to /Applications/caret/data_files/standard_mesh_atlases/
+
      b. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.
 
 ## Configurations and Settings in Caret   
 1. Open Caret (Applications/caret/bin_macosx64/caret5)   
 
-2. If opening a spec file for the first time:   
-     a. Go to File -> Open Spec file...   
-     b. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT   
-     c. Load   
+2. If opening a spec file for the first time:
 
-3. Or if you have already opened a spec file before:   
-     a. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT   
-     b. Load   
+     a. Go to File -> Open Spec file...
 
-4. Go to Attributes -> Map volume(s) to surface(s)    
-     a. Choose Metric -> Next   
-     b. Add Volume from disk    
+     b. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT
 
-        1. Navigate to where you saved the NMF nii files   
+     c. Load
+
+3. Or if you have already opened a spec file before:
+
+     a. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT
+
+     b. Load
+
+4. Go to Attributes -> Map volume(s) to surface(s)
+
+     a. Choose Metric -> Next
+
+     b. Add Volume from disk
+
+        1. Navigate to where you saved the NMF nii files
+
         2. Choose all the *.nii files you want to load   
         3. Open   
         4. Next   
 
      c. Map to caret with atlas   
-
         1. Space: Choose FLIRT   
         2. Atlas: Choose the hemisphere that matches the spec file you loaded (LEFT hemisphere).   
         3. Only select "Show Mapping to Average Fiducial Surface" (the first button).   
@@ -35,7 +44,6 @@
         5. Next   
 
      d. Data File naming   
-
         1. Don't change anything   
         2. Next   
 
