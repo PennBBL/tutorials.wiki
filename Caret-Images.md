@@ -8,7 +8,7 @@
 1. Open Caret (Applications/caret/bin_macosx64/caret5)   
 2. If opening a spec file for the first time:   
    a. Go to File -> Open Spec file...   
-   b. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT   
+   b. Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT   
    c. Load   
 3. Or if you have already opened a spec file before:   
    a. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT   
