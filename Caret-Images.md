@@ -102,18 +102,14 @@
 
      h. Click on the color button (may say "missing" at first) to change colors
 
-   * NOTE: the numbers next to the palette color names define the range of the palette. Depending on the data you want to plot, you may need to do trial and error to get these numbers to cover the range of your data.
+     i. NOTE: the numbers next to the palette color names define the range of the palette. Depending on the data you want to plot, you may need to do trial and error to get these numbers to cover the range of your data.
 
      j. When done adjusting colors, take a screen shot (command-shift-4) to document the palette colors and numbers to recreate later. The palette will not be saved when you close Caret or load a new spec file.
 
      k. To apply to your image:
-
          1. Click on D/C
-
          2. Change Page Selection to Metric Settings
-
          3. Your palette should now appear in the Palette dropdown menu.
-
          4. You may need to choose Positive only if your palette range only contains positive numbers.
 
 ## Capture high resolution pictures
