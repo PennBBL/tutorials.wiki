@@ -64,7 +64,7 @@
 
          d. Wait for the summary box to appear. Close.
 
-   d. On the caret diaglog box:
+5. On the caret diaglog box:
 
       1. Click on D/C
 
@@ -82,7 +82,7 @@
 
          d. Check the box "Display color bar"
 
-   e. OPTIONAL: Custom color palettes in caret:
+6. OPTIONAL: Custom color palettes in caret:
 
       1. Go to Attributes
 
