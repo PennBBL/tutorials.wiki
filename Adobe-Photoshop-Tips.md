@@ -1,4 +1,4 @@
-# Step by step tips for creating images in Adobe Photoshop
+### Step by step tips for creating images in Adobe Photoshop
 
 ## ADD DROP SHADOWS IN PHOTOSHOP
 1) Open Photoshop. File -> Open saved screen shot of caret brain image
