@@ -115,8 +115,8 @@
           d. You may need to choose Positive only if your palette range only contains positive numbers.
 
 ## Capture high resolution pictures
-Once you are happy with the settings above, go to
-1. File
+Once you are happy with the settings above:
+1. go to File
 1. Capture image of window
 1. Check "Popup Dialogue to Adjust Captured Image Size"
 1. Check "Save to File"
