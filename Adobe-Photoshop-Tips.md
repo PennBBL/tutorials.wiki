@@ -1,6 +1,6 @@
-### Step by step tips for creating images in Adobe Photoshop
+# Step by step tips for creating images in Adobe Photoshop
 
-# ADD DROP SHADOWS IN PHOTOSHOP
+## ADD DROP SHADOWS IN PHOTOSHOP
 1) Open Photoshop. File -> Open saved screen shot of caret brain image
 2) File -> New -> Preset: yourFile.png; Background Contents: White -> Okay
 3) Choose "Quick selection tool" and click on black background until all background is selected.
@@ -14,7 +14,7 @@
 11) Crop image to remove excess white space using the Crop tool
 12) File -> Save as a .png file
 
-# CREATE GRADIENT COLOR BAR IN PHOTOSHOP
+## CREATE GRADIENT COLOR BAR IN PHOTOSHOP
 1. Open Photoshop
 2. Go to File
    a. New...
@@ -30,10 +30,7 @@ s.
    i. Copy and paste into a new canvas.
    j. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
 
-#####################################
-#### COMBINE IMAGES IN PHOTOSHOP ####
-#####################################
-
+## COMBINE IMAGES IN PHOTOSHOP
 1) Open Photoshop. File -> New -> Preset: US paper (to create an 8.5 by 11 blank doc)
 2) File -> Open brain with shadow
 3) Choose the "Selection tool" (rectangle box), select brain and shadow
