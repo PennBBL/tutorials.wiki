@@ -94,7 +94,7 @@
 
      4. New...
 
-     5. Give it a name, OK
+     5. Give it a name, then click on OK
 
      6. Choose either "New Empty Palette" for a blank palette or "Copy Palette" if you are adjusting an existing palette
 
