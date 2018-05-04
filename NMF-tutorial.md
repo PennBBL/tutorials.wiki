@@ -140,7 +140,8 @@ calcRecError_CT
 ```
 scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
 ```  
-```scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
+```
+scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
 ```  
   d. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
   e. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
