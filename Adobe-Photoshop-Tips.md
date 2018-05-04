@@ -29,23 +29,22 @@
 9. Save the image.
 10. Choose the Rectangular Selection Tool and select the entire gradient.
 11. Copy and paste into your final figure.
-12. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
+12. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
 ## CREATE A RING
 1. Open Photoshop. File -> Open the image to draw the ring on.
 2. Select the Ellipse Tool and while holding down the shift key, draw a circle. It will be filled.
 3. At the bottom of the Layers panel (floating window with a tab called "Layers"), click on effects (fx) and choose "Stroke." Change the color of the ring and it's size.
 4. In the same window at the top left hand side, click on "Blending Options: Default" and change the Fill Opacity to 0 percent. Click Okay. 
-5. Move and resize your ring using the Move Tool. Hold shift while dragging on the image corners to lock the ratio while resizing.
+5. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
 ## COMBINE IMAGES
-1. Open Photoshop. File -> New -> Preset: US paper (to create an 8.5 by 11 blank doc)
-2. File -> Open brain with shadow
-3. Choose the "Selection tool" (rectangle box), select brain and shadow
-4. Command-C to copy
-5. Command-V to paste into your blank doc
-6. Choose "Move tool" to move brain around
-7. To change size of brain without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
-8. Use the "Type tool" to create text boxes
-9. Once you are happy with the arrangement, use the "Crop tool" to crop out any extra white space
-10. File -> Save as as a .psd file (so you can go back and edit later if necessary)
+1. Open Photoshop. File -> New -> Preset: "U.S. paper" and Resolution: 300 pix/inch to create an 8.5 by 11 blank canvas (this is a good size to start and can be cropped later, if needed).
+2. File -> Open the images to combine into the final figure.
+3. Choose the Rectangular Selection Tool, select images.
+4. Command-C to copy.
+5. Command-V to paste into your blank canvas.
+6. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
+8. Use the Type Tool to create text.
+9. Once you are happy with the arrangement, use the Crop Tool to crop out any extra white space.
+10. File -> Save as a .psd file (This is important so you can go back and edit later if necessary - if you save as a .png only, it will flatten the layers and you won't be able to adjust them later).
