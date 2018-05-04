@@ -5,7 +5,7 @@
 
 ## REMOVE BACKGROUND AND ADD DROP SHADOWS
 1. Open Photoshop. File -> Open brain image with black background.
-2. File -> New; under the Preset dropdown menu, choose yourFileName; under Background Contents: choose White -> Okay.
+2. File -> New; under the Preset dropdown menu, choose {yourFileName}; under Background Contents: choose White -> Okay.
 3. Back on the brain image, choose the "Quick Selection Tool," resize the pixels to make the tool selection area fairly large, and click on different areas of the black background until all the background is selected.
 4. Command-shift-i to select the brain only.
 5. Command-c to copy the brain.
