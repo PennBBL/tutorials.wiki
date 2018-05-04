@@ -115,8 +115,9 @@ cd /cbica/projects/pncNmf/n1396_t1NMF/results/CT/
 fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo ls NumBases18/OPNMF/niiImg/Basis_${i}.nii -b 0.004,0.04 -l Hot ; done) &
 ```  
 
-2. Calculate reconstruction error:  
-  a. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
+## Calculate the reconstruction error
+  
+1. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -135,21 +136,22 @@ addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```
 calcRecError_CT
 ```  
-  b. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
-  c. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
+2. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
+3. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
 ```
 scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
 ```  
 ```
 scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
 ```  
-  d. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
-  e. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
+4. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
+5. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   NOTE: We chose the following final components for each modality:  
   CT: 18 (Aris preferred this over 22 because it is consistent with his PNAS paper)  
   Ravens: 26 (Aris preferred 26 components over 22 components since more components are more distinguishable from each other)  
 
-3. Once you've decided on the ideal component number, update the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF`).  
+## Merge NMF data with subject level data
+1. Once you've decided on the ideal component number, update the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF`).  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
@@ -163,17 +165,15 @@ formatNmfData_CT
 exit
 ```  
 
-4. Add bblid names to the .csv file  
+2. Add bblid names to the .csv file  
   a. Aris says it is safe to assume that the output file is in the exact same order as the bblid list used to run NMF.  
-    1. Use cbind to combine the bblids and results using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
+  b. Use cbind to combine the bblids and results using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
 
-5. Copy to chead  
+3. Copy to chead  
 ```
 scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData
 ```  
 ```
 scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData
 ```  
-6. Merge the NMF and subject data with the script on chead, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MergeNmfSubjData.R`  
-
-7. Run the gam models and FDR correct the p-values using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/GamAnalyses.R`
+4. Merge the NMF and subject data with the script on chead, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MergeNmfSubjData.R`  
