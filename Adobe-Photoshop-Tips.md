@@ -6,27 +6,26 @@
 ## REMOVE BACKGROUND AND ADD DROP SHADOWS
 1. Open Photoshop. File -> Open brain image with black background.
 2. File -> New; under the Preset dropdown menu, choose {yourFileName}; under Background Contents: choose White -> Okay.
-3. Back on the brain image, choose the "Quick Selection Tool," resize the pixels to make the tool selection area fairly large, and click on different areas of the black background until all the background is selected.
+3. Back on the brain image, choose the Quick Selection Tool, resize the pixels to make the tool selection area fairly large, and click on different areas of the black background until all the background is selected.
 4. Command-shift-i to select the brain only.
 5. Command-c to copy the brain.
 6. Command-v to paste into the blank document created earlier. Now your background is white.
-7. To add drop shadows, in the new brain image with the white background, Control-click on Layer 1 in the Layers list (floating window with a tab called "Layers"). This will open the "Layer Style" window.
-8. On the right side of this window, under Blending options: Default -> Click on the Drop Shadow checkbox under Styles, AND also click on the word "Drop Shadow"" for the drop shadows options page to open.
+7. To add drop shadows, in the new brain image with the white background, Control-click on Layer 1 in the Layers list (floating window with a tab called "Layers"). This will open the Layer Style window.
+8. On the right side of this window, under Blending options: Default -> Click on the Drop Shadow checkbox under Styles, AND also click on the word "Drop Shadow" for the drop shadows options page to open.
 9. Distance = 100, Spread = 33, Size = 100; Okay to apply changes. (NOTE: These parameters work well for brain images from Caret, but may need to be adjusted for other images).
 10. Layer -> Flatten image.
-11. Crop image to remove excess white space using the Crop tool.
+11. Crop image to remove excess white space using the Crop Tool.
 12. File -> Save as a .png file.
 
 ## CREATE GRADIENT COLOR BAR
 1. Open Photoshop
 2. Go to File -> New...
-3. Make a custom canvas that is 4 inches (width) and .5 inches (height) and 300 pix/inch. OK.
-4. With your brain image open, select the Eyedropper Tool.
-5. Select the two colors from the brain image you want to create a gradient with (usually the brightest and darkest colors).
-     * NOTE: You will have to click on the "Set Foreground" buttons on the toolbar to switch back and forth between background and foreground colors.
-6. Click on the gradient tool. On the top toolbar (the one that runs across the top of the window), choose the Gradient Picker dropdown menu (may look like a rainbow)
-7. Choose the first box (Foreground to Background). You should see a small preview of what your gradient will look like.
-8. Next, select the Gradient Tool and draw a horizontal line across your white canvas.
+3. Make a custom canvas that is 4 inches (width) and .5 inches (height) and 300 pix/inch. Click OK.
+4. Open the brain image you want to make a color bar for and select the Eyedropper Tool.
+5. Select the colors from the brain image you want to create a gradient with (choose the two colors that represent the extremes on the spectrum). To do this, locate the two overlapping color boxes in your tools panel. Click on the curved arrow to switch between "Set foreground color" and "Set background color." Use the Eyedropper Tool to select the colors.
+6. Back on your white canvas, click on the Gradient Tool. The toolbar that runs across the top of the window will show the gradient options. 
+7. In this toolbar, click on the Gradient Picker dropdown menu (may look like a rainbow). Choose the first box (Foreground to Background). You should see a small preview of what your gradient will look like. Make sure the opacity is set to 100 percent.
+8. Next, with the Gradient Tool selected, draw a horizontal line across your white canvas. This will create your gradient.
 9. Choose the Rectangular Selection Tool and select the entire gradient.
 10. Copy and paste into a new canvas.
 11. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
