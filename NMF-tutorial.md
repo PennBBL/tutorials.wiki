@@ -1,69 +1,48 @@
-Author: Antonia Kaczkurkin    |    Date: Dec. 13, 2017.     |     Replicator: Robert 
-
-WORK IN PROGRESS
-
-## Goal
-To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015).
-
-## Published examples
-1. Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (under review). Gestational age is dimensionally associated with structural brain network abnormalities in adolescence. Manuscript under review at Cerebral Cortex. 
-†Denotes shared first authorship and equal contribution
-
+Author: Antonia Kaczkurkin    |    Date: 05/04/2018     |     Replicator: Anup Sharma 
 
 # T1 NMF Analysis Steps
 
-## PREP DATA
+## Goal
+To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015, 2017).
 
-1. Use the script "DataPrep.R" to preprocess the data. This script will:
+## Published examples
+Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (in press). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
+†Denotes shared first authorship and equal contribution
 
-a. Load all data files
-   
-b. Transform age from months to years
-   
-c. Recode male as 0 and female as 1
-   
-d. Merge the data files
-   
-e. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)
-   
-f. Save the .rds subject level data file
-   
-g. Save the list of the bblids and scanids for the final sample (n=1396)
-   
-h. Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses.
+Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (in press). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
+^ Denotes shared last authorship
 
+## Prep Data
 
-## CREATE MODALITY-SPECIFIC MASKS
+1. Use the script "/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R" to preprocess the data. This script will:  
+  a. Load all data files  
+  b. Transform age from months to years and define age squared  
+  c. Recode male as 0, female as 1 and make sex a factor  
+  d. Define a binary variable for race (white=1; non-white=2) and make the variable a factor  
+  e. Merge the data files  
+  f. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)  
+  g. Save the .rds subject level data file  
+  h. Save the list of the bblids and scanids for the final sample (n=1396)  
+  i. Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses  
 
-1. Use the scripts "MakeCtMask" or "MakeRavensMask" to create modality-specific masks.
-   
-NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
+## Create Modality Specific Masks
 
-2. The Ravens script will:
-   
-a. Combine the cortical and subcortical priors (areas of coverage).
-   
-b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.
-   
-NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil's method.
-
-3. The CT script will:
-   
-a. Input the images that passed QA
-   
-b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.
-   
-c. Average all individual subject masks together.
-   
-d. Binarize and threshold the averaged mask.
-      1. We decided to use a threshold of .9 for the CT mask.
-
-4. Look at the masks
-
+1. Use the scripts "MakeCtMask" or "MakeRavensMask" to create modality-specific masks.  
+  NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
+2. The Ravens script will:  
+  a. Combine the cortical and subcortical priors (areas of coverage).  
+  b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
+     NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil's method.  
+3. The CT script will:  
+  a. Input the images that passed QA  
+  b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
+  c. Average all individual subject masks together.  
+  d. Binarize and threshold the averaged mask.  
+    1. We decided to use a threshold of .9 for the CT mask.  
+4. Look at the masks  
 fslview /data/joy/BBL/studies/pnc/template/pnc_template_brain_2mm.nii.gz coverageMask.nii.gz n1396_ctMask_thr6_2mm.nii.gz n1396_ctMask_thr6_2mm_withCerebellumBrainstem.nii.gz &
 
-
-## NMF ANALYSES
+## NMF Analyses
 
 1. Look for missing data using the scripts, "FindMissingCt.sh" and "FindMissingRavens.sh"
    
@@ -116,7 +95,7 @@ scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/rave
 a. Be sure to check that the output directory for the error files is correctly specified in submit_script_extractBasesMT.sh.
 
 
-## OUTPUT
+## Output
 
 1. Look at the results on cbica
     
