@@ -29,16 +29,19 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 1. Use the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask` to create modality-specific masks.  
   NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
+
 2. The Ravens script will:  
   a. Combine the cortical and subcortical priors (areas of coverage).  
   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
      NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil's method.  
+
 3. The CT script will:  
   a. Input the images that passed QA  
   b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
   c. Average all individual subject masks together.  
   d. Binarize and threshold the averaged mask.  
     1. We decided to use a threshold of .9 for the CT mask.  
+
 4. Final masks are here:  
  `/data/jux/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz`  
  `/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz`
@@ -47,27 +50,42 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 1. Look for missing data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingCt.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingRavens.sh`  
   a. This script will output a file in subjectData only if missing data is found.  
+
 2. Smooth the data and save the filenames into text files for zipping the data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ct.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ravens.sh`     
   a. To check that the correct number of smoothed files are in the directory: `ls -1 | wc -l`    
   NOTE: We settled on 4mm FWHM smoothing for CT and 8mm FWHM smoothing for Ravens.  
+
 3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
+
 4. Then copy them to CBICA       
   `ssh username@cbica-cluster.uphs.upenn.edu`        
+  
   `sudo -u pncnmf sudosh`       
+  
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm`        
+  
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm`  
+
 5. Extract the files (can also delete the tar file)  
   `tar -xvf n1396_CtData_smoothed4mm.tar.gz`  
+  
   `rm n1396_CtData_smoothed4mm.tar.gz`  
+  
   `ls -1 | wc -l`  
+
 6. Permissions: If you need to allow others permission to access the directory, use:      
   `chmod 777 CT_smoothed4mm/`  
+
 7. Copy the list of bblids and scanids from chead to cbica.            
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData`  
+
 8. Create a text file with the image paths on CBICA. See script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/`"GetFilePaths.sh" on cbica.  
+
 9. Copy the mask from chead to cbica  
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks`  
+  
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks`  
+
 10. Run the sge commands for `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh` using the `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_*.sh` scripts to set up and run this script for multiple components.  
   a. Be sure to check that the output directory for the error files is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`
 
@@ -75,35 +93,51 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 1. Look at the results on cbica  
   `cd /cbica/projects/pncNmf/n1396_t1NMF/results/CT/`  
-  `fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo `ls NumBases18/OPNMF/niiImg/Basis_${i}.nii ` -b 0.004,0.04 -l Hot ; done) &`  
+  
+  `fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo ls NumBases18/OPNMF/niiImg/Basis_${i}.nii -b 0.004,0.04 -l Hot ; done) &`  
+
 2. Calculate reconstruction error:  
   a. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
   `ssh username@cbica-cluster.uphs.upenn.edu`  
+  
   `sudo -u pncnmf sudosh`  
+  
   `cd /cbica/projects/pncNmf/n1396_t1NMF/scripts`  
+  
   `matlab -nodesktop`  
+  
   `addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')`  
+  
   `calcRecError_CT`   
   b. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
   c. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
   `scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures`  
+  
   `scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures`  
   d. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
   e. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   NOTE: We chose the following final components for each modality:  
   CT: 18 (Aris preferred this over 22 because it is consistent with his PNAS paper)  
   Ravens: 26 (Aris preferred 26 components over 22 components since more components are more distinguishable from each other)  
+
 3. Once you've decided on the ideal component number, update the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF`).  
   `cd /cbica/projects/pncNmf/n1396_t1NMF/scripts`  
+  
   `matlab -nodesktop`  
+  
   `formatNmfData_CT`  
+  
   `exit`  
+
 4. Add bblid names to the .csv file  
   a. Aris says it is safe to assume that the output file is in the exact same order as the bblid list used to run NMF.  
     1. Use cbind to combine the bblids and results using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
+
 5. Copy to chead  
   `scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData`  
-  `scp n1396_Nmf26Bases_Ravens_bblids.csv`  
-  `username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData`  
+  
+  `scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData`
+
 6. Merge the NMF and subject data with the script on chead, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MergeNmfSubjData.R`  
+
 7. Run the gam models and FDR correct the p-values using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/GamAnalyses.R`
