@@ -11,7 +11,7 @@
 5. Command-c to copy the brain.
 6. Command-v to paste into the blank document created earlier. Now your background is white.
 7. To add drop shadows, in the new brain image with the white background, Control-click on Layer 1 in the Layers list (floating window with a tab called "Layers"). This will open the "Layer Style" window.
-8. On the right side of this window, under Blending options:Default -> Click on the Drop Shadow checkbox under Styles, AND also click on the word "Drop Shadow"" for the drop shadows options page to open.
+8. On the right side of this window, under Blending options: Default -> Click on the Drop Shadow checkbox under Styles, AND also click on the word "Drop Shadow"" for the drop shadows options page to open.
 9. Distance = 100, Spread = 33, Size = 100; Okay to apply changes. (NOTE: These parameters work well for brain images from Caret, but may need to be adjusted for other images).
 10. Layer -> Flatten image.
 11. Crop image to remove excess white space using the Crop tool.
