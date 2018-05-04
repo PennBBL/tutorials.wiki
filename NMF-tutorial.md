@@ -52,10 +52,10 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   NOTE: We settled on 4mm FWHM smoothing for CT and 8mm FWHM smoothing for Ravens.  
 3. Zip the files using the script "ZipFiles.sh".  
 4. Then copy them to CBICA       
-  ssh kaczkura@cbica-cluster.uphs.upenn.edu        
+  ssh username@cbica-cluster.uphs.upenn.edu        
   sudo -u pncnmf sudosh       
-  scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm        
-  scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm  
+  scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm        
+  scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm  
 5. Extract the files (can also delete the tar file)  
   tar -xvf n1396_CtData_smoothed4mm.tar.gz  
   rm n1396_CtData_smoothed4mm.tar.gz  
@@ -63,11 +63,11 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 6. Permissions: If you need to allow others permission to access the directory, use:      
   chmod 777 CT_smoothed4mm/  
 7. Copy the list of bblids and scanids from chead to cbica.            
-  scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData  
+  scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData  
 8. Create a text file with the image paths on CBICA. See script "GetFilePaths.sh" on cbica.  
 9. Copy the mask from chead to cbica  
-  scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks  
-  scp -r akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks  
+  scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks  
+  scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks  
 10. Run the sge commands for submit_script_extractBasesMT.sh using the "Run_NMF_*.sh" scripts to set up and run this script for multiple components.  
   a. Be sure to check that the output directory for the error files is correctly specified in submit_script_extractBasesMT.sh.
 
@@ -78,7 +78,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo `ls NumBases18/OPNMF/niiImg/Basis_${i}.nii ` -b 0.004,0.04 -l Hot ; done) &  
 2. Calculate reconstruction error:  
   a. After running a range of components (2-30, evens), you need to calculate the reconstruction error to help you to determine the ideal number of components to use.  
-  ssh kaczkura@cbica-cluster.uphs.upenn.edu  
+  ssh username@cbica-cluster.uphs.upenn.edu  
   sudo -u pncnmf sudosh  
   cd /cbica/projects/pncNmf/n1396_t1NMF/scripts  
   matlab -nodesktop  
@@ -86,8 +86,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   calcRecError_CT   
   b. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
   c. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
-  scp reconstructionError_CT.png akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures  
-  scp reconstructionErrorGradient_CT.png akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures  
+  scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures  
+  scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures  
   d. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
   e. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   NOTE: We chose the following final components for each modality:  
@@ -102,8 +102,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   a. Aris says it is safe to assume that the output file is in the exact same order as the bblid list used to run NMF.  
     1. Use cbind to combine the bblids and results using the script "Add_bblids.R".  
 5. Copy to chead  
-  scp n1396_Nmf18Bases_CT_bblids.csv akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData  
+  scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData  
   scp n1396_Nmf26Bases_Ravens_bblids.csv  
-  akaczkurkin@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData  
+  username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData  
 6. Merge the NMF and subject data with the script on chead, "MergeNmfSubjData.R".  
 7. Run the gam models and FDR correct the p-values using the script "GamAnalyses.R".
