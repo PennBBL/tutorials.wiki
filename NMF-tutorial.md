@@ -58,10 +58,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
 
 4. Then copy them to CBICA       
-  `ssh username@cbica-cluster.uphs.upenn.edu`        
-  
-  `sudo -u pncnmf sudosh`       
-  
+  `ssh username@cbica-cluster.uphs.upenn.edu`  
+  `sudo -u pncnmf sudosh`  
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm`        
   
   `scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm`  
