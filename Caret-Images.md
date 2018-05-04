@@ -25,7 +25,7 @@
         a. Choose Metric
         b. Next  
      2. Volume Selection
-        a. Click on "Add Volumes from disk"    
+a. Click on "Add Volumes from disk"    
         b. Navigate to where you saved the image files on your local computer   
         c. Choose all the files you want to load   
         d. Open   
