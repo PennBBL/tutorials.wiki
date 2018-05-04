@@ -1,7 +1,7 @@
-**Author**: Antonia Kaczkurkin
+**Author**: Antonia Kaczkurkin  
 **Date**: 05/04/2018   
-**Replicator**: Sophia Park
-**Goal**: To generate brain images using Caret 
+**Replicator**: Sophia Park  
+**Goal**: To generate brain images using Caret  
 
 ## Download the 64-bit version of Caret for Mac & Ted's smooth brain templates 
 1. Download caret at http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
