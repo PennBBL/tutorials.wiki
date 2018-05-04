@@ -3,34 +3,40 @@
 **Replicator**: Sophia Park
 **Goal**: To generate brain images using Caret 
 
-## Download Caret & Ted's Template 
-1. Download caret: http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
-2. Download the templates that Ted uses, then:   
+## Download the 64-bit version of Caret for Mac & Ted's smooth brain templates 
+1. Download caret at http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
+2. Download the smooth brain templates that Ted uses, then:   
      1. Go to /Applications/caret/data_files/standard_mesh_atlases/  
      2. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.  
+     3. Save Ted's templates for the left and right brain as well as the atlases.csv in this folder.
 
-## Configurations and Settings in Caret   
+## Configurations and settings in Caret   
 1. Open Caret (Applications/caret/bin_macosx64/caret5)    
-2. If opening a spec file for the first time:  
+2. If opening a spec file (brain template) for the first time:  
      1. Go to File -> Open Spec file...  
-     2. /Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED /Human.PALS.LEFT  
-     3. Load  
+     2. /Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT  
+     3. Open
+     4. Load  
 3. Or if you have already opened a spec file before:  
      1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT  
      2. Load  
 4. Go to Attributes -> Map volume(s) to surface(s)  
-     1. Choose Metric -> Next  
-     2. Click on "Add Volume from disk"    
-        a. Navigate to where you saved the NMF nii files   
-        b. Choose all the *.nii files you want to load   
-        c. Open   
-        d. Next   
-     3. Click on "Map to caret with atlas"  
-        a. Space: Choose FLIRT  
-        b. Atlas: Choose the hemisphere that matches the spec file you loaded (LEFT hemisphere).  
-        c. Only select "Show Mapping to Average Fiducial Surface" (the first button).  
-        d. Okay  
-        e. Next  
+     1. Data Mapping Type
+        a. Choose Metric
+        b. Next  
+     2. Volume Selection
+        a. Click on "Add Volumes from disk"    
+        b. Navigate to where you saved the image files on your local computer   
+        c. Choose all the files you want to load   
+        d. Open   
+        e. Next   
+     3. Spec File and Surface Selection
+        a. Click on "Map to Caret With Atlas" (Note: if this button cannot be selected, then you are probably missing the atlases.csv in the templates folder). 
+        b. Space: Choose FLIRT  
+        c. Atlas: Choose the hemisphere that matches the spec file you loaded (e.g., LEFT hemisphere).  
+        d. Only select "Show Mapping to Average Fiducial Surface" (the first button).  
+        e. Okay  
+        f. Next  
      4. Data File naming  
         a. Don't change anything  
         b. Next  
@@ -39,15 +45,16 @@
         b. Next  
         c. Finish  
         d. Wait for the summary box to appear. Close.  
-5. On the caret diaglog box:  
-     1. Click on D/C  
-     2. Primary Overlay, Data type: Choose Metric.  
-     3. Use the M and L buttons at the top of the screen to switch views quickly.  
-     4. At the top of the D/C page, change Page Selection to Metric Settings  
-        a. Click on User scale, play with Pos Min/Max to get a good view of the results.  
-        b. Change color palette, if desired  
-        c. Display mode = Positive, Negative, or Both (depends if you have positive and negative results).  
-        d. Check the box "Display color bar"  
+5. To see the loaded image:  
+     1. Click on D/C in the upper right hand corner of the image window. This will open the Display Control window.
+        1. In the Primary Overlay section, under the Data Type drop down menu, choose Metric 
+        2. At the top of the D/C window, change the Page Selection drop down menu to Metric Settings. Possible options:  
+           a. Click on User scale, play with Pos Min/Max to get a good view of the results
+           b. Use the drop down Palette menu to change the color palette, if desired  
+           c. Display mode = Positive, Negative, or Both (depends if you have positive and negative values)
+           d. You also have the option to check the box "Display color bar"  
+     2. Back in the image window, use the M and L buttons at the top of the image window to switch between medial and lateral views
+       1. NOTE: If you click directly on the brain image, it will create small green squares which are difficult to get rid of. If you want to rotate the image without creating green squares, click and drag your cursor on the black background to rotate the brain.
 6. OPTIONAL: Custom color palettes in caret:  
      1. Go to Attributes  
      2. Palette  
@@ -65,13 +72,12 @@
          c. Your palette should now appear in the Palette dropdown menu.  
          d. You may need to choose Positive only if your palette range only contains positive numbers.  
 
-## Capture high resolution pictures
+## Capture high resolution Caret images 
 Once you are happy with the settings above:
-1. go to File -> Capture image of window
-1. Check "Popup Dialogue to Adjust Captured Image Size"
-1. Check "Save to File"
-1. Click on "Name..."
-1. Navigate to folder where you want to save the image and name it. Choose Save to close window.
-1. Click on "Capture"
-1. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
-1. File should be saved in the folder you specified.
+1. Go to File -> Capture image of window
+2. Check "Popup Dialogue to Adjust Captured Image Size"
+3. Check "Save to File"
+4. Click on "Name..."
+5. Navigate to the folder where you want to save the image and name it. Choose Save to close window.
+6. Click on "Capture"
+7. When the image size box appears, change resolution to 300 Pixels/inch and choose OK.
