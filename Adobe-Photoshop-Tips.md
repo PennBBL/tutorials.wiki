@@ -32,11 +32,11 @@
 12. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
 
 ## CREATE A RING
-1. Open Photoshop. File -> Open the image to draw the ring on
-2. Select the "Ellipse Tool" and while holding down the shift key, draw a circle. It will be filled.
-3. At the bottom of the layers panel, click on effects (fx) and choose "Stroke." Change the color of the ring and it's size.
+1. Open Photoshop. File -> Open the image to draw the ring on.
+2. Select the Ellipse Tool and while holding down the shift key, draw a circle. It will be filled.
+3. At the bottom of the Layers panel (floating window with a tab called "Layers"), click on effects (fx) and choose "Stroke." Change the color of the ring and it's size.
 4. In the same window at the top left hand side, click on "Blending Options: Default" and change the Fill Opacity to 0 percent. Click Okay. 
-5. Move and resize your ring using the Move Tool.
+5. Move and resize your ring using the Move Tool. Hold shift while dragging on the image corners to lock the ratio while resizing.
 
 ## COMBINE IMAGES
 1. Open Photoshop. File -> New -> Preset: US paper (to create an 8.5 by 11 blank doc)
