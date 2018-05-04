@@ -26,9 +26,10 @@
 6. Back on your white canvas, click on the Gradient Tool. The toolbar that runs across the top of the window will show the gradient options. 
 7. In this toolbar, click on the Gradient Picker dropdown menu (may look like a rainbow). Choose the first box (Foreground to Background). You should see a small preview of what your gradient will look like. Make sure the opacity is set to 100 percent.
 8. Next, with the Gradient Tool selected, draw a horizontal line across your white canvas. This will create your gradient.
-9. Choose the Rectangular Selection Tool and select the entire gradient.
-10. Copy and paste into a new canvas.
-11. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
+9. Save the image.
+10. Choose the Rectangular Selection Tool and select the entire gradient.
+11. Copy and paste into your final figure.
+12. Choose the Move Tool and hold shift while dragging on the image corners to lock the ratio while resizing.
 
 ## CREATE A RING
 1. Open Photoshop. File -> Open the image to draw the ring on
