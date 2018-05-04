@@ -22,7 +22,7 @@
      2. Load  
 4. Go to Attributes -> Map volume(s) to surface(s)  
      1. Data Mapping Type  
-        a. Choose Metric
+        a. Choose Metric  
         b. Next  
      2. Volume Selection  
         a. Click on "Add Volumes from disk"  
@@ -53,7 +53,7 @@
            b. Use the drop down Palette menu to change the color palette, if desired  
            c. Display mode = Positive, Negative, or Both (depends if you have positive and negative values)  
            d. You also have the option to check the box "Display color bar"  
-     2. Back in the image window, use the M and L buttons at the top of the image window to switch between medial and lateral views
+     2. Back in the image window, use the M and L buttons at the top of the image window to switch between medial and lateral views  
        a. NOTE: If you click directly on the brain image, it will create small green squares which are difficult to get rid of. If you want to rotate the image without creating green squares, click and drag your cursor on the black background to rotate the brain.
 6. OPTIONAL: Custom color palettes in caret:  
      1. Go to Attributes  
