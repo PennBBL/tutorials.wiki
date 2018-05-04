@@ -21,17 +21,17 @@
      1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT  
      2. Load  
 4. Go to Attributes -> Map volume(s) to surface(s)  
-     1. Data Mapping Type
+     1. Data Mapping Type  
         a. Choose Metric
         b. Next  
-     2. Volume Selection
-a. Click on "Add Volumes from disk"    
+     2. Volume Selection  
+        a. Click on "Add Volumes from disk"  
         b. Navigate to where you saved the image files on your local computer   
         c. Choose all the files you want to load   
         d. Open   
         e. Next   
-     3. Spec File and Surface Selection
-        a. Click on "Map to Caret With Atlas" (Note: if this button cannot be selected, then you are probably missing the atlases.csv in the templates folder). 
+     3. Spec File and Surface Selection  
+        a. Click on "Map to Caret With Atlas" (Note: if this button cannot be selected, then you are probably missing the atlases.csv in the templates folder).  
         b. Space: Choose FLIRT  
         c. Atlas: Choose the hemisphere that matches the spec file you loaded (e.g., LEFT hemisphere).  
         d. Only select "Show Mapping to Average Fiducial Surface" (the first button).  
@@ -49,12 +49,12 @@ a. Click on "Add Volumes from disk"
      1. Click on D/C in the upper right hand corner of the image window. This will open the Display Control window.
         1. In the Primary Overlay section, under the Data Type drop down menu, choose Metric 
         2. At the top of the D/C window, change the Page Selection drop down menu to Metric Settings. Possible options:  
-           a. Click on User scale, play with Pos Min/Max to get a good view of the results
+           a. Click on User scale, play with Pos Min/Max to get a good view of the results  
            b. Use the drop down Palette menu to change the color palette, if desired  
-           c. Display mode = Positive, Negative, or Both (depends if you have positive and negative values)
+           c. Display mode = Positive, Negative, or Both (depends if you have positive and negative values)  
            d. You also have the option to check the box "Display color bar"  
      2. Back in the image window, use the M and L buttons at the top of the image window to switch between medial and lateral views
-       1. NOTE: If you click directly on the brain image, it will create small green squares which are difficult to get rid of. If you want to rotate the image without creating green squares, click and drag your cursor on the black background to rotate the brain.
+       a. NOTE: If you click directly on the brain image, it will create small green squares which are difficult to get rid of. If you want to rotate the image without creating green squares, click and drag your cursor on the black background to rotate the brain.
 6. OPTIONAL: Custom color palettes in caret:  
      1. Go to Attributes  
      2. Palette  
