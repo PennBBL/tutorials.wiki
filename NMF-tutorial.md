@@ -14,7 +14,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 ## Prep Data
 
-1. Use the script "/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R" to preprocess the data. This script will:  
+1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
   a. Load all data files  
   b. Transform age from months to years and define age squared  
   c. Recode male as 0, female as 1 and make sex a factor  
