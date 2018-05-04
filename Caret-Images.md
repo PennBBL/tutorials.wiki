@@ -1,6 +1,6 @@
-**Author**: xxx   
-**Date**: xx/xx/2018   
-**Replicator**: xxx  
+**Author**: Antonia Kaczkurkin
+**Date**: 05/04/2018   
+**Replicator**: Sophia Park
 **Goal**: To generate brain images using Caret 
 
 ## Download Caret & Ted's Template 
