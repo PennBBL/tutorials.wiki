@@ -41,7 +41,7 @@
         a. Don't change anything  
         b. Next  
      5. Mapping Algorithm  
-        a. Choose: METRIC_MAXIMUM_VOXEL  
+        a. The user should determine which mapping algorithm to choose based on the goal of the projection (but for NMF we typically use METRIC_MAXIMUM_VOXEL)  
         b. Next  
         c. Finish  
         d. Wait for the summary box to appear. Close.  
