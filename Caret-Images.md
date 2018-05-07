@@ -5,7 +5,7 @@
 
 ## Download the 64-bit version of Caret for Mac & Ted's smooth brain templates 
 1. Download caret at http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
-2. Download the smooth brain templates that Ted uses, then:   
+2. Download the smooth brain templates that Ted uses here (), then:   
      1. Go to /Applications/caret/data_files/standard_mesh_atlases/  
      2. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.  
      3. Save Ted's templates for the left and right brain as well as the atlases.csv in this folder.
