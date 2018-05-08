@@ -15,15 +15,14 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 ## Prep Data
 
 1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
-  a. Load all data files  
-  b. Transform age from months to years and define age squared  
+  a. Load the relevant data files  
+  b. Transform age from months to years  
   c. Recode male as 0, female as 1 and make sex a factor  
   d. Define a binary variable for race (white=1; non-white=2) and make the variable a factor  
   e. Merge the data files  
   f. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)  
-  g. Save the .rds subject level data file  
-  h. Save the list of the bblids and scanids for the final sample (n=1396)  
-  i. Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses  
+  g. Save the .rds subject level data file (n=1396)    
+  h. Save the list of bblids and scanids for the final sample
 
 ## Create Modality Specific Masks
 
