@@ -43,8 +43,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
      NOTE: Systematic tests revealed that the NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
 
 4. Final masks are here:  
- `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ctMask_thr9_2mm.nii.gz`  
- `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ravensMask_thr01_2mm.nii.gz`
+ ``/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ctMask_thr9_2mm.nii.gz``  
+ ``/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ravensMask_thr01_2mm.nii.gz``
 
 ## NMF Analyses
 
