@@ -144,13 +144,23 @@ addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/')
 ```
 calcRecError_CT
 ```  
+OR
+```
+calcRecError_Ravens
+```  
 2. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
 3. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
 ```
-scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
+scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
 ```  
 ```
-scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/tablesFigures
+scp reconstructionErrorGradient_CT.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
+```  
+```
+scp reconstructionError_Ravens.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
+```  
+```
+scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
 ```  
 4. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
 5. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
