@@ -81,7 +81,13 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_
 tar -xvf n1396_CtData_smoothed4mm.tar.gz
 ```  
 ```
+tar -xvf n1396_RavensData_smoothed8mm.tar.gz
+```  
+```
 rm n1396_CtData_smoothed4mm.tar.gz
+```  
+```
+rm n1396_RavensData_smoothed8mm.tar.gz
 ```  
 ```
 ls -1 | wc -l
@@ -89,7 +95,10 @@ ls -1 | wc -l
 
 6. Permissions: If you need to allow others permission to access the directory, use:      
 ```
-chmod 777 CT_smoothed4mm/
+chmod -R g+rwX CT_smoothed4mm/
+```  
+```
+chmod -R g+rwX Ravens_smoothed8mm/
 ```  
 
 7. Copy the list of bblids and scanids from chead to cbica.            
