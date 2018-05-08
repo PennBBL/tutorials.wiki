@@ -165,11 +165,11 @@ scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/j
 4. Use firefox to view on chead and sftp to copy them to local computer (if desired).  
 5. We calculate the reconstruction error as the Frobenius between the data and the estimated non-negative approximation. At the end, two figures are produced. The first gives the reconstruction error as a function of the estimated number of components, while the second one gives its gradient. Look at the gradient plot (the one increasing): the aim is to find the "elbow" of the plot, i.e., when the change seems to saturate. This is your ideal number of components.  
   NOTE: We chose the following final components for each modality:  
-  CT: 18 (Aris preferred this over 22 because it is consistent with his PNAS paper)  
-  Ravens: 26 (Aris preferred 26 components over 22 components since more components are more distinguishable from each other)  
+  CT: 18 (Aris preferred the 18-component solution based on the reconstruction error figures. It is also consistent with his PNAS paper).  
+  Ravens: 26 (Aris preferred the 26-component solution based on the reconstruction error figures. It is also consistent with the pncPreterm paper).  
 
 ## Merge NMF data with subject level data
-1. Once you've decided on the ideal component number, update the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF`).  
+1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
 ```  
@@ -178,6 +178,10 @@ matlab -nodesktop
 ```  
 ```
 formatNmfData_CT
+```  
+OR
+```
+formatNmfData_Ravens
 ```  
 ```
 exit
