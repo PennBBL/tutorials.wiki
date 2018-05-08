@@ -117,7 +117,7 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
 ```  
 
 10. Run the sge commands for `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh` using the `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_*.sh` scripts to set up and run this script for multiple components.  
-  a. Be sure to check that the output directory for the error files is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`
+  a. Be sure to check that the output directory for the error files is correctly specified in `submit_script_extractBasesMT.sh`
 
 ## Output
 
