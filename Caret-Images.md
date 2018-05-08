@@ -5,20 +5,24 @@
 
 ## Download the 64-bit version of Caret for Mac & Ted's smooth brain templates 
 1. Download caret at http://brainvis.wustl.edu/wiki/index.php/Caret:Download   
-2. Download the smooth brain templates that Ted uses here (), then:   
-     1. Go to /Applications/caret/data_files/standard_mesh_atlases/  
-     2. Make a new folder called "standard_mesh_atlases_TED" in this directory, so that you don't overwrite the default templates.  
-     3. Save Ted's templates for the left and right brain as well as the atlases.csv in this folder.
+2. Download the smooth brain templates that Ted uses from here: `/data/joy/BBL/tutorials/exampleData/CaretTemplates/standard_mesh_atlases_TED`  
+   `sftp {username}@chead.uphs.upenn.edu`  
+   `cd /data/joy/BBL/tutorials/exampleData/CaretTemplates`  
+   `get standard_mesh_atlases_TED`  
+3. Next, Put Ted's templates in the Caret folder:   
+     1. On your local computer, go to `/Applications/caret/data_files/standard_mesh_atlases/`  
+     2. Move the folder you downloaded ("standard_mesh_atlases_TED") into this directory, but don't overwrite the default templates ("standard_mesh_atlases").  
+     3. You should now have Ted's templates for the left and right brain as well as the file "atlases.csv" in this folder.
 
 ## Configurations and settings in Caret   
-1. Open Caret (Applications/caret/bin_macosx64/caret5)    
+1. Open Caret: `Applications/caret/bin_macosx64/caret5`    
 2. If opening a spec file (brain template) for the first time:  
      1. Go to File -> Open Spec file...  
-     2. /Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT  
+     2. `/Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT`  
      3. Open
      4. Load  
 3. Or if you have already opened a spec file before:  
-     1. File -> Open recent Spec file -> /standard_mesh_atlases_TED/Human.PALS.LEFT  
+     1. File -> Open recent Spec file -> `/standard_mesh_atlases_TED/Human.PALS.LEFT`  
      2. Load  
 4. Go to Attributes -> Map volume(s) to surface(s)  
      1. Data Mapping Type  
