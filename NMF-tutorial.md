@@ -168,7 +168,7 @@ scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/j
   CT: 18 (Aris preferred the 18-component solution based on the reconstruction error figures. It is also consistent with his PNAS paper).  
   Ravens: 26 (Aris preferred the 26-component solution based on the reconstruction error figures. It is also consistent with the pncPreterm paper).  
 
-## Merge NMF data with subject level data
+## Format the output
 1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
 ```
 cd /cbica/projects/pncNmf/n1396_t1NMF/scripts
@@ -188,14 +188,14 @@ exit
 ```  
 
 2. Add bblid names to the .csv file  
-  a. Aris says it is safe to assume that the output file is in the exact same order as the bblid list used to run NMF.  
-  b. Use cbind to combine the bblids and results using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
+  a. The subjects in the output file are in the exact same order as the bblid list used to run NMF.  
+  b. Use cbind to combine the bblids and components using the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Add_bblids.R`  
 
 3. Copy to chead  
 ```
-scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData
+scp n1396_Nmf18Bases_CT_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
 ```
-scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData
+scp n1396_Nmf26Bases_Ravens_bblids.csv username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData
 ```  
-4. Merge the NMF and subject data with the script on chead, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MergeNmfSubjData.R`  
+4. Merge the NMF components and subject-level data of interest for your individual project.
