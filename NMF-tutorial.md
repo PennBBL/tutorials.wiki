@@ -56,7 +56,8 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   a. This script will output a file in subjectData only if missing data is found.  
 
 2. Smooth the data and save the filenames into a text file for zipping the data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ct.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ravens.sh`     
-  a. To check that the correct number of smoothed files are in the directory: `ls -1 | wc -l`    
+  a. To check that the correct number of smoothed files are in the directory:  
+  `ls -1 | wc -l`    
   NOTE: After systematic testing, we settled on 4mm FWHM smoothing for CT and 8mm FWHM smoothing for Ravens.  
 
 3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
