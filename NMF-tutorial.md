@@ -27,7 +27,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 ## Create Modality Specific Masks
 
-1. Use the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask` to create modality-specific masks.  
+1. Use the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask.sh` to create modality-specific masks.  
   NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
 
 2. The CT script will:  
