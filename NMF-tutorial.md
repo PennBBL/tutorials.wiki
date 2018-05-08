@@ -31,19 +31,20 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 2. The CT script will:  
   a. Input the images that passed QA  
-  b. Based on Phil's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
+  b. Based on Phil Cook's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
   c. Average all individual subject masks together.  
   d. Binarize and threshold the averaged mask.  
-    1. We decided to use a threshold of .9 for the CT mask.  
+    1. After systematic testing of different thresholds, we decided to use a threshold of .9 for the CT mask.  
 
 3. The Ravens script will:  
   a. Combine the cortical and subcortical priors (areas of coverage).  
+     See TemplateCreation wiki (https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
   b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
-     NOTE: Tests revealed that the NMF components were cleaner with this liberal mask than with a mask that was created with Phil's method.  
+     NOTE: Systematic tests revealed that the NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
 
 4. Final masks are here:  
- `/data/jux/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz`  
- `/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz`
+ `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ctMask_thr9_2mm.nii.gz`  
+ `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ravensMask_thr01_2mm.nii.gz`
 
 ## NMF Analyses
 
