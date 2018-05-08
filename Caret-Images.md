@@ -18,7 +18,7 @@
 1. Open Caret: `Applications/caret/bin_macosx64/caret5`    
 2. If opening a spec file (brain template) for the first time:  
      1. Go to File -> Open Spec file...  
-     2. `/Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT`  
+     `/Computer/Applications/caret/data_files/standard_mesh_atlases/standard_mesh_atlases_TED/Human.PALS.LEFT`  
      3. Open
      4. Load  
 3. Or if you have already opened a spec file before:  
