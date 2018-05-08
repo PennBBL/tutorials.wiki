@@ -148,8 +148,8 @@ OR
 ```
 calcRecError_Ravens
 ```  
-2. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the scripts folder.  
-3. Move the gradient figures to chead (since sudo doesn't allow -Y to see figures and sftp on cbica doesn't seem to work):  
+2. The script will run for a few minutes and then the reconstruction error figures will be saved as .png files in the folder: `/cbica/projects/pncNmf/n1396_t1NMF/figures`  
+3. Move the gradient figures to chead:  
 ```
 scp reconstructionError_CT.png username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/tablesFigures
 ```  
