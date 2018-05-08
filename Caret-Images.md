@@ -13,7 +13,7 @@
      1. On your local computer, go to `/Applications/caret/data_files/standard_mesh_atlases/`  
      2. Move the folder you downloaded ("standard_mesh_atlases_TED") into this directory, but don't overwrite the default templates ("standard_mesh_atlases").  
      3. You should now have Ted's templates for the left and right brain as well as the file "atlases.csv" in this folder.  
-   NOTE: You need to warp your .nii files into MNI space for Caret. See NMF tutorial for instructions.
+4. NOTE: You need to warp your .nii files into MNI space for Caret. See NMF tutorial for instructions.
 
 ## Configurations and settings in Caret   
 1. Open Caret: `Applications/caret/bin_macosx64/caret5`    
