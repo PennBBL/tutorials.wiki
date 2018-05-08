@@ -9,7 +9,7 @@
    `sftp {username}@chead.uphs.upenn.edu`  
    `cd /data/joy/BBL/tutorials/exampleData/CaretTemplates`  
    `get standard_mesh_atlases_TED`  
-3. Next, Put Ted's templates in the Caret folder:   
+3. Next, put Ted's templates in the Caret folder:   
      1. On your local computer, go to `/Applications/caret/data_files/standard_mesh_atlases/`  
      2. Move the folder you downloaded ("standard_mesh_atlases_TED") into this directory, but don't overwrite the default templates ("standard_mesh_atlases").  
      3. You should now have Ted's templates for the left and right brain as well as the file "atlases.csv" in this folder.
