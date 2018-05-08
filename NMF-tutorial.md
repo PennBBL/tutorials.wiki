@@ -70,10 +70,10 @@ ssh username@cbica-cluster.uphs.upenn.edu
 sudo -u pncnmf sudosh
 ```  
 ```
-scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm
 ```  
 ```
-scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm
 ```  
 
 5. Extract the files (can also delete the tar file)  
@@ -94,17 +94,17 @@ chmod 777 CT_smoothed4mm/
 
 7. Copy the list of bblids and scanids from chead to cbica.            
 ```
-scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
 ```  
 
 8. Create a text file with the image paths on CBICA. See script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/GetFilePaths.sh` on cbica.  
 
 9. Copy the mask from chead to cbica  
 ```
-scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
 ```   
 ```
-scp -r username@chead.uphs.upenn.edu:/data/joy/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
+scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
 ```  
 
 10. Run the sge commands for `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh` using the `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_*.sh` scripts to set up and run this script for multiple components.  
