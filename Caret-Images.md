@@ -59,22 +59,23 @@
            d. You also have the option to check the box "Display color bar"  
      2. Back in the image window, use the M and L buttons at the top of the image window to switch between medial and lateral views  
        a. NOTE: If you click directly on the brain image, it will create small green squares which are difficult to get rid of. If you want to rotate the image without creating green squares, click and drag your cursor on the black background to rotate the brain.
-6. OPTIONAL: Custom color palettes in caret:  
-     1. Go to Attributes  
-     2. Palette  
-     3. Edit...  
-     4. New...  
-     5. Give it a name, then click on OK  
-     6. Choose either "New Empty Palette" for a blank palette or "Copy Palette" if you are adjusting an existing palette  
-     7. Click on the + sign to add rows or - to delete rows. 
-     8. Click on the color button (may say "missing" at first) to change colors  
-     9. NOTE: the numbers next to the palette color names define the range of the palette. Depending on the data you want to plot, you may need to do trial and error to get these numbers to cover the range of your data.  
-     10. When done adjusting colors, take a screen shot (command-shift-4) to document the palette colors and numbers to recreate later. The palette will not be saved when you close Caret or load a new spec file.  
-     11. To apply to your image:  
-         a. Click on D/C  
-         b. Change Page Selection to Metric Settings  
-         c. Your palette should now appear in the Palette dropdown menu.  
-         d. You may need to choose Positive only if your palette range only contains positive numbers.  
+
+## Optional: Custom color palettes in Caret  
+1. Go to Attributes  
+2. Palette  
+3. Edit...  
+4. New...  
+5. Give it a name, then click on OK  
+6. Choose either "New Empty Palette" for a blank palette or "Copy Palette" if you are adjusting an existing palette  
+7. Click on the + sign to add rows or - to delete rows. 
+8. Click on the color button (may say "missing" at first) to change colors  
+9. NOTE: the numbers next to the palette color names define the range of the palette. Depending on the data you want to plot, you may need to do trial and error to get these numbers to cover the range of your data.  
+10. When done adjusting colors, take a screen shot (command-shift-4) to document the palette colors and numbers to recreate later. The palette will not be saved when you close Caret or load a new spec file.  
+11. To apply to your image:  
+    a. Click on D/C  
+    b. Change Page Selection to Metric Settings  
+    c. Your palette should now appear in the Palette dropdown menu.  
+    d. You may need to choose Positive only if your palette range only contains positive numbers.  
 
 ## Capture high resolution Caret images 
 Once you are happy with the settings above:
