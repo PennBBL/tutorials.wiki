@@ -119,19 +119,9 @@ scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensM
     a. First, check that the output directory for the error files is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`  
     b. Also make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`  
     c. Then, run the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`  
-       1. This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens).  
+      This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens).  
     d. The system will email you when each job is started and finished.  
     e. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) may take less than one hour, while more computationally demanding cases (30 components) can take more than 12 hours to run.  
-
-## Output
-
-1. Look at the results on cbica  
-```
-cd /cbica/projects/pncNmf/n1396_t1NMF/results/CT/
-```  
-```
-fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz $(for i in {1..18}; do echo ls NumBases18/OPNMF/niiImg/Basis_${i}.nii -b 0.004,0.04 -l Hot ; done) &
-```  
 
 ## Calculate the reconstruction error
   
@@ -140,10 +130,10 @@ fslview /cbica/projects/pncNmf/n1396_t1NMF/images/pnc_template_brain_2mm.nii.gz 
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
 ```
-sudo -u pncnmf sudosh`  
+sudo -u pncnmf sudosh  
 ```
 ```
-cd /cbica/projects/pncNmf/n1396_t1NMF/scripts`  
+cd /cbica/projects/pncNmf/n1396_t1NMF/scripts  
 ```  
 ```
 matlab -nodesktop
