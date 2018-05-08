@@ -34,7 +34,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
   b. Based on Phil Cook's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
   c. Average all individual subject masks together.  
   d. Binarize and threshold the averaged mask.  
-    1. After systematic testing of different thresholds, we decided to use a threshold of .9 for the CT mask.  
+     NOTE: After systematic testing of different thresholds, we decided to use a threshold of .9 for the CT mask.  
 
 3. The Ravens script will:  
   a. Combine the cortical and subcortical priors (areas of coverage).  
