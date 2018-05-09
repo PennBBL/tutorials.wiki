@@ -14,7 +14,7 @@ Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciri
 
 ## Running NMF on CBICA
 
-NOTE: NMF is run on CBICA because the scripts interface with programs developed by Aris Sotiras. The NMF project folder on CBICA (pncnmf) is only writable by those with read/write permission to pncnmf. To receive permission to write to this folder, see wiki: CBICA Group Access. 
+NOTE: NMF is run on CBICA because the scripts interface with programs developed by Aris Sotiras. The NMF project folder on CBICA (pncnmf) is only writable by those with read/write permission to pncnmf. To receive permission to write to this folder, see wiki: https://github.com/PennBBL/tutorials/wiki/CBICA-Access. 
 
 *Input data*: NMF requires a .csv file with the paths to the smoothed brain images for each subject and a mask.  
 
