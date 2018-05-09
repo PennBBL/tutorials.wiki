@@ -1,4 +1,4 @@
-Author: Antonia Kaczkurkin    |    Date: 05/04/2018     |     Replicator: Anup Sharma 
+Author: Antonia Kaczkurkin    |    Date: 05/09/2018     |     Replicator: Anup Sharma 
 
 # T1 NMF Analysis Steps
 
@@ -12,68 +12,15 @@ Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moor
 Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (in press). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
 ^ Denotes shared last authorship
 
-*Input data*: briefly describe the appropriate shape, class, and dimensionality of expected input data.
+NOTE: NMF is run on CBICA because the scripts interface with programs developed by Aris Sotiras. The NMF project folder on CBICA (pncnmf) is only writable by those with read/write permission to pncnmf. To receive permission to write to this folder, see wiki: CBICA Group Access. 
 
-*Path to example input data*: every tutorial should have a _small_ example dataset-- no more than n=20.  Example data should be placed here `/data/joy/BBL/tutorials/exampleData`.
+*Input data*: NMF requires a .csv file with the paths to the smoothed brain images for each subject and a mask.  
 
-*Code*: code should be in this `tutorials` repo and in `/data/joy/BBL/tutorials/code`.
+*Path to example input data*: Example input file for 20 subjects is here: `/cbica/projects/pncNmf/NMFtutorial/subjectData/n20_CtPaths.csv`.
 
-*Syntax*: how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.  
+*Code*: The code to run NMF is in `/cbica/projects/pncNmf/NMFtutorial/scripts`.
 
-*Output*: simple but comprehensive description of the output, again with examples from the example data.  Output generally should _not_ be stored in the tutorials folder.  Users should test code in their home or project directory.
-
-
-## Prep Data
-
-1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
-  a. Load the relevant data files  
-  b. Transform age from months to years  
-  c. Recode male as 0, female as 1 and make sex a factor  
-  d. Define a binary variable for race (white=1; non-white=2) and make the variable a factor  
-  e. Merge the data files  
-  f. Exclude based on healthExcludev2 and t1Exclude (and calculate how many are missing at each step)  
-  g. Save the .rds subject level data file (n=1396)    
-  h. Save the list of bblids and scanids for the final sample
-
-## Create Modality Specific Masks
-
-1. Use the scripts `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeCtMask.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/MakeRavensMask.sh` to create modality-specific masks.  
-  NOTE: For the Ravens mask, we decided not to include cerebellum. Also, there may be problems applying NMF to GMD due to the very restrictive mask required to remove white matter, so we do not include GMD in these instructions.
-
-2. The CT script will:  
-  a. Input the images that passed QA  
-  b. Based on Phil Cook's note that values less than .1 (especially 0s) can be problematic for CT data in particular, create a coverage mask for each subject that removes <.1 values.  
-  c. Average all individual subject masks together.  
-  d. Binarize and threshold the averaged mask.  
-     NOTE: After systematic testing of different thresholds, we decided to use a threshold of .9 for the CT mask.  
-
-3. The Ravens script will:  
-  a. Combine the cortical and subcortical priors (areas of coverage).  
-     See TemplateCreation wiki (https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) for documentation of how the priors were made.  
-  b. Threshold at .01 and binarize to create a liberal mask with continuous coverage and few holes.  
-     NOTE: Systematic tests revealed that the NMF components were more well-defined and interpretable with this liberal mask than with a mask that was created with the method used for CT.  
-
-4. Final masks are here:  
- ```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ctMask_thr9_2mm.nii.gz
-```  
-```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1396_ravensMask_thr01_2mm.nii.gz
-```  
-
-## NMF Analyses
-
-1. Look for missing data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingCt.sh` and `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/FindMissingRavens.sh`  
-  a. This script will output a file in subjectData only if missing data is found.  
-
-2. Smooth the data and save the filenames into a text file for zipping the data using the scripts, `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ct.sh` or `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/Smooth_Ravens.sh`     
-  a. To check that the correct number of smoothed files are in the directory:  
-  `ls -1 | wc -l`    
-  NOTE: After systematic testing, we settled on 4mm FWHM smoothing for CT and 8mm FWHM smoothing for Ravens.  
-
-3. Zip the files using the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/ZipFiles.sh`  
-
-4. Then copy them to CBICA       
+*Syntax*: Follow these steps to run NMF:
 ```
 ssh username@cbica-cluster.uphs.upenn.edu
 ```  
@@ -81,58 +28,16 @@ ssh username@cbica-cluster.uphs.upenn.edu
 sudo -u pncnmf sudosh
 ```  
 ```
-scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_CtData_smoothed4mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/CT_smoothed4mm
+cd /cbica/projects/pncNmf/NMFtutorial/scripts
 ```  
+1. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in `/cbica/projects/pncNmf/NMFtutorial/scripts/submit_script_extractBasesMT.sh`  
+2. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`.  On line 31, replace {YOUR EMAIL ADDRESS HERE} with the email address you want to receive alerts from about the script starting and finishing.  
+3. The script `Run_NMF_CT.sh` will run NMF for multiple component solutions (2-30, evens). To run the script type:
 ```
-scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/images/n1396_RavensData_smoothed8mm.tar.gz /cbica/projects/pncNmf/n1396_t1NMF/images/Ravens_smoothed8mm
+./Run_NMF_CT.sh
 ```  
-
-5. Extract the files (can also delete the tar file)  
-```
-tar -xvf n1396_CtData_smoothed4mm.tar.gz
-```  
-```
-tar -xvf n1396_RavensData_smoothed8mm.tar.gz
-```  
-```
-rm n1396_CtData_smoothed4mm.tar.gz
-```  
-```
-rm n1396_RavensData_smoothed8mm.tar.gz
-```  
-```
-ls -1 | wc -l
-```  
-
-6. Permissions: If you need to allow others permission to access the directory, use:      
-```
-chmod -R g+rwX CT_smoothed4mm/
-```  
-```
-chmod -R g+rwX Ravens_smoothed8mm/
-```  
-
-7. Copy the list of bblids and scanids from chead to cbica.            
-```
-scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/subjectData/n1396_T1_bblids_scanids.csv /cbica/projects/pncNmf/n1396_t1NMF/subjectData
-```  
-
-8. Create a text file with the image paths on CBICA. See script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/GetFilePaths.sh` on cbica.  
-
-9. Copy the mask from chead to cbica  
-```
-scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ctMask/n1396_ctMask_thr9_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
-```   
-```
-scp -r username@chead.uphs.upenn.edu:/data/jux/BBL/projects/pncNmf/masks/ravensMask/n1396_ravensMask_thr01_2mm.nii.gz /cbica/projects/pncNmf/n1396_t1NMF/masks
-```  
-10. Run NMF  
-    a. First, check that the output directory for the error files is correctly specified in `/cbica/projects/pncNmf/n1396_t1NMF/scripts/submit_script_extractBasesMT.sh`  
-    b. Also make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`  
-    c. Then, run the script `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_CT.sh` or `/cbica/projects/pncNmf/n1396_t1NMF/scripts/Run_NMF_Ravens.sh`  
-      This will call `submit_script_extractBasesMT.sh` to run NMF for multiple component solutions (2-30, evens).  
-    d. The system will email you when each job is started and finished.  
-    e. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) may take less than one hour, while more computationally demanding cases (30 components) can take more than 12 hours to run.  
+4. The system will email you when each job is started and finished.  
+5. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) takes less time, while more computationally demanding cases (30 components) take more time.  
 
 ## Calculate the reconstruction error
   
@@ -178,6 +83,8 @@ scp reconstructionErrorGradient_Ravens.png username@chead.uphs.upenn.edu:/data/j
   NOTE: We chose the following final components for each modality:  
   CT: 18 (Aris preferred the 18-component solution based on the reconstruction error figures. It is also consistent with his PNAS paper).  
   Ravens: 26 (Aris preferred the 26-component solution based on the reconstruction error figures. It is also consistent with the pncPreterm paper).  
+
+*Output*: simple but comprehensive description of the output, again with examples from the example data.  Output generally should _not_ be stored in the tutorials folder.  Users should test code in their home or project directory. 
 
 ## Format the output
 1. Once you've decided on the ideal component number, use the scripts `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_CT.m` and `/cbica/projects/pncNmf/n1396_t1NMF/scripts/formatNmfData_Ravens.m` to convert the .mat output to .csv where each component equals one column (the output will be in `/cbica/projects/pncNmf/n1396_t1NMF/results/CT/NumBases18/OPNMF` or `/cbica/projects/pncNmf/n1396_t1NMF/results/Ravens/NumBases26/OPNMF`).  
