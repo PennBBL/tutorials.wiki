@@ -12,6 +12,17 @@ Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moor
 Pehlivanova, M., Wolf, D. H., Sotiras, A., Kaczkurkin, A. N., Moore, T. M., Ciric, R., Cook, P. A., Garcia de La Garza, A., Rosen, A., Ruparel, K., Sharma, A., Shinohara, R. T., Roalf, D. R., Gur, R. C., Davatzikos, C., Gur, R. E., Kable,^ J. W., & Satterthwaite,^ T. D. (in press). Diminished cortical thickness is associated with impulsive choice in adolescence. Journal of Neuroscience.  
 ^ Denotes shared last authorship
 
+*Input data*: briefly describe the appropriate shape, class, and dimensionality of expected input data.
+
+*Path to example input data*: every tutorial should have a _small_ example dataset-- no more than n=20.  Example data should be placed here `/data/joy/BBL/tutorials/exampleData`.
+
+*Code*: code should be in this `tutorials` repo and in `/data/joy/BBL/tutorials/code`.
+
+*Syntax*: how do you call the command(s)? In what sequence? Should provide an example of calling the code using the example data.  
+
+*Output*: simple but comprehensive description of the output, again with examples from the example data.  Output generally should _not_ be stored in the tutorials folder.  Users should test code in their home or project directory.
+
+
 ## Prep Data
 
 1. Use the script `/data/jux/BBL/projects/pncNmf/scripts/pncNmf/DataPrep.R` to preprocess the data. This script will:  
