@@ -1,7 +1,5 @@
 Author: Antonia Kaczkurkin    |    Date: 05/09/2018     |     Replicator: Anup Sharma 
 
-# NMF Analysis Steps
-
 ## Goal
 To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way (Sotiras et al. 2015, 2017).
 
