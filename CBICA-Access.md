@@ -7,7 +7,7 @@ Below is the SBIA wiki for creating a new project request:
 https://cbica-wiki.uphs.upenn.edu/wiki/index.php/Research_Projects#Project_Creation_Request
 
 The steps are:  
-1. Modify the request form for your project (example form located here: PNC_NMF_Project_data_use.doc).  
+1. Modify the request form for your project (example form located here: https://github.com/PennBBL/tutorials/blob/master/PNC_NMF_Project_data_use.doc).  
 2. On this form, you need to include anyone you want to have access to the projects.  
 3. Once you've completed this form, send it to Ted. Ted will need to upload directly to elog himself (the request has to come from the PI or Mark Bergman will send it back to you). The elog website link is here: https://sbia-infr-vweb.uphs.upenn.edu/elog/  
 
