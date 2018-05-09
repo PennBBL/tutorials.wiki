@@ -33,7 +33,7 @@ sudo -u pncnmf sudosh
 cd /cbica/projects/pncNmf/NMFtutorial/scripts
 ```  
 1. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in `/cbica/projects/pncNmf/NMFtutorial/scripts/submit_script_extractBasesMT.sh`  
-2. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`.  On line 31, replace {YOUR EMAIL ADDRESS HERE} with the email address you want to receive alerts from about the script starting and finishing.  
+2. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`.  On line 31, replace {YOUR EMAIL ADDRESS HERE} with the email address where you want to receive alerts about the script starting and finishing.  
 3. The script `Run_NMF_CT.sh` will run NMF for multiple component solutions (2-30, evens). To run the script type:
 ```
 ./Run_NMF_CT.sh
