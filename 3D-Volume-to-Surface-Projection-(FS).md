@@ -1,7 +1,7 @@
 Author: Lauren Beard | Date: 10 April 2018 | Replicator: Graham Baum
 
 ### Goal
-Project a 3D volume to the surface using FreeSurfer. 
+Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
 
 ### Input data
 Input for this analysis consists of 1) an input csv containing bblid, datexscanid, and path to the subject-space functional image to be projected, and 2) subject-specific seq2strcut coreg .mat file (and associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
@@ -20,10 +20,11 @@ Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 * `transformMatrix.R`: transforms the matrix from BBL orientation to freesurfer orientation
 
 Submit code:
-Example: ```./vol2surf_wrapper.sh -i /data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv -b /data/joy/BBL/tutorials/exampleData/vol2surf/ -s /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/ -o /home/lbeard/vol2surf```
+
+    ./vol2surf_wrapper.sh -i /data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv -b /data/joy/BBL/tutorials/exampleData/vol2surf/ -s /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/ -o /home/lbeard/vol2surf
 
 Required flags:
-* -i: input csv consisting of bblid,datexscanid,path/to/functional/image
+* -i: input csv consisting of bblid, datexscanid, `/path/to/functional/image`
 * -b: `/path/to/bold/directory` (home to .mat coreg file, reference volume, and target volume)
 * -s: `/path/to/freesurfer/processed/data`
 * -o: `/path/to/output/directory`
