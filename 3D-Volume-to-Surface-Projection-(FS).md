@@ -15,15 +15,18 @@ Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/```
 ### Code
 
 Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
-* Code to run analysis: ```/data/joy/BBL/tutorials/code/vol2surf/vol2surf.sh```
-* Note: the user should change the target directory to their output directory of choice
+* `vol2surf_wrapper.sh`: submits the job to the grid
+* `vol2surf.sh`: converts the transform matrix (lta_convert), projects the volume to the surface (mri_vol2surf), and resamples the surface to fsaverage5 space (mri_surf2surf)
+* `transformMatrix.R`: transforms the matrix from BBL orientation to freesurfer orientation
 
-Code functions:
-1. mri_vol2surf: project volume to freesurfer native surface
-2. mri_surf2surf: re-sample from freesurfer native surface to freesurfer fsaverage5 atlas surface
+Submit code:
+Example: ```./vol2surf_wrapper.sh -i /data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv -b /data/joy/BBL/tutorials/exampleData/vol2surf/ -s /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/ -o /home/lbeard/vol2surf```
 
-Code notes:
-* More information about each of these functions is available on the command line using: "command --help"
+Required flags:
+* -i: input csv consisting of bblid,datexscanid,path/to/functional/image
+* -b: `/path/to/bold/directory` (home to .mat coreg file, reference volume, and target volume)
+* -s: `/path/to/freesurfer/processed/data`
+* -o: `/path/to/output/directory`
 
 ### Output
 Model output folder:
@@ -35,7 +38,7 @@ Model output folder:
 ### Additional Information
 How to view the output:
 * Load the overlay onto surface of choice (in this case, the inflated brain):
-```freeview -f /share/apps/freesurfer/5.3.0/subjects/fsaverage5/surf/lh.inflated:overlay=lh_fs5_vol2surf.mgh -viewport 3d```
+```freeview -f /share/apps/freesurfer/6.0.0/subjects/fsaverage5/surf/rh.pial:overlay=func_rhCheck_fs5_vol2surf.mgh -viewport 3d```
 * Adjust the thresholding using the "Configure Overlay" button under the "Surfaces" tab (this can be used to compare the overlay to the same image opened using fslview).
 
 Screenshots
