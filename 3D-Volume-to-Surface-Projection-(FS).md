@@ -36,14 +36,22 @@ Model output folder:
 99862_*x3972_projection.log            func_lhCheck_vol2surf.mgh      func_rhCheck_vol2surf.mgh
 ```
 
-### Additional Information
+### Visualize output
+
 How to view the output:
 * Load the overlay onto surface of choice (in this case, the inflated brain):
 ```freeview -f /share/apps/freesurfer/6.0.0/subjects/fsaverage5/surf/rh.pial:overlay=func_rhCheck_fs5_vol2surf.mgh -viewport 3d```
-* Adjust the thresholding using the "Configure Overlay" button under the "Surfaces" tab (this can be used to compare the overlay to the same image opened using fslview).
+* Adjust the thresholding using the "Configure Overlay" button under the "Surfaces" tab to 0-1000. This should match the `fslview /data/joy/BBL/tutorials/exampleData/vol2surf/*rhMFG.nii.gz` image (highlighted RH MFG).
+* There are a number of other surfaces available, including pial, inflated, white, etc.
+
+Notes:
+
+The output of this tutorial should be a "blank" (all red) left hemisphere surface projection, and a "MFG-highlighted" (in yellow) right hemisphere. This represents the functional image, in which the RH MFG has been multiplied by 1000.
 
 Screenshots
 
-![ALFF Image](https://drive.google.com/file/d/1jNyQLDL8Q8lmkf48uoy_Rv5TwpwjR_lp/view?usp=sharing)
+![Functional image](https://drive.google.com/file/d/1pBkihijNQpic4g1fbo-3oppZGq-66EmB/view?usp=sharing)
 
-![ALFF Surface Projection](https://drive.google.com/file/d/1FtC-EICV0KD9PYdlGo1xQ-SnKBgIkY4h/view?usp=sharing)
+![RH Projection](https://drive.google.com/file/d/1M4IrKo4RyDxppfrpHaT0Mhe0R7cjnhDA/view?usp=sharing)
+
+![LH Projection](https://drive.google.com/file/d/1zVS2XF35huFe-FLwCRD3FGZKYQ4ynYh3/view?usp=sharing)
