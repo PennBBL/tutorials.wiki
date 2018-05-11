@@ -48,10 +48,7 @@ Notes:
 
 The output of this tutorial should be a "blank" (all red) left hemisphere surface projection, and a "MFG-highlighted" (in yellow) right hemisphere. This represents the functional image, in which the RH MFG has been multiplied by 1000.
 
-Screenshots
-
-![Functional image](https://drive.google.com/file/d/1pBkihijNQpic4g1fbo-3oppZGq-66EmB/view?usp=sharing)
-
-![RH Projection](https://drive.google.com/file/d/1M4IrKo4RyDxppfrpHaT0Mhe0R7cjnhDA/view?usp=sharing)
-
-![LH Projection](https://drive.google.com/file/d/1zVS2XF35huFe-FLwCRD3FGZKYQ4ynYh3/view?usp=sharing)
+Screenshots:
+* functional image: `/data/joy/BBL/tutorials/exampleData/vol2surf/functional_volume.png`
+* right hemisphere: `/data/joy/BBL/tutorials/exampleData/vol2surf/rh_projection.png`
+* left hemisphere: `/data/joy/BBL/tutorials/exampleData/vol2surf/lh_projection.png`
