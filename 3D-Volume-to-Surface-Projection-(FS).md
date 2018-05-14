@@ -4,11 +4,10 @@ Author: Lauren Beard | Date: 14 May 2018 | Replicator: Graham Baum
 Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
 
 ### Input data
-Input for this analysis consists of 1) a csv containing bblid, datexscanid, and path to the subject-space functional image to be projected, and 2) subject-specific seq2struct coreg .mat file (and associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
+Input for this analysis consists of a csv containing bblid, datexscanid, path to the subject-space functional image to be projected, and path to the subject-specific seq2struct coreg .mat file (as well as the associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
 
 Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/```
 * input csv: `subjList.csv`
-* coreg file: `99862_*x3972_seq2struct.mat`
 * reference volume: `99862_*x3972_referenceVolume.nii.gz`
 * target volume: `99862_*x3972_targetVolume.nii.gz`
 
@@ -21,11 +20,10 @@ Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 
 Submit code:
 
-    ./vol2surf_wrapper.sh -i /data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv -b /data/joy/BBL/tutorials/exampleData/vol2surf/ -s /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/ -o /home/lbeard/vol2surf
+    ./vol2surf_wrapper.sh -i /data/joy/BBL/tutorials/exampleData/vol2surf/subjList.csv -s /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/ -o /home/lbeard/vol2surf
 
 Required flags:
-* -i: input csv consisting of bblid, datexscanid, `/path/to/functional/image`
-* -b: `/path/to/bold/directory` (home to .mat coreg file, reference volume, and target volume)
+* -i: input csv consisting of bblid, datexscanid, `/path/to/functional/image`, `/path/to/bold/directory` (home to .mat coreg file, reference volume, and target volume)
 * -s: `/path/to/freesurfer/processed/data`
 * -o: `/path/to/output/directory`
 
