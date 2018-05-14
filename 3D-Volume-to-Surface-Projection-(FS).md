@@ -4,7 +4,7 @@ Author: Lauren Beard | Date: 10 April 2018 | Replicator: Graham Baum
 Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
 
 ### Input data
-Input for this analysis consists of 1) a csv containing bblid, datexscanid, and path to the subject-space functional image to be projected, and 2) subject-specific seq2strcut coreg .mat file (and associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
+Input for this analysis consists of 1) a csv containing bblid, datexscanid, and path to the subject-space functional image to be projected, and 2) subject-specific seq2struct coreg .mat file (and associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
 
 Path to example input data: ```/data/joy/BBL/tutorials/exampleData/vol2surf/```
 * input csv: `subjList.csv`
