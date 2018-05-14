@@ -30,8 +30,9 @@ Required flags:
 ### Output
 Model output folder:
 ```
-99862_*x3972_matrixFinalTransform.dat  func_lhCheck_fs5_vol2surf.mgh  func_rhCheck_fs5_vol2surf.mgh
-99862_*x3972_projection.log            func_lhCheck_vol2surf.mgh      func_rhCheck_vol2surf.mgh
+99862_*x3972_lh_fs5_surf.mgh           99862_*x3972_projection.log
+99862_*x3972_lh_surf.mgh               99862_*x3972_rh_fs5_surf.mgh
+99862_*x3972_matrixFinalTransform.dat  99862_*x3972_rh_surf.mgh
 ```
 
 ### Visualize output
