@@ -39,10 +39,10 @@ Model output folder:
 ### Visualize output
 
 How to view the output:
-* Load the overlay onto surface of choice (in this case, the inflated brain):
+* Load the overlay onto surface of choice (in this case, the pial brain):
 ```freeview -f /share/apps/freesurfer/6.0.0/subjects/fsaverage5/surf/rh.pial:overlay=func_rhCheck_fs5_vol2surf.mgh -viewport 3d```
-* Adjust the thresholding using the "Configure Overlay" button under the "Surfaces" tab to 0-1000. This should match the `fslview /data/joy/BBL/tutorials/exampleData/vol2surf/*rhMFG.nii.gz` image (highlighted RH MFG).
-* There are a number of other surfaces available, including pial, inflated, white, etc.
+* Adjust the thresholding using the "Configure" button under the "Overlay" section to 0-1000. This should match the `fslview /data/joy/BBL/tutorials/exampleData/vol2surf/*rhMFG.nii.gz` image (highlighted RH MFG) with the same 0-1000 setting.
+* There are a number of other surfaces available, including inflated, white, etc.
 
 Notes:
 
