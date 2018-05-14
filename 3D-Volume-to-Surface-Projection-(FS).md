@@ -1,4 +1,4 @@
-Author: Lauren Beard | Date: 10 April 2018 | Replicator: Graham Baum
+Author: Lauren Beard | Date: 14 May 2018 | Replicator: Graham Baum
 
 ### Goal
 Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
