@@ -1,5 +1,3 @@
-# CBICA Access
-
 ## New project folder request
 *Goal:* Create new project folder on CBICA. 
 
