@@ -1,3 +1,5 @@
+Author: Antonia Kaczkurkin    |    Date: 05/16/2018     |     Replicator: Anup Sharma
+
 ## New project folder request
 *Goal:* Create new project folder on CBICA. 
 
