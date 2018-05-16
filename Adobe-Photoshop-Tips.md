@@ -3,7 +3,7 @@
 **Replicator**: Sophia Park  
 **Goal**: Step by step tips for creating images in Adobe Photoshop CS5 on Mac
 
-## REMOVE BACKGROUND AND ADD DROP SHADOWS
+## Remove Background and Add Drop Shadows
 1. Open Photoshop. File -> Open brain image with black background.
 2. File -> New; under the Preset dropdown menu, choose {yourFileName}; under Background Contents: choose White -> Okay.
 3. Back on the brain image, choose the Quick Selection Tool, resize the pixels to make the tool selection area fairly large, and click on different areas of the black background until all the background is selected.
@@ -17,7 +17,7 @@
 11. Crop image to remove excess white space using the Crop Tool.
 12. File -> Save as a .png file.
 
-## CREATE GRADIENT COLOR BAR
+## Create Gradient Color Bar
 1. Open Photoshop
 2. Go to File -> New...
 3. Make a custom canvas that is 4 inches (width) and .5 inches (height) and 300 pix/inch. Click OK.
@@ -31,14 +31,14 @@
 11. Copy and paste into your final figure.
 12. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
-## CREATE A RING
+## Create a Ring
 1. Open Photoshop. File -> Open the image to draw the ring on.
 2. Select the Ellipse Tool and while holding down the shift key, draw a circle. It will be filled.
 3. At the bottom of the Layers panel (floating window with a tab called "Layers"), click on effects (fx) and choose "Stroke." Change the color of the ring and it's size.
 4. In the same window at the top left hand side, click on "Blending Options: Default" and change the Fill Opacity to 0 percent. Click Okay. 
 5. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
-## COMBINE IMAGES
+## Combine Images
 1. Open Photoshop. File -> New -> Preset: "U.S. paper" and Resolution: 300 pix/inch to create an 8.5 by 11 blank canvas (this is a good size to start and can be cropped later, if needed).
 2. File -> Open the images to combine into the final figure.
 3. Choose the Rectangular Selection Tool, select images.
