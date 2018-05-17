@@ -3,6 +3,9 @@ Author: Lauren Beard | Date: 14 May 2018 | Replicator: Graham Baum
 ### Goal
 Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
 
+
+_**IMPORTANT NOTE**_: If the final transformation file discussed below is incorrect, the surface projection will be **very wrong.** A correct transform is required for proper image orientation. Always double check your surfaces against the original image.
+
 ### Input data
 Input for this analysis consists of a csv containing bblid, datexscanid, path to the subject-space functional image to be projected, and path to the subject-specific seq2struct coreg .mat file (as well as the associated reference and target images). It further requires that FreeSurfer have been run on the subjects.
 
