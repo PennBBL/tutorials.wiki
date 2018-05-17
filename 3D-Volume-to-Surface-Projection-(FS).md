@@ -1,7 +1,7 @@
 Author: Lauren Beard | Date: 14 May 2018 | Replicator: Graham Baum
 
 ### Goal
-Project a 3D volume to the surface (fsaverage5) using FreeSurfer. 
+Project a 3D volume to the surface using FreeSurfer. 
 
 
 _**IMPORTANT NOTE**_: If the final transformation file discussed below is incorrect, the surface projection will be **very wrong.** A correct transform is required for proper image orientation. Always double check your surfaces against the original image.
