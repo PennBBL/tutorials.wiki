@@ -38,6 +38,20 @@
 4. In the same window at the top left hand side, click on "Blending Options: Default" and change the Fill Opacity to 0 percent. Click Okay. 
 5. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
+## Create a dashed line  
+1. Select the Brush Tool.  
+2. In the menu bar across the top of the window, select a shape from the dropdown menu (such as a hard square).  
+3. Make sure the Opacity and Flow are both set to 100%.  
+3. Open the Brush Panel (icon looks like three brushes, next to the brush dropdown menu).  
+4. Uncheck any brush presets (like Shape Dynamics).  
+5. Change the pixel size slider and spacing slider until you have the dashed line you want.  
+6. Close the Brush Panel.
+7. Select the Pen Tool, making sure "Paths" is selected in the menu bar across the top of the window.  
+8. Create a new layer.  
+9. Click once where you want the dashed line to start and hold shift while clicking a second time where you want the line to end (shift ensures a perfect line).  
+10. Right click on the line, choose "Stroke Path..." and select "Brush", turn off "Simulate Pressure". Okay.  
+11. In the right hand floating window, switch from the Layers tab to the Paths tab. Right click on "Work Path" and choose "Delete Path." You should now have a dashed line.  
+
 ## Combine Images
 1. Open Photoshop. File -> New -> Preset: "U.S. paper" and Resolution: 300 pix/inch to create an 8.5 by 11 blank canvas (this is a good size to start and can be cropped later, if needed).
 2. File -> Open the images to combine into the final figure.
