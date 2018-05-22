@@ -38,7 +38,7 @@
 4. In the same window at the top left hand side, click on "Blending Options: Default" and change the Fill Opacity to 0 percent. Click Okay. 
 5. Choose Move Tool to move the image. To change the size of the image without distorting, press Shift while clicking and dragging on the corner to resize. Then press enter to make change take effect.
 
-## Create a dashed line  
+## Create a Dashed Line  
 1. Select the Brush Tool.  
 2. In the menu bar across the top of the window, select a shape from the dropdown menu (such as a hard square).  
 3. Make sure the Opacity and Flow are both set to 100%.  
