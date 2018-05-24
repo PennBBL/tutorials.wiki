@@ -1,7 +1,7 @@
 Author: Antonia Kaczkurkin    |    Date: 05/11/2018     |     Replicator: Anup Sharma 
 
 ## Goal
-To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub),[Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).
+To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).
 
 ## Published examples
 Nassar,† R., Kaczkurkin,† A. N., Xia, C., Sotiras, A., Pehlivanova, M., Moore, T. M., Garcia de La Garza, A., Roalf, D. R., Rosen, A., Lorch, S., Ruparel, K., Shinohara, R. T., Davatzikos, C., Gur, R. C., Gur, R. E., & Satterthwaite, T. D. (in press). Gestational age is dimensionally associated with structural brain network abnormalities across development. Cerebral Cortex.  
