@@ -39,7 +39,7 @@ cd /cbica/projects/pncNmf/NMFtutorial/scripts
 ./Run_NMF_CT.sh
 ```  
 4. The system will email you when each job is started and finished.  You can also use `qstat` to see the status of your jobs (`qw`=queued and waiting, `r`=running).  
-5. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) takes less time, while more computationally demanding cases (30 components) take more time.  
+5. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) takes less time, while more computationally demanding cases (30 components) take more time. (Note: If you get failure to execute extractBasesMT errors for some of the components, would just re-run those components.)
 
 ## Calculate the reconstruction error
   
