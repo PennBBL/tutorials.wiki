@@ -34,11 +34,11 @@ cd /cbica/projects/pncNmf/NMFtutorial/scripts
 ```  
 1. First, check that the output directory for the error log files (lines 26 and 28) is correctly specified in `/cbica/projects/pncNmf/NMFtutorial/scripts/submit_script_extractBasesMT.sh`  
 2. Second, make sure your email address is correctly specified in `submit_script_extractBasesMT.sh`.  On line 31, replace {YOUR EMAIL ADDRESS HERE} with the email address where you want to receive alerts about the script starting and finishing.  
-3. The script `Run_NMF_CT.sh` will run NMF for multiple component solutions (2-20 evens in this example - usually you would want to run 2-30 evens). To run the script type:
+3. The script `Run_NMF_CT.sh` will run NMF for multiple component solutions (2-20 by evens in this example - usually you would want to run 2-30 by evens). To run the script type:
 ```
 ./Run_NMF_CT.sh
 ```  
-4. The system will email you when each job is started and finished. You can also use `qstat` to see the status of your jobs (`qw`=queued and waiting, `r`=running).  
+4. The system will email you when each job is started and finished.  You can also use `qstat` to see the status of your jobs (`qw`=queued and waiting, `r`=running).  
 5. The amount of time this will take depends on how busy the cluster is, how quickly each job can be started, how many subjects you have, and how many components NMF is producing. The simplest case (2 components) takes less time, while more computationally demanding cases (30 components) take more time.  
 
 ## Calculate the reconstruction error
