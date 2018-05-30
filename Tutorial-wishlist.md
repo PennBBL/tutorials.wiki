@@ -47,8 +47,6 @@
 
 @sagerush: how to get reinbursed for stuff
 
-@antoniak: decompositions with NMF
-
 @cedricx: unpenalized CCA
 
 unassigned: predictions w/ SVMs, Random Forests, etc
