@@ -1,4 +1,4 @@
-Author: Antonia Kaczkurkin    |    Date: 05/11/2018     |     Replicator: Anup Sharma 
+Author: Antonia Kaczkurkin    |    Date: 05/30/2018     |     Replicator: Anup Sharma 
 
 ## Goal
 To implement non-negative matrix factorization (NMF), an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way ([Sotiras et. al 2015](https://www.sciencedirect.com/science/article/pii/S1053811914009756?via%3Dihub), [Sotiras et. al 2017](http://www.pnas.org/content/114/13/3527)).
