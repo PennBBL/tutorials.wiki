@@ -25,7 +25,7 @@ Code descriptions:
 * `grid_submit.sh`: script that calls on `surfCoup_wrapper.sh` to run coupling.
 
 Notes
-* This code requires FS version 5.3 (it will not run on the updated version 6.0). run the following command to set your freesurfer version: `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0`.
+* **This code requires FS version 5.3** (it will not run on the updated version 6.0). run the following command to set your freesurfer version: `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0`.
 * If fwhm is set too low, not enough neighbors can be pulled to calculate coupling (will result in matrices of 0's).
 
 Submit code:
