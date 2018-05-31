@@ -1,4 +1,4 @@
-Author: Lauren Beard | Date: 14 May 2018 | Replicator: Graham Baum
+Author: Lauren Beard | Date: 31 May 2018 | Replicator: Graham Baum
 
 ### Goal
 Conduct surface-based, locally-weighted regression using Simon Vandekar's method.
