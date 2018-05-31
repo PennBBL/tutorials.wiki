@@ -9,11 +9,14 @@ Paper: Vandekar, S. N., Shinohara, R. T., Raznahan, A., Hopson, R. D., Roalf, D.
 Source code: [https://bitbucket.org/simonvandekar/coupling](https://bitbucket.org/simonvandekar/coupling)
 
 ### Input data
-Input for this analysis consists of a csv...
+
+Input for this analysis consists of a csv that lists bblid/scanid.
+
+Input data: ```/data/joy/BBL/tutorials/exampleData/surfCoupling/exData_surfCoup.csv```
 
 ### Code
 
-Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
+Code location: ```/data/joy/BBL/tutorials/code/surfCoupling```
 
 Important note: this code requires FS version 5.3 (it will not run on the updated version 6.0). Run the following command to set your freesurfer version: `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0`.
 
