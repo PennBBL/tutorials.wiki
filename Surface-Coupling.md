@@ -15,6 +15,8 @@ Input for this analysis consists of a csv...
 
 Code location: ```/data/joy/BBL/tutorials/code/vol2surf/```
 
+Important note: this code requires FS version 5.3 (it will not run on the updated version 6.0). Run the following command to set your freesurfer version: `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0`.
+
 Submit code:
 
 ### Output
