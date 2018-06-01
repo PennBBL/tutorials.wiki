@@ -10,9 +10,10 @@ Source code: [https://bitbucket.org/simonvandekar/coupling](https://bitbucket.or
 
 ### Input data
 
-Input for this analysis consists of a csv that lists bblid/scanid. It also requires that the subjects have been processed using freesurfer.
+Input for this analysis consists of a csv that lists bblid/scanid: ```/data/joy/BBL/tutorials/exampleData/surfCoupling/subjList.csv```
 
-Input data: ```/data/joy/BBL/tutorials/exampleData/surfCoupling/subjList.csv```
+It also requires that the subjects have been processed using freesurfer. Specifically, these files must be present:
+```lh.sphere.reg  lh.sulc  lh.thickness  rh.sphere.reg  rh.sulc  rh.thickness```
 
 ### Code
 
