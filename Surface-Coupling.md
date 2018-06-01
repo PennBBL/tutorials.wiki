@@ -26,8 +26,15 @@ Code descriptions:
 * `surfCoup_wrapper.sh`: wrapper script for `coupling_v2.R` and `kth_neighbors_v3.R`. It is in this script that the flags for the job are set (i.e. measures, fwhm, etc).
 * `grid_submit.sh`: script that calls on `surfCoup_wrapper.sh` to run coupling.
 
-Notes
-* **This code requires FS version 5.3** (it will not run on the updated version 6.0). run the following command to set your freesurfer version: `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0`.
+Environment settings:
+* This code requires FS version 5.3** (it will not run on the updated version 6.0). To set the FS version: 
+    1. Open your bash profile for editing (`gedit ~/.bash_profile`)
+    2. Add the line `export FREESURFER_HOME=$CFNAPPS/freesurfer/5.3.0` to your FS settings. Make sure to comment out any other FS versions.
+    3. Source your updated bash profile (`source ~/.bash_profile`)
+    4. Make sure to switch back to the appropriate FS version after having completed this tutorial.
+* Set your subjects directory to the appropriate path. In this case, run `export $SUBJECTS_DIR=/data/joy/BBL/tutorials/exampleData/surfCoupling/`
+
+Notes:
 * If fwhm is set too low, not enough neighbors can be pulled to calculate coupling (will result in matrices of 0's).
 
 Submit code:
