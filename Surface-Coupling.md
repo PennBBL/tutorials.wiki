@@ -24,7 +24,7 @@ Code descriptions:
     * While set for this tutorial, the scripts directory path may need to be changed for other projects. (line 41 & 75 -- commented where necessary)
 * `kth_neighbors_v3.R`:run by coupling_v2.R and estimates the first k sets of nearest neighbors for each vertex for a particular template.
 * `surfCoup_wrapper.sh`: wrapper script for `coupling_v2.R` and `kth_neighbors_v3.R`. It is in this script that the flags for the job are set (i.e. measures, fwhm, etc).
-* `grid_submit.sh`: script that calls on `surfCoup_wrapper.sh` to run coupling. things to be manually changed in this script based on project: SUBJECTS_DIR, scripts, sublist, fwhm, `/path/to/wrapper`
+* `grid_submit.sh`: script that calls on `surfCoup_wrapper.sh` to run coupling. things to be manually changed in this script based on project: SUBJECTS_DIR, scripts, sublist, fwhm, nameOfWrapper
 
 Environment settings:
 * **This code requires FS version 5.3** (it will not run on the updated version 6.0). To set the FS version: 
