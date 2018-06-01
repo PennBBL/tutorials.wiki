@@ -37,5 +37,5 @@ Screenshot example:
 
 
 ### Additional References
-FreeSurfer tutorial: https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/GroupAnalysis
+FreeSurfer tutorial: https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/GroupAnalysisV6.0
 FreeSurfer PPT: http://ftp.nmr.mgh.harvard.edu/pub/docs/BostonMay2014/freesurfer.groupanalysis.pdf
