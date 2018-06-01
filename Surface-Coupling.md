@@ -19,6 +19,9 @@ It also requires that the subjects have been processed using freesurfer. Specifi
 
 Code location: ```/data/joy/BBL/tutorials/code/surfCoupling```
 
+Submit code:
+`qsub -q himem.q -V -N nameOfYourJob ./grid_submit.sh`
+
 Code descriptions:
 * `coupling_v2.R`: a command line R program that estimates coupling for a given list of subjects. Flag options for the coupling job are listed at the top of this script.
     * While set for this tutorial, the scripts directory path may need to be changed for other projects. (line 41 & 75 -- commented where necessary)
@@ -36,9 +39,6 @@ Environment settings:
 
 Notes:
 * If fwhm is set too low, not enough neighbors can be pulled to calculate coupling (will result in matrices of 0's).
-
-Submit code:
-`qsub -q himem.q -V -N nameOfYourJob ./grid_submit.sh`
 
 ### Output
 
