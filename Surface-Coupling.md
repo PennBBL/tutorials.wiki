@@ -21,7 +21,7 @@ Code location: ```/data/joy/BBL/tutorials/code/surfCoupling```
 
 Code descriptions:
 * `coupling_v2.R`: a command line R program that estimates coupling for a given list of subjects. Flag options for the coupling job are listed at the top of this script.
-* ***** some lines need to be manually changed to point to your scripts dir [specify]
+    * While set for this tutorial, the scripts directory path may need to be changed for other projects. (line 41 & 75 -- commented where necessary)
 * `kth_neighbors_v3.R`:run by coupling_v2.R and estimates the first k sets of nearest neighbors for each vertex for a particular template.
 * `surfCoup_wrapper.sh`: wrapper script for `coupling_v2.R` and `kth_neighbors_v3.R`. It is in this script that the flags for the job are set (i.e. measures, fwhm, etc).
 * `grid_submit.sh`: script that calls on `surfCoup_wrapper.sh` to run coupling.
