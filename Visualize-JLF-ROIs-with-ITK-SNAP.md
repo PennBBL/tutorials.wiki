@@ -44,7 +44,7 @@ Example using data from the T1 Bifactors project:
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 Cortical
 ```  
 ## Visualize JLF ROIs with ITK-SNAP
-1. Now open up the image in itk snap (you may have to downgrade to XQuartz 2.7.8 to get this to work)
+1. Now open up the image in ITK-SNAP (you may have to downgrade to XQuartz 2.7.8 to get this to work)
 ```
    ssh -Y akaczkurkin@chead.uphs.upenn.edu
 ```  
