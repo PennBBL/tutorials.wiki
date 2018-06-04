@@ -73,7 +73,8 @@ Example using data from the T1 Bifactors project:
    c. Click on the camera icon on the lower part of the main console window (near Update).  
    d. Name the screenshot and save. It will be saved in: `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data`  
 
-4. To make an medial image of just one hemisphere. First create new JLF cortical lookup files with just one hemisphere or the other:  
+## Make an medial image of just one hemisphere  
+1. First create new JLF cortical lookup files with just one hemisphere or the other:  
 ```
     cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data
 ```  
