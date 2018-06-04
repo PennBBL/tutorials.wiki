@@ -42,7 +42,7 @@ Example using data from the T1 Bifactors project:
 ```
    writeColorTableandKey(x, 3, "T1Bifactors_jlf", minTmp=c(min(x[,3]), 0), maxTmp=c(0, max(x[,3])))
 ```  
-5. Now make the color coordinated image using the script `makeZScoreJLFPNCTemplateImage.sh` (you don't need to change anything in this script). NOTE: the output is `outputImage.nii.gz` and will be in `/bash` Move it to a folder of its own (e.g., `/JLF_lateral`), if running multiple times.
+5. Now make the color coordinated image using the script `makeZScoreJLFPNCTemplateImage.sh` (you don't need to change anything in this script). NOTE: the output is `outputImage.nii.gz` and will be in `/bash`  
 ```
    cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash
 ```  
