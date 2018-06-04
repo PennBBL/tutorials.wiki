@@ -1,14 +1,14 @@
-## Create file with significant ROI names, p-values, and t-values
+## Create a file with significant ROI names, p-values, and t-values
 
-Example using data from the T1 Bifactors project.
+Example using data from the T1 Bifactors project:
 
 1. Use the script `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/scripts_final/GamAnalyses_T1Bifactors_JLFct.R` to:  
    a. Load the subject data  
-   b. Run GAM models with the JLF ROIs  
+   b. Run GAM models with the JLF ROIs derived from cortical thickness data  
    c. Pull the FDR-corrected significant ROI names, p-values, and t-values into a data frame  
    d. Save as a .csv file  
 
-## Prep image
+## Create image
 1. Clone the github folder:
 
 ```
@@ -27,16 +27,16 @@ Example using data from the T1 Bifactors project.
 ```
    source("makeITKSnapColorTable.R")
 ```  
-4. Load the .csv file with the significant ROI names, p-values, and t-values
+3. Load the .csv file with the significant ROI names, p-values, and t-values
 ```
    x <- read.csv("/data/jux/BBL/projects/pncT1AcrossDisorder/subjectData/n1394_T1_JLFforITK.csv", header=TRUE)
 ```  
-5. Create the color table and key (tells you which colors go with which ROIs)
+4. Create the color table and key (tells you which colors go with which ROIs)
    NOTE: These will be saved here: `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction` and are named `T1Bifactors_jlf-ColorTable.txt` and `T1Bifactors_jlf-KEY.csv`
 ```
    writeColorTableandKey(x, 3, "T1Bifactors_jlf", minTmp=c(-1, 0), maxTmp=c(min(x[,3]), max(x[,3])))
 ```  
-6. Now make the color coordinated image (the output is `outputImage.nii.gz` in /bash) and move it to a folder of its own (/JLF_lateral)
+5. Now make the color coordinated image using the script `makeZScoreJLFPNCTemplateImage.sh` (you don't need to change anything in this script). NOTE: the output is `outputImage.nii.gz` and will be in `/bash` Move it to a folder of its own (e.g., `/JLF_lateral`), if running multiple times.
 ```
    cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash
 ```  
@@ -44,36 +44,42 @@ Example using data from the T1 Bifactors project.
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 Cortical
 ```  
 ## Visualize JLF ROIs with ITK-SNAP
-7. Now open up the image in itk snap (you may have to downgrade to XQuartz 2.7.8 to get this to work)
+1. Now open up the image in itk snap (you may have to downgrade to XQuartz 2.7.8 to get this to work)
 ```
    ssh -Y akaczkurkin@chead.uphs.upenn.edu
 ```  
 ```
-   cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_lateral
+   cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/
 ```  
 ```
-   itksnap -g ../../../data/pnc_template_brain.nii.gz -s outputImage.nii.gz -l /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-ColorTable.txt
+   itksnap -g ../../data/pnc_template_brain.nii.gz -s outputImage.nii.gz -l /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-ColorTable.txt
 ```  
-8. Change the appearance of the brain
-   a. In ITK-SNAP, click on Segmentation, Label Editor...
-   b. In the Available Labels box on the left, scroll to the bottom where it says "Label Nonsense"
-   c. Click on Label Nonsense and move the Opacity slide bar all the way to the right (Opacity: 255)
-   d. Click Close
-   e. On the main console window, click on Update in the lower left
+2. Change the appearance of the brain  
+   a. In ITK-SNAP, click on Segmentation, Label Editor...  
+   b. In the Available Labels box on the left, scroll to the bottom where it says "Label Nonsense"  
+   c. Click on Label Nonsense and move the Opacity slide bar all the way to the right (Opacity: 255)  
+   d. Click Close  
+   e. On the main console window, click on Update in the lower left  
 
-9. Take screen shot of image
-   a. Click and drag the image to the desired position
-   b. Remove the crosshairs
-      1. Go to Tools -> Preferences -> Appearance -> 3D View -> Crosshair -> uncheck Visible -> Okay
-   b. Click on the camera icon on the lower part of the main console windoe (near Update).
-   c. Name the screenshot and save (it will be saved in /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/data)
+3. Take screen shot of image  
+   a. Click and drag the image to the desired position  
+   b. Remove the crosshairs  
+      1. Go to Tools -> Preferences -> Appearance -> 3D View -> Crosshair -> uncheck Visible -> Okay  
+   b. Click on the camera icon on the lower part of the main console windoe (near Update).  
+   c. Name the screenshot and save (it will be saved in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data`)  
 
-10. To make an medial image of just one hemisphere:
+4. To make an medial image of just one hemisphere:
     a. First create new JLF cortical lookup files with just one hemisphere or the other
-       cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/data
+```
+       cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data
+```  
+```
        cat jlf_lookupCortical.csv | grep R_ > jlf_lookupCorticalR.csv
+```  
+```
        cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
-    b. Make the color coordinated image (the output is "outputImage.nii.gz" in /bash and will overwrite prior outputImages)
+```  
+    b. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior outputImages)
 ```
        cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
