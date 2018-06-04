@@ -84,7 +84,7 @@ Example using data from the T1 Bifactors project:
 ```
     cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
 ```  
-Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images)  
+2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images)  
 ```
     cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
@@ -97,4 +97,4 @@ Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` 
 ```
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalL
 ```  
-Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
+3. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
