@@ -35,7 +35,7 @@ Example using data from the T1 Bifactors project:
    These will be saved here: `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction` and are named `T1Bifactors_jlf-ColorTable.txt` and `T1Bifactors_jlf-KEY.csv`  
    NOTE: minTmp refers to the range of the negative values you wan't to plot in blue (in this case, the negative t-values) and maxTmp is the range of the positive values to plot in yellow (the positive t-values). 
 ```
-   writeColorTableandKey(x, 3, "T1Bifactors_jlf", minTmp=c(min(x[,3]), 0), maxTmp=c(min(x[,3]), max(x[,3])))
+   writeColorTableandKey(x, 3, "T1Bifactors_jlf", minTmp=c(min(x[,3]), 0), maxTmp=c(0, max(x[,3])))
 ```  
 5. Now make the color coordinated image using the script `makeZScoreJLFPNCTemplateImage.sh` (you don't need to change anything in this script). NOTE: the output is `outputImage.nii.gz` and will be in `/bash` Move it to a folder of its own (e.g., `/JLF_lateral`), if running multiple times.
 ```
