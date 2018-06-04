@@ -1,3 +1,8 @@
+**Author**: Antonia Kaczkurkin  
+**Date**: 06/04/2018   
+**Replicator**: Adon Rosen  
+**Goal**: To generate brain images using ITK-SNAP (a software application used to segment structures in 3D).
+
 ## Create a file with significant ROI names, p-values, and t-values
 
 Example using data from the T1 Bifactors project:
