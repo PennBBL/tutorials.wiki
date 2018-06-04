@@ -62,37 +62,33 @@ Example using data from the T1 Bifactors project:
    d. Click Close  
    e. On the main console window, click on Update in the lower left  
 
-3. Take screen shot of image  
-   a. Click and drag the image to the desired position  
-   b. Remove the crosshairs  
-      1. Go to Tools -> Preferences -> Appearance -> 3D View -> Crosshair -> uncheck Visible -> Okay  
-   b. Click on the camera icon on the lower part of the main console windoe (near Update).  
-   c. Name the screenshot and save (it will be saved in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data`)  
+3. Take screen shot of the 3d brain image  
+   a. Click and drag the image to the desired position (use two fingers to click and drag to zoom in)  
+   b. Remove the crosshairs: Go to Tools -> Preferences -> Appearance -> 3D View -> Crosshair -> uncheck Visible -> Okay  
+   c. Click on the camera icon on the lower part of the main console window (near Update).  
+   d. Name the screenshot and save. It will be saved in: `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data`  
 
-4. To make an medial image of just one hemisphere:  
-    a. First create new JLF cortical lookup files with just one hemisphere or the other  
+4. To make an medial image of just one hemisphere. First create new JLF cortical lookup files with just one hemisphere or the other:  
 ```
-       cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data
+    cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data
 ```  
 ```
-       cat jlf_lookupCortical.csv | grep R_ > jlf_lookupCorticalR.csv
+    cat jlf_lookupCortical.csv | grep R_ > jlf_lookupCorticalR.csv
 ```  
 ```
-       cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
+    cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
 ```  
-    b. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior outputImages)  
+Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images)  
 ```
-       cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
-```  
-```
-       ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 \
-CorticalR
+    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
 ```
-       cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
+    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalR
 ```  
 ```
-       ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 \
-CorticalL
+    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
 ```  
-    c. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
+```
+   ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalL
+```  
+Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
