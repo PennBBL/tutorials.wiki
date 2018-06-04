@@ -46,7 +46,7 @@ Example using data from the T1 Bifactors project:
 ## Visualize JLF ROIs with ITK-SNAP
 1. Now open up the image in ITK-SNAP (you may have to downgrade to XQuartz 2.7.8 to get this to work)
 ```
-   ssh -Y akaczkurkin@chead.uphs.upenn.edu
+   ssh -Y {USERNAME}@chead.uphs.upenn.edu
 ```  
 ```
    cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/
@@ -68,8 +68,8 @@ Example using data from the T1 Bifactors project:
    b. Click on the camera icon on the lower part of the main console windoe (near Update).  
    c. Name the screenshot and save (it will be saved in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data`)  
 
-4. To make an medial image of just one hemisphere:
-    a. First create new JLF cortical lookup files with just one hemisphere or the other
+4. To make an medial image of just one hemisphere:  
+    a. First create new JLF cortical lookup files with just one hemisphere or the other  
 ```
        cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/data
 ```  
@@ -79,7 +79,7 @@ Example using data from the T1 Bifactors project:
 ```
        cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
 ```  
-    b. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior outputImages)
+    b. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior outputImages)  
 ```
        cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
@@ -94,5 +94,4 @@ CorticalR
        ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 \
 CorticalL
 ```  
-    c. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.
-
+    c. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
