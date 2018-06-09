@@ -92,12 +92,12 @@ Example using data from the T1 Bifactors project:
     ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalR
 ```  
 ```
-mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
+   mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
 ```
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalL
 ```  
 ```
-mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
+   mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
 ```  
 3. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
