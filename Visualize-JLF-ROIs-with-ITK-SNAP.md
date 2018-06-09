@@ -84,7 +84,7 @@ Example using data from the T1 Bifactors project:
 ```
     cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
 ```  
-2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images so move any previously created outputImage files to its own folder)  
+2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images so move any previously created outputImage files to its own folder before running this code)  
 ```
     cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash
 ```  
