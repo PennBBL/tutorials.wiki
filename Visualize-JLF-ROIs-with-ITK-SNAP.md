@@ -49,7 +49,7 @@ Example using data from the T1 Bifactors project:
 ```
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 Cortical
 ```  
-Move the output to its own folder:
+6. Move the output to its own folder:
 ```
 mv outputImage.nii.gz /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/JLF_lateral
 ```  
