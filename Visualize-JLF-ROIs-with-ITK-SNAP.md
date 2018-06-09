@@ -49,16 +49,20 @@ Example using data from the T1 Bifactors project:
 ```
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 Cortical
 ```  
+Move the output to its own folder:
+```
+mv outputImage.nii.gz /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/JLF_lateral
+```  
 ## Visualize JLF ROIs with ITK-SNAP
 1. Now open up the image in ITK-SNAP (you may have to downgrade to XQuartz 2.7.8 to get this to work)
 ```
    ssh -Y {USERNAME}@chead.uphs.upenn.edu
 ```  
 ```
-   cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/
+   cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/JLF_lateral
 ```  
 ```
-   itksnap -g ../../data/pnc_template_brain.nii.gz -s outputImage.nii.gz -l /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-ColorTable.txt
+   itksnap -g ../../../data/pnc_template_brain.nii.gz -s outputImage.nii.gz -l /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-ColorTable.txt
 ```  
 2. Change the appearance of the brain  
    a. In ITK-SNAP, click on Segmentation, Label Editor...  
