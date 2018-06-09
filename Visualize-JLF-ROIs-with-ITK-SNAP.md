@@ -84,17 +84,20 @@ Example using data from the T1 Bifactors project:
 ```
     cat jlf_lookupCortical.csv | grep L_ > jlf_lookupCorticalL.csv
 ```  
-2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images)  
+2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images so move any previously created outputImage files to its own folder)  
 ```
-    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
+    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash
 ```  
 ```
     ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalR
 ```  
 ```
-    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
+mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
 ```
    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalL
+```  
+```
+mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
 ```  
 3. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
