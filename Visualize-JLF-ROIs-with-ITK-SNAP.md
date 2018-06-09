@@ -86,18 +86,18 @@ Example using data from the T1 Bifactors project:
 ```  
 2. Make the color coordinated image (the output is `outputImage.nii.gz` in `/bash` and will overwrite prior output images so move any previously created outputImage files to its own folder)  
 ```
-    cd /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash
+    cd /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash
 ```  
 ```
-    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalR
+    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 CorticalR
 ```  
 ```
-    mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
+    mv outputImage.nii.gz /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/JLF_medial_R
 ```  
 ```
-    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/Rfunction/pncPreterm_jlf-KEY.csv 4 1 CorticalL
+    ./makeZScoreJLFPNCTemplateImage.sh /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/Rfunction/T1Bifactors_jlf-KEY.csv 4 1 CorticalL
 ```  
 ```
-    mv outputImage.nii.gz /data/jux/BBL/projects/pncPreterm/tablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
+    mv outputImage.nii.gz /data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures/jlfVisualizer/scripts/bash/JLF_medial_L
 ```  
 3. Open the image in ITK-SNAP, change the brain to opaque, and take a screen shot same as before.  
