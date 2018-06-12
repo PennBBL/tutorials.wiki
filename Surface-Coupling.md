@@ -38,7 +38,7 @@ Environment settings:
 * Set your subjects directory to the appropriate path. In this case, run `export SUBJECTS_DIR=/data/joy/BBL/tutorials/exampleData/surfCoupling/`
 
 Notes:
-* If fwhm is set too low, not enough neighbors can be pulled to calculate coupling (will result in matrices of 0's).
+* The default/recommended fwhm is 15 (if set too low, may cause errors)
 
 ### Output
 
