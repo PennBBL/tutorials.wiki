@@ -10,3 +10,8 @@
 
 @cieslak: getting data from xnat and into bids
 
+@cieslak: best practices for notebooks
+
+@erica: matching samples with MATCHIT
+
+@antoinak: hydra
