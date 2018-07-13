@@ -17,3 +17,5 @@
 @erica: matching samples with MATCHIT
 
 @antoinak: hydra
+
+(?): integrate group analysis pages with tutorial wikis, including nonlinear testing, interaction terms, and voxelwise gams/gamms
