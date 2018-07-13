@@ -4,6 +4,8 @@
 
 @cedricx: unpenalized CCA
 
+@cedirc / @gbaum : gamma tuning / genlouvain best practices
+
 @zaixu: ridge regression
 
 @azeez: MDMR/CWAS
