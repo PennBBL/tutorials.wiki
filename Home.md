@@ -14,43 +14,25 @@ Check out the sidebar here to see the complete list of wikis, but major topics i
 
 **[Sample Splitting using CARET]( https://github.com/PennBBL/tutorials/wiki/Sample-Splitting-using-CARET)**: Randomly split a sample with stratification by a variable of interest.
 
-
 **[FreeSurfer Vertex Wise Group Level Analyses](https://github.com/PennBBL/tutorials/wiki/FreeSurfer-Vertex-Wise-Group-Level-Analyses)**: Our recommend approach to running FreeSurfer vertex-wise analyses.
 
 **[Non-negative matrix factorization](https://github.com/PennBBL/tutorials/wiki/NMF-tutorial)**: An advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way, using an example with 20 subjects.   For more information on NMF, see also [this example](https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data) describing how NMF was applied to structural data from the PNC:
 
+**[General additive models: syntax and visualization](https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization):  Example for how to run a generalized additive model (GAM) to model linear + nonlinear effects using the mgcv package in R.
+
+[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)
+
+**[Using the voxel package for mass-univariate analysis of regional data](https://github.com/PennBBL/tutorials/wiki/Voxel-Wrapper-for-Regional-Data)**: This is our recommended approach for reproducible execution of mass-univariate analyses using linear models, general additive models, mixed models, or general additive mixed models.
 
 
-GAM Syntax and Visualization - example for how to run a generalized additive model (GAM) on PNC cognitive data using the mgcv package in R.
+## Visualization and making publication quality images  
 
-* https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization
+**[Cedric Xia's Guide to Figure-Making]*https://github.com/PennBBL/tutorials/wiki/Figure-Making)**
 
-Mediation analysis - steps to running a mediation analysis.
+**[Adobe Photoshop Tips](https://github.com/PennBBL/tutorials/wiki/Adobe-Photoshop-Tips)**: Step by step tips for creating images in Adobe Photoshop CS5 on Mac.
 
-* https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis
+**[Surface visualization using Caret](https://github.com/PennBBL/tutorials/wiki/Caret-Images)**
 
-Voxel Wrapper for Regional Data - standardized way of performing statistical analysis.
+**[Projecting a 3D Volume to Surface Projection with Freesurfer](https://github.com/PennBBL/tutorials/wiki/3D-Volume-to-Surface-Projection-(FS))**
 
-* https://github.com/PennBBL/tutorials/wiki/Voxel-Wrapper-for-Regional-Data
-
-
-## Making publication quality images  
-Figure-Making - powerpoint with figure making tips.
-
-* https://github.com/PennBBL/tutorials/wiki/Figure-Making
-
-Adobe Photoshop Tips - Step by step tips for creating images in Adobe Photoshop CS5 on Mac.
-
-* https://github.com/PennBBL/tutorials/wiki/Adobe-Photoshop-Tips
-
-Caret Images - generate brain images using Caret (a free, open-source, software package for structural and functional visualization of the cerebral and cerebellar cortex).
-
-* https://github.com/PennBBL/tutorials/wiki/Caret-Images
-
-3D Volume to Surface Projection (FS) - project a 3D volume to the surface using FreeSurfer.
-
-* https://github.com/PennBBL/tutorials/wiki/3D-Volume-to-Surface-Projection-(FS)
-
-Simple BrainNet Viewer Manual - how to define the node files and use BrainNet Viewer (BNV) with matlab scripts.
-
-* https://github.com/PennBBL/tutorials/wiki/Simple-BrainNet-Viewer-Manual
+**[Simple BrainNet Viewer Manual](https://github.com/PennBBL/tutorials/wiki/Simple-BrainNet-Viewer-Manual)**: How to define the node files and use BrainNet Viewer (BNV) using matlab scripts from Zaixu.
