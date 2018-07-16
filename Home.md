@@ -1,4 +1,4 @@
-## BBL Image Analysis Team Tutorial Pages
+# BBL Image Analysis Team Tutorial Pages
 
 Many practices in the lab are used across projects, but documented poorly.  The purpose of this repo is to provide simple, transparent documentation for many of the most common procedures we use when preparing, analyzing, and visualizing imaging data.   
 
@@ -10,6 +10,15 @@ Notice something that really should have a tutorial but doesn't at present?  Add
 
 Check out the sidebar here to see the complete list of wikis, but major topics include:
 
+## Github
+
+Getting started with github at the BBL:
+
+* https://github.com/PennBBL/tutorials/wiki/BBL-Github-Flash-Intro
+
+Debugging github on CFN
+
+* https://github.com/PennBBL/tutorials/wiki/Troubleshooting-github
 
 
 ## Analyses
