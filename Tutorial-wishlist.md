@@ -4,6 +4,8 @@
 
 @cedricx: unpenalized CCA
 
+@zaixu: visualization of regional data using brain net viewer 
+
 @cedirc / @gbaum : gamma tuning / genlouvain best practices
 
 @zaixu: ridge regression
