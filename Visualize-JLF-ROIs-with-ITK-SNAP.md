@@ -3,6 +3,8 @@
 **Replicator**: Adon Rosen  
 **Goal**: To generate brain images using ITK-SNAP (a software application used to segment structures in 3D).
 
+**NOTE: this approach is largely deprecated, and we suggest visualization with BrainNetViewer. Tutorial for that is pending from @zaixu.**
+
 ## Create a file with significant ROI names, p-values, and t-values
 
 Example using data from the T1 Bifactors project:
