@@ -21,7 +21,7 @@ Check out the sidebar here to see the complete list of wikis, but major topics i
 
 **[General additive models: syntax and visualization](https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization)**:  Example for how to run a generalized additive model (GAM) to model linear + nonlinear effects using the mgcv package in R.
 
-**[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)**
+**[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)**: how to run a mediation analysis in R using `laavan`.
 
 **[Using the voxel package for mass-univariate analysis of regional data](https://github.com/PennBBL/tutorials/wiki/Voxel-Wrapper-for-Regional-Data)**: This is our recommended approach for reproducible execution of mass-univariate analyses using linear models, general additive models, mixed models, or general additive mixed models.
 
