@@ -19,7 +19,7 @@ Check out the sidebar here to see the complete list of wikis, but major topics i
 
 **[Non-negative matrix factorization](https://github.com/PennBBL/tutorials/wiki/NMF-tutorial)**: An advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way, using an example with 20 subjects.   For more information on NMF, see also [this example](https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data) describing how NMF was applied to structural data from the PNC:
 
-**[General additive models: syntax and visualization](https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization):  Example for how to run a generalized additive model (GAM) to model linear + nonlinear effects using the mgcv package in R.
+**[General additive models: syntax and visualization](https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization)**:  Example for how to run a generalized additive model (GAM) to model linear + nonlinear effects using the mgcv package in R.
 
 **[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)**
 
