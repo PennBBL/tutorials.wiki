@@ -10,6 +10,7 @@ Notice something that really should have a tutorial but doesn't at present?  Add
 
 Check out the sidebar here to see the complete list of wikis, but major topics include:
 
+
 ## Analyses
 
 **[Sample Splitting using CARET]( https://github.com/PennBBL/tutorials/wiki/Sample-Splitting-using-CARET)**: Randomly split a sample with stratification by a variable of interest.
@@ -20,14 +21,15 @@ Check out the sidebar here to see the complete list of wikis, but major topics i
 
 **[General additive models: syntax and visualization](https://github.com/PennBBL/tutorials/wiki/GAM-Syntax-and-Visualization):  Example for how to run a generalized additive model (GAM) to model linear + nonlinear effects using the mgcv package in R.
 
-[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)
+**[Mediation analysis](https://github.com/PennBBL/tutorials/wiki/Mediation-Analysis)**
 
 **[Using the voxel package for mass-univariate analysis of regional data](https://github.com/PennBBL/tutorials/wiki/Voxel-Wrapper-for-Regional-Data)**: This is our recommended approach for reproducible execution of mass-univariate analyses using linear models, general additive models, mixed models, or general additive mixed models.
 
 
+
 ## Visualization and making publication quality images  
 
-**[Cedric Xia's Guide to Figure-Making]*https://github.com/PennBBL/tutorials/wiki/Figure-Making)**
+**[Cedric Xia's Guide to Figure-Making](https://github.com/PennBBL/tutorials/wiki/Figure-Making)**
 
 **[Adobe Photoshop Tips](https://github.com/PennBBL/tutorials/wiki/Adobe-Photoshop-Tips)**: Step by step tips for creating images in Adobe Photoshop CS5 on Mac.
 
