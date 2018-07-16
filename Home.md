@@ -10,33 +10,15 @@ Notice something that really should have a tutorial but doesn't at present?  Add
 
 Check out the sidebar here to see the complete list of wikis, but major topics include:
 
-## Github
-
-Getting started with github at the BBL:
-
-* https://github.com/PennBBL/tutorials/wiki/BBL-Github-Flash-Intro
-
-Debugging github on CFN
-
-* https://github.com/PennBBL/tutorials/wiki/Troubleshooting-github
-
-
 ## Analyses
-Sample Splitting using CARET - randomly split a sample with stratification by a variable of interest.
 
-* https://github.com/PennBBL/tutorials/wiki/Sample-Splitting-using-CARET
+**[Sample Splitting using CARET]( https://github.com/PennBBL/tutorials/wiki/Sample-Splitting-using-CARET)**: Randomly split a sample with stratification by a variable of interest.
 
-FreeSurfer Vertex Wise Group Level Analyses - BBL-specific method of running FreeSurfer vertex-wise analyses.
 
-* https://github.com/PennBBL/tutorials/wiki/FreeSurfer-Vertex-Wise-Group-Level-Analyses
+**[FreeSurfer Vertex Wise Group Level Analyses](https://github.com/PennBBL/tutorials/wiki/FreeSurfer-Vertex-Wise-Group-Level-Analyses)**: Our recommend approach to running FreeSurfer vertex-wise analyses.
 
-Non-negative matrix factorization - an advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way, using an example with 20 subjects.  
+**[Non-negative matrix factorization](https://github.com/PennBBL/tutorials/wiki/NMF-tutorial)**: An advanced multivariate analysis technique for identifying brain regions that co-vary across individuals in a consistent way, using an example with 20 subjects.   For more information on NMF, see also [this example](https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data) describing how NMF was applied to structural data from the PNC:
 
-* https://github.com/PennBBL/tutorials/wiki/NMF-tutorial
-
-For more information on NMF, see also this example describing how NMF was applied to structural data from the PNC:
-
-* https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data
 
 
 GAM Syntax and Visualization - example for how to run a generalized additive model (GAM) on PNC cognitive data using the mgcv package in R.
