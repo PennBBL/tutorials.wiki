@@ -16,10 +16,12 @@ Sample input data: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demograp
 Sample script: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
 
 -----------------------------------------------
+
 In this tutorial, I'll provide basic code for 
 A. a simple match on ONE variable
 B. a simple match on MULTIPLE variables
 C. a complex, 2 step match for enriching a data set with imaging subjects 
+
 --------------------------------------------------
 Libraries to include:
 
