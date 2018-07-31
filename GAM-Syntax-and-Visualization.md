@@ -1,6 +1,6 @@
 # GAM Syntax and Visualization
 
-Author: Graham Baum | Date: 13 December 2017 | Replicator: Lauren Beard
+Author: Graham Baum | Date: 13 December 2017 | Replicator: Lauren Beard | Additions: Ursula Tooley | Date: August 1 2018
 
 ## Goal:
 This tutorial provides an example for how to run a generalized additive model (GAM) on PNC cognitive data using the _mgcv_ package in R. GAMs use penalized splines to estimate both linear and nonlinear patterns of brain development, but avoid over-fitting the data by applying a penalty for increasing levels of nonlinearity, which is estimated from the data using restricted maximum likelihood (REML). Moreover, for group-level statistical analysis, GAMs offer an attractive alternative to general linear models, which only account for linear relationships between age and brain/cognitive phenotypes. 
@@ -55,9 +55,9 @@ Note again that Sex must be an **_ordered_** factor to estimate an interaction t
 If you pass the group as an **_ordered_** factor, then gam will give you two individual splines and will not test for the interaction term but only for the significance of the two splines individually (i.e. you won't be able to tell if there's a significant group non-linear interaction, only that there is a non-linear trend in each group).
 
 ### Test significance of the interaction
-`ExecEff_AgeSex_gam_small <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)
-`anova.gam(ExecEff_AgeSex_gam, ExecEff_AgeSex_gam_small)`
-
+`ExecEff_AgeSex_gam_large <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + s(age_in_yrs, by=Sex, k=4)+ Sex, method="REML", data = n880_cog_df)
+ExecEff_AgeSex_gam_small <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)
+anova.gam(ExecEff_AgeSex_gam_large, ExecEff_AgeSex_gam_small)`
 
 
 ### Basic visualization of nonlinear Age effect using visreg
@@ -67,3 +67,7 @@ The next part of the code uses _visreg_ and _ggplot2_ to visualize the nonlinear
 
 ## Output: Visualizing GAM Fit
 ![](https://github.com/PennBBL/tutorials/blob/88afbec228d711d6c8e819b8c6e45be6828188d5/code/gam/gam_tutorial_output.png)
+
+## Additional References
+[A thorough (if somewhat technical) guide to GAMs using _mgcv_](https://m-clark.github.io/generalized-additive-models/preface.html)
+[Gavin Simpson's blog post on comparing smooths in categorical-smooth interactions](https://www.fromthebottomoftheheap.net/2017/12/14/difference-splines-ii/)
