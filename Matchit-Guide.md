@@ -1,7 +1,17 @@
-# Matchit 
-Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
+Author: Erica Baller, MD, MS
+Date: 7/31/2018
+Replicator: TBD
 
--Before using, please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
+Goal: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
+
+Published examples: TBD
+
+References for R code:
+[SourceCode](https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit)
+
+Input data format:  Please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
+
+Sample input data: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demographics_go1_20161212.csv
 
 -For a sample script, take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
 -----------------------------------------------
