@@ -57,7 +57,7 @@ Note again that Sex must be an **_ordered_** factor to estimate an interaction t
 ### Test significance of the interaction
 `summary(ExecEff_AgeSex_gam)$s.table`
 
-If you pass the group as an **_ordered_** factor with two groups, then you can interpret the p-values from the _summary()_ gam output for the interaction term, which is testing the difference in smooths between the reference level of your ordered factor and the other group. This yields similar results as if you compared two nested models (larger model including the interaction and smaller model without) using _anova.gam()_.
+If you pass the group as an **_ordered_** factor with two groups, then you can interpret the p-values from the _summary()_ gam output for the interaction term, which is testing the difference in smooths between the reference level of your ordered factor and the other group of your factor variable. This yields similar results as if you compared two nested models (larger model including the interaction and smaller model without) using _anova.gam()_.
 
 ### Basic visualization of nonlinear Age effect using visreg
 `visreg(ExecEff_Age_gam, 'age_in_yrs', xlab="Age(years)", ylab="Executive Efficiency (z-score)")`
