@@ -3,7 +3,9 @@
 Author: Graham Baum | Date: 13 December 2017 | Replicator: Lauren Beard
 
 ## Goal:
-This tutorial provides an example for how to run a generalized additive model (GAM) on PNC cognitive data using the _mgcv_ package in R. GAMs use penalized splines to estimate both linear and nonlinear patterns of brain development, but avoid over-fitting the data by applying a penalty for increasing levels of nonlinearity, which is estimated from the data using restricted maximum likelihood (REML). Moreover, for group-level statistical analysis, GAMs offer an attractive alternative to general linear models, which only account for linear relationships between age and brain/cognitive phenotypes.
+This tutorial provides an example for how to run a generalized additive model (GAM) on PNC cognitive data using the _mgcv_ package in R. GAMs use penalized splines to estimate both linear and nonlinear patterns of brain development, but avoid over-fitting the data by applying a penalty for increasing levels of nonlinearity, which is estimated from the data using restricted maximum likelihood (REML). Moreover, for group-level statistical analysis, GAMs offer an attractive alternative to general linear models, which only account for linear relationships between age and brain/cognitive phenotypes. 
+
+The code shown below is for cross-sectional data, with no repeated measures. For datasets with repeated measures, see generalized additive mixed effects models, with an overview [here](https://github.com/PennBBL/groupAnalysis/wiki/Generalized-Additive-Mixed-Effects-Models).
 
 ## Published Examples:
 1. Satterthwaite, Theodore D., et al. "Impact of puberty on the evolution of cerebral perfusion during adolescence." _Proceedings of the National Academy of Sciences_ 111.23 (2014): 8643-8648.
@@ -19,8 +21,13 @@ Code can be found here: `/data/joy/BBL/tutorials/code/gam/GAM_tutorial.R`
 
 ## Syntax:
 
+### Examine data for presence of non-linearity
+
+
 ### Fit a GAM to estimate linear/nonlinear Age effects on Executive Efficiency
 `ExecEff_Age_gam <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)`
+
+We specify the non-linear term using the spline, or s(), function.
 
 ### Look at results
 `summary(ExecEff_Age_gam)`
