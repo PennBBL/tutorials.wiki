@@ -22,12 +22,22 @@ Code can be found here: `/data/joy/BBL/tutorials/code/gam/GAM_tutorial.R`
 ## Syntax:
 
 ### Examine data for presence of non-linearity
+`model<-gamm(F3_Executive_Efficiency~s(age_in_years)+Sex, data=n880_cog_df)`
 
+We test for non-linearity in the data using the restricted likelihood ration test, implemented in the _exactRLRT()_ function from the _RLRsim_ R package. This function provides a restricted likelihood ratio test using simulated values from the finite sample distribution to test for testing whether the variance of the random effect is zero. In this case, In terms of generalized additive models, we need to either use gamm4() or gamm() from the mgcv package in order to test for non-linearity using the restricted likelihood ratio test.
+
+`exactRLRT(model$lme, nsim=10000)`
+
+For cross-sectional data, we can use _exactRLRT()_. In this case, the null will be that the variance of the random effect is equal to zero (or linearity of the model). 
+
+The mechanism behind gamm() and gamm4() is to fit the linear regressor as a fixed effect using a linear mixed effects model and the non-linear term will be fitted using the random effects, so if the variance of the random effects equal zero then there's no non-linearity in the fit. If _exactRLRT()_ estimates a very low p-value, we reject the null hypothesis in favor of the non-linearity of the model and can proceed onwards with using GAMs to model non-linear effects.
 
 ### Fit a GAM to estimate linear/nonlinear Age effects on Executive Efficiency
 `ExecEff_Age_gam <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)`
 
-We specify the non-linear term using the spline, or s(), function.
+We specify the non-linear term using the spline, or s(), function. We can fit fixed or penalized splines using the fx argument in the s() function (``fx=TRUE`` fits a fixed spline). The mechanism behind gam is to calculate different splines of your data and fit them at the same time to find which coefficients are significant, so the final product is the sum of several terms of the same variable (i.e. having x1 + (x1)^2 + (x1)^3 in a linear regression).
+
+Penalized splines are the default here and tend to be more useful since they allow you to find the optimal number of needed terms in order to find the best overall fit for the data, giving you an overall spline with less degrees of freedom. Fixed splines will fit all the different terms generated and will be costly when it comes to the number of degrees of freedom from the smooth terms.
 
 ### Look at results
 `summary(ExecEff_Age_gam)`
