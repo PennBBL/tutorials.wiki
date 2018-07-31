@@ -4,11 +4,11 @@ Matchit is a great tool to use when you have two groups you'd like to match on a
 -Before using, please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
 
 -For a sample script, take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
-
+-----------------------------------------------
 In this tutorial, I'll provide basic code for 
-A) a simple match on ONE variable
-B) a simple match on MULTIPLE variables
-C) a complex, 2 step match for enriching a data set with imaging subjects 
+A. a simple match on ONE variable
+B. a simple match on MULTIPLE variables
+C. a complex, 2 step match for enriching a data set with imaging subjects 
 --------------------------------------------------
 Libraries to include:
 
