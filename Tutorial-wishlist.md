@@ -20,4 +20,4 @@
 
 @antoinak: hydra
 
-(?): integrate group analysis pages with tutorial wikis, including nonlinear testing, interaction terms, and voxelwise gams/gamms
+(?): integrate group analysis voxelwise gams/gamms and mixed effects gams pages with tutorial wikis
