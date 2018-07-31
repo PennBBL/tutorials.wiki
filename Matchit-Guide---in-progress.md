@@ -13,7 +13,7 @@ Input data format:  Please make sure you have a data frame read in to a variable
 
 Sample input data: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demographics_go1_20161212.csv
 
-For a sample script, take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
+Sample script: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
 
 -----------------------------------------------
 In this tutorial, I'll provide basic code for 
