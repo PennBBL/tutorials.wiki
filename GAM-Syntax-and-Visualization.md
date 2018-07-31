@@ -12,7 +12,7 @@ The code shown below is for cross-sectional data, with no repeated measures. For
 2. Baum, Graham L., et al. "Modular Segregation of Structural Brain Networks Supports the Development of Executive Function in Youth." _Current Biology_ 27.11 (2017): 1561-1572.e8.
 
 ## Input Data:
-The input dataset comes from Graham's _Current Biology_ paper, includes demographics, structural brain network measures, and cognitive performance measures. When running a GAM, it is imperative to make sure variables are assigned appropriate classes. In order to fit an interaction term in the model (e.g., Age x Sex), you must set Sex as an **ordered factor**.
+The input dataset comes from Graham's _Current Biology_ paper, includes demographics, structural brain network measures, and cognitive performance measures. When running a GAM, it is imperative to make sure variables are assigned appropriate classes. In order to fit an interaction term in the model (e.g., Age x Sex), you must set Sex as an **ordered factor**. The method of fitting an interaction in a GAM only supports two groups. In the case that your factor has more than two groups, you will need to rely on a different model (see xxxxx).
 
 The input data can be found here: `/data/joy/BBL/tutorials/exampleData/gam/Baum_currBiol_n882_cog_structNet_20171212.csv`
 
@@ -24,7 +24,7 @@ Code can be found here: `/data/joy/BBL/tutorials/code/gam/GAM_tutorial.R`
 ### Examine data for presence of non-linearity
 `model<-gamm(F3_Executive_Efficiency~s(age_in_years)+Sex, data=n880_cog_df)`
 
-We test for non-linearity in the data using the restricted likelihood ration test, implemented in the _exactRLRT()_ function from the _RLRsim_ R package. This function provides a restricted likelihood ratio test using simulated values from the finite sample distribution to test for testing whether the variance of the random effect is zero. In this case, In terms of generalized additive models, we need to either use gamm4() or gamm() from the mgcv package in order to test for non-linearity using the restricted likelihood ratio test.
+We test for non-linearity in the data using the restricted likelihood ration test, implemented in the _exactRLRT()_ function from the _RLRsim_ package. This function provides a restricted likelihood ratio test using simulated values from the finite sample distribution to test for testing whether the variance of the random effect is zero. In terms of generalized additive models, we need to either use gamm4() or gamm() from the mgcv package in order to test for non-linearity using the restricted likelihood ratio test.
 
 `exactRLRT(model$lme, nsim=10000)`
 
@@ -51,6 +51,14 @@ Here, the _k_ term defines the number of knots for fitting penalized splines. Hi
 `ExecEff_AgeSex_gam <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, by=Sex, k=4) + Sex, method="REML", data = n880_cog_df)`
 
 Note again that Sex must be an **_ordered_** factor to estimate an interaction term within a GAM.
+
+If you pass the group as an **_ordered_** factor, then gam will give you two individual splines and will not test for the interaction term but only for the significance of the two splines individually (i.e. you won't be able to tell if there's a significant group non-linear interaction, only that there is a non-linear trend in each group).
+
+### Test significance of the interaction
+`ExecEff_AgeSex_gam_small <- gam(F3_Executive_Efficiency ~ s(age_in_yrs, k=4) + Sex, method="REML", data = n880_cog_df)
+`anova.gam(ExecEff_AgeSex_gam, ExecEff_AgeSex_gam_small)`
+
+
 
 ### Basic visualization of nonlinear Age effect using visreg
 `visreg(ExecEff_Age_gam, 'age_in_yrs', xlab="Age(years)", ylab="Executive Efficiency (z-score)")`
