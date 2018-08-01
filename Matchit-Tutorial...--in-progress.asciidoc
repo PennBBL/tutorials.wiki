@@ -17,7 +17,7 @@ _**Replicator**_: TBD
 
 **Sample script**: take a look (https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)[Erica's MatchIt Script])
 
-**Possible bugs/fixes:**: Make sure the variables you are trying to match on are in "numeric" and not factor format
+**Possible bugs/fixes:** Make sure the variables you are trying to match on are in "numeric" and not factor format
 
 **In this tutorial, I'll provide basic code for** 
 
