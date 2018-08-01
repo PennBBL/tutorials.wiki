@@ -17,13 +17,13 @@ _**Replicator**_: TBD
 
 **Sample script**: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
 
-_**In this tutorial, I'll provide basic code for**_ 
+**In this tutorial, I'll provide basic code for** 
 
-A. a simple match on _ONE_ variable
+A. a simple match on **ONE** variable
 
-B. a simple match on _MULTIPLE_ variables
+B. a simple match on **MULTIPLE** variables
 
-C. a complex, 2 step match for _enriching a data set with imaging subjects_
+C. a complex, 2 step match for **enriching a data set with imaging subjects**
 
 --------------------------------------------------
 
