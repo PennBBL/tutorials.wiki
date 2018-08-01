@@ -6,7 +6,7 @@ _**Replicator**_: TBD
 
 **Goal**: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
 
-**Published examples**: TBD
+**Published examples**: From Kristin Linn (https://upenncnip.slack.com/messages/C0833QVM1/files/F0ET1PVUH/[MatchIt_Rmarkdown_From_JAMA])
 
 **References for R code**:
 [SourceCode](https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit)
