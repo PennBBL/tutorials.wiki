@@ -16,7 +16,7 @@
 
 @cieslak: best practices for notebooks
 
-@erica: matching samples with MATCHIT
+@erica: matching samples with MATCHIT - DONE (just waiting for replication/replicator)
 
 @antoinak: hydra
 
