@@ -18,8 +18,11 @@ Sample script: take a look at [MatchitScript](https://github.com/PennBBL/ballerD
 -----------------------------------------------
 
 In this tutorial, I'll provide basic code for 
+
 A. a simple match on ONE variable
+
 B. a simple match on MULTIPLE variables
+
 C. a complex, 2 step match for enriching a data set with imaging subjects 
 
 --------------------------------------------------
