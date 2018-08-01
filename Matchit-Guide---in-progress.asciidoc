@@ -19,39 +19,31 @@ _**Replicator**_: TBD
 
 -----------------------------------------------
 
-In this tutorial, I'll provide basic code for 
+_**In this tutorial, I'll provide basic code for**_ 
 
-A. a simple match on **ONE** variable
+A. a simple match on _ONE_ variable
 
-B. a simple match on **MULTIPLE** variables
+B. a simple match on _MULTIPLE_ variables
 
-C. a complex, 2 step match for **enriching a data set with imaging subjects**
+C. a complex, 2 step match for _enriching a data set with imaging subjects_
 
 --------------------------------------------------
 
-**Libraries to include:**
+_**Libraries to include:**_
 
 library(MatchIt)
-
 library(visreg)
-
 library(mgcv)
-
 library(tableone)
-
 library(dplyr)
-
 library(plm)
 
 --------------------------------------------------
 
-## A) A Simple Match on ONE variable 
+## A) A Simple Match on _ONE_ variable 
 *for the rest of this pseudocode, df = data frame your data are contained in
-
 *I'll use age as my variable to match on
-
 *My groups are depressed versus non_depressed 
-
 *dep_binarized is my variable that is a 0 if TD, 1 if depressed
 
 ----------------Starting Code--------------
