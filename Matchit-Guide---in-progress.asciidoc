@@ -9,7 +9,7 @@ _**Replicator**_: TBD
 **Published examples**: From Kristin Linn (https://upenncnip.slack.com/messages/C0833QVM1/files/F0ET1PVUH/[MatchIt Rmarkdown From JAMA])
 
 **References for R code**:
-(https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit) [RMarkdown Documentation]
+(https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit)[RMarkdown Documentation]
 
 **Input data format**:  Please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
 
