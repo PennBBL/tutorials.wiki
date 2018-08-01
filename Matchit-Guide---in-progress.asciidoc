@@ -27,7 +27,7 @@ C. a complex, 2 step match for **enriching a data set with imaging subjects**
 
 --------------------------------------------------
 
-_**Libraries to include:**_
+#Libraries to include
 
 library(MatchIt)
 library(visreg)
@@ -38,7 +38,9 @@ library(plm)
 
 --------------------------------------------------
 
-## A) A Simple Match on _ONE_ variable 
+A) A Simple Match on _ONE_ variable 
+
+__________________________________________________
 *for the rest of this pseudocode, df = data frame your data are contained in
 *I'll use age as my variable to match on
 *My groups are depressed versus non_depressed 
