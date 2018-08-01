@@ -1,29 +1,29 @@
-Author: Erica Baller, MD, MS
-Date: 7/31/2018
-Replicator: TBD
+_**Author**_: Erica Baller, MD, MS
+_**Date**_: 7/31/2018
+_**Replicator**_: TBD
 
-Goal: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
+**Goal**: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
 
-Published examples: TBD
+**Published examples**: TBD
 
-References for R code:
+**References for R code**:
 [SourceCode](https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit)
 
-Input data format:  Please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
+**Input data format**:  Please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
 
-Sample input data: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demographics_go1_20161212.csv
+**Sample input data**: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demographics_go1_20161212.csv
 
-Sample script: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
+**Sample script**: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
 
 -----------------------------------------------
 
 In this tutorial, I'll provide basic code for 
 
-A. a simple match on ONE variable
+A. a simple match on **ONE** variable
 
-B. a simple match on MULTIPLE variables
+B. a simple match on **MULTIPLE** variables
 
-C. a complex, 2 step match for enriching a data set with imaging subjects 
+C. a complex, 2 step match for **enriching a data set with imaging subjects**
 
 --------------------------------------------------
 
@@ -40,6 +40,7 @@ library(tableone)
 library(dplyr)
 
 library(plm)
+
 --------------------------------------------------
 ## A) A Simple Match on ONE variable 
 <for the rest of this pseudocode, df = data frame your data are contained in>
