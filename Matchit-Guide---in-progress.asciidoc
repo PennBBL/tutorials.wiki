@@ -127,6 +127,9 @@ for(vers in matched_versions) {
 
 --------------------------------------------------
 ## B) A Simple Match on MULTIPLE variables (example age and sex)
+
+--------------------------------------------------
+
 --------------------------------------------------
 ## C) A complex, 2 step match for enriching a data set with imaging subjects 
 #Steps for this section
