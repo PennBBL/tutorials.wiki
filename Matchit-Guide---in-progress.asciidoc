@@ -41,8 +41,11 @@ library(plm)
 **A. Simple Match on _ONE_ variable **
 
 *for the rest of this pseudocode, df = data frame your data are contained in
+
 *I'll use age as my variable to match on
+
 *My groups are depressed versus non_depressed 
+
 *dep_binarized is my variable that is a 0 if TD, 1 if depressed
 
 --------------------------------------------------
