@@ -45,12 +45,15 @@ library(plm)
 
 --------------------------------------------------
 ## A) A Simple Match on ONE variable 
-#for the rest of this pseudocode, df = data frame your data are contained in
-#I'll use age as my variable to match on
-#My groups are depressed versus non_depressed 
+*for the rest of this pseudocode, df = data frame your data are contained in
 
-<dep_binarized is my variable that is a 0 if TD, 1 if depressed>
+*I'll use age as my variable to match on
 
+*My groups are depressed versus non_depressed 
+
+*dep_binarized is my variable that is a 0 if TD, 1 if depressed
+
+----------------Starting Code--------------
 #Set your unmatched data frame to your original data frame
 
 data.unmatched = df
