@@ -17,6 +17,8 @@ _**Replicator**_: TBD
 
 **Sample script**: take a look (https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)[Erica's MatchIt Script])
 
+**Possible bugs/fixes:**: Make sure the variables you are trying to match on are in "numeric" and not factor format
+
 **In this tutorial, I'll provide basic code for** 
 
 A. a simple match on **ONE** variable
@@ -63,6 +65,9 @@ dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized
 
 #"male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
+
+# Dep: 1, Health = 0 
+dataset$dep_binarized = 1*(dataset$dep_binarized==1)
 
 # Plot prematch
 plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), col=c(1,2,3,4), ylab="Maternal Edu", xlab="Age")
@@ -131,6 +136,86 @@ for(vers in matched_versions) {
 
 --------------------------------------------------
 
+#Set your unmatched data frame to your original data frame
+
+data.unmatched = df
+data.unmatched$unmatchedRows =rownames(data.unmatched)
+dataset = data.unmatched
+
+# Some preprocessing- grab some demographic features you'd like to check
+dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized, dep_binarized, unmatchedRows)
+
+#Make sure all of your variables are numeric, for example, sex, shown below
+
+#"male": 1, "female": 0
+dataset$sex = 1*(dataset$sex==1)
+
+#dataset = dplyr::filter(dataset, !is.na(group))
+# Dep: 1, Health = 0 
+dataset$dep_binarized = 1*(dataset$dep_binarized==1)
+
+# Plot prematch
+plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), col=c(1,2,3,4), ylab="Maternal Edu", xlab="Age")
+
+legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
+
+#starting the match (there are many distances we use, but mahalanobis seems to work for this, could also try method=exact if you want "perfection")
+
+m_age_and_sex.out <-matchit(dep_binarized ~ age_in_years + sex, data=dataset, method="nearest", distance="mahalanobis")
+
+#plot
+plot(m_age_and_sex.out)
+
+#return the matched dataset
+m_age_and_sex.data <- match.data(m_age_and_sex.out)
+
+# Test for significant difference in age between groups - optional
+t.test(age_in_years~dep_binarized, data=m_age_and_sex.data)
+t.test(sex~dep_binarized, data=m_age_and_sex.data)
+
+# Re-plot
+
+plot(m_age_and_sex.data$age_in_years,jitter(m_age_and_sex.data$medu1, factor=3), pch=c(15, 7, 18, 9), col=c(1,2,3,4), ylab="Maternal Edu", xlab="Age age matched")
+legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
+
+# Make the final matched data set
+data_age_and_sex.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_age_and_sex.data$unmatchedRows,]
+data_age_and_sex.matched$unmatchedRows = NULL
+saveRDS(data_age_and_sex.matched, file = "whatever your filename is")
+
+### Print a demographics table to check that your values are matched correctly
+
+#subset demographics
+listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
+#matched_versions <- c("data_all", "data_age", "data_sex", "data_medu", "data_race", "data_age_and_sex")
+matched_versions <- c("data_age", "data_age_and_sex")
+
+for(vers in matched_versions) {
+  demo_string_to_eval <- paste("data.frame(", vers , ".matched$race_binarized, ", vers, ".matched$sex, ", vers, ".matched$medu1, ", vers, ".matched$age_in_years, ", vers, ".matched$dep_binarized)", sep ="")
+  demo_data.matched <- eval(parse(text=as.name(demo_string_to_eval)))
+  names(demo_data.matched) <- c(listVars)
+
+  #Change categorical values to have names
+  demo_data.matched$Depression <- ifelse(demo_data.matched$Depression == 1, "Depressed", "Non-depressed")
+  demo_data.matched$Race <- ifelse(demo_data.matched$Race == 1, "Caucasian", "Non-caucasian")
+  demo_data.matched$Sex <- ifelse(demo_data.matched$Sex == 1, "Male", "Female")
+
+  #make variable list
+  table_titles <- c("Non-depressed", "Depressed", "P-value")
+
+  #Define Categorical Variables
+  cat_variables <- c("Race", "Depression", "Sex")
+
+  #create demographics table
+  demo_data.matched_table <- CreateTableOne(vars = listVars, data = demo_data.matched, factorVars = cat_variables, strata = c("Depression"))
+  print(paste("Version matching on ", vers))
+  print(demo_data.matched_table, showAllLevels = TRUE)
+
+  #rename the data***.matched to have an imaging end to it, so we can use it to combine
+  rename_string_to_eval <- paste(vers, ".matched_imaging <- ", vers, ".matched", sep = "")
+  eval(parse(text = as.name(rename_string_to_eval)))
+}
+
 --------------------------------------------------
 
 ## C) A complex, 2 step match for enriching a data set with imaging subjects 
@@ -148,32 +233,25 @@ Steps for this section:
 
 5. Check distribution of these groups
 
+*of note, the rest of this script assumes that df is subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED
 --------------------------------------------------
 #########Let's start by matching only depressed people with imaging to controls with imaging###
-#match with matchit depressed n =187
-#### matching on all: dep: m/f (70/117), non dep:m/f (71/116)
-#### matching on age: dep: m/f (70/117), non dep:m/f (90/97)
-#### matching on sex: dep: m/f (70/117), non dep:m/f (70/117)
-#### matching on medu: dep: m/f (70/117), non dep:m/f (90/97)
-#### matching on race: dep: m/f (70/117), non dep:m/f (90/97)
-#### matching on age_and_sex: dep: m/f (70/117), non dep:m/f (70/117)
+#This match tries 6 versions (matching on age+medu+race+sex, age alone, sex alone, medu alone, race alone, age_and_sex together
 
-data.unmatched = subset_dep_or_no_psych_and_no_medicalratingExclude_with_imaging_DEPBINARIZED[complete.cases(subset_dep_or_no_psych_and_no_medicalratingExclude_with_imaging_DEPBINARIZED[14:39]),]
+data.unmatched = subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED #(this was my df)
 data.unmatched$unmatchedRows =rownames(data.unmatched)
 dataset = data.unmatched
 
 # Some preprocessing
-#dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race, dep_binarized, unmatchedRows)
 dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized, dep_binarized, unmatchedRows)
 
-#dataset = dplyr::filter(dataset, !is.na(group))
 # Dep: 1, Health = 0 
 dataset$dep_binarized = 1*(dataset$dep_binarized==1) 
 
 #"male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
-# Remove subjects with NA for maternal edu, new N = 3256, males = 1539, females 1717
+# Remove subjects with NA for maternal edu
 dataset <- dataset[!is.na(dataset$medu1),]
 
 # Plot prematch
@@ -181,18 +259,13 @@ plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), 
 
 legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
 
-#Will do a variety of matchings, using all variables combined, then age, sex, medu and race separately, than combinging age and sex N=1542 (M=522, F = 1020)
+#Will do a variety of matchings, using all variables combined, then age, sex, medu and race separately, than combinging age and sex 
 m_all.out <-matchit(dep_binarized ~ age_in_years + race_binarized + medu1 + sex, data=dataset, method="nearest", distance="mahalanobis")
 m_age.out <-matchit(dep_binarized ~ age_in_years, data=dataset, method="nearest", distance="mahalanobis")
 m_sex.out <-matchit(dep_binarized ~ sex, data=dataset, method="nearest", distance="mahalanobis")
 m_medu.out <-matchit(dep_binarized ~ medu1, data=dataset, method="nearest", distance="mahalanobis")
 m_race.out <-matchit(dep_binarized ~ race_binarized, data=dataset, method="nearest", distance="mahalanobis")
 m_age_and_sex.out <-matchit(dep_binarized ~ age_in_years + sex, data=dataset, method="nearest", distance="mahalanobis")
-
-
-#going back to old match
-#m.out <-matchit(dep_binarized ~ age_in_years + medu1, exact=c("race_binarized","sex"), data=dataset, method="nearest", distance="mahalanobis")
-
 
 plot(m_all.out)
 plot(m_age.out)
@@ -202,16 +275,6 @@ plot(m_race.out)
 plot(m_age_and_sex.out)
 
 #return the matched dataset 
-#(with race binarized, before binarized, N = 1518, males 518, females 1000). 
-#All 4 binarized, N = , males = , females = 
-#age:  males = , females = 
-#sex:  males = , females = 
-#medu:  males = , females = 
-#race :  males = , females = 
-#age and sex:  males = , females = 
-
-#WIth race binarized, N = 1530, males = 522, females = 1008 (both largest and random for m.order)
-#with medu1 in formula, and exact on race and sex, N = 1542 (male 522, female 1020)
 m_all.data <- match.data(m_all.out)
 m_age.data <- match.data(m_age.out)
 m_sex.data <- match.data(m_sex.out)
@@ -220,11 +283,10 @@ m_race.data <- match.data(m_race.out)
 m_age_and_sex.data <- match.data(m_age_and_sex.out)
 
 # Test for significant difference in age between groups
-#results: Trend for race by depression, significant sex by depression, no diff age by depression
-#t.test(age_in_years~dep_binarized, data=m.data)
-#t.test(race_binarized~dep_binarized, data=m.data)
-#t.test(sex~dep_binarized, data=m.data)
-#t.test(medu1~dep_binarized, data=m.data)
+t.test(age_in_years~dep_binarized, data=m.data)
+t.test(race_binarized~dep_binarized, data=m.data)
+t.test(sex~dep_binarized, data=m.data)
+t.test(medu1~dep_binarized, data=m.data)
 
 # Re-plot
 plot(m_all.data$age_in_years,jitter(m_all.data$medu1, factor=3), pch=c(15, 7, 18, 9), col=c(1,2,3,4), ylab="Maternal Edu", xlab="Age all matched")
@@ -249,27 +311,27 @@ legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "Whit
 # Make the final matched data set
 data_all.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_all.data$unmatchedRows,]
 data_all.matched$unmatchedRows = NULL
-saveRDS(data_all.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/Matched_imaging_all.rds')
+saveRDS(data_all.matched, file='your file')
 
 data_age.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_age.data$unmatchedRows,]
 data_age.matched$unmatchedRows = NULL
-saveRDS(data_age.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/Matched_imgaging_age.rds')
+saveRDS(data_age.matched, file='your file')
 
 data_sex.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_sex.data$unmatchedRows,]
 data_sex.matched$unmatchedRows = NULL
-saveRDS(data_sex.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/Matched_imaging_sex.rds')
+saveRDS(data_sex.matched, file='your file')
 
 data_medu.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_medu.data$unmatchedRows,]
 data_medu.matched$unmatchedRows = NULL
-saveRDS(data_medu.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/Matched_imaging_medu.rds')
+saveRDS(data_medu.matched, file='your file')
 
 data_race.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_race.data$unmatchedRows,]
 data_race.matched$unmatchedRows = NULL
-saveRDS(data_race.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/Matched_imaging_race.rds')
+saveRDS(data_race.matched, file='your file')
 
 data_age_and_sex.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_age_and_sex.data$unmatchedRows,]
 data_age_and_sex.matched$unmatchedRows = NULL
-saveRDS(data_age_and_sex.matched, file='/Users/eballer/BBL/from_chead/ballerDepHeterogen/results/hydra_matched/matched_imaging_plus_non_imaging/matched_age_and_sex_imaging.rds')
+saveRDS(data_age_and_sex.matched, file='your file')
 
 
 Demographic tables for matched imaging group
@@ -307,7 +369,6 @@ for(vers in matched_versions) {
   eval(parse(text = as.name(rename_string_to_eval)))
 }
 ############Remove people from main group who have imaging ##############
-#number remaining  =3022(before match) - 374 (num people matched through imaging match) = 2648
 people_from_imaging_match_all <- data_all.matched$bblid
 people_from_imaging_match_age <- data_age.matched$bblid
 people_from_imaging_match_sex <- data_sex.matched$bblid
@@ -323,25 +384,20 @@ subset_people_who_were_not_included_in_imaging_match_race <- subset_dep_or_no_ps
 subset_people_who_were_not_included_in_imaging_match_age_and_sex <- subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED[!(subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED$bblid %in% c(people_from_imaging_match_age_and_sex)),]
 
 ###############Match remainder ####################
-#match with matchit n(3022), male (1434)/ female (1588), this is NOT residuals  -> just do for age right now
-
-######## Ted, is this right???? #####
 data.unmatched = subset_people_who_were_not_included_in_imaging_match_age_and_sex[complete.cases(subset_people_who_were_not_included_in_imaging_match_age_and_sex[14:39]),]
 data.unmatched$unmatchedRows =rownames(data.unmatched)
 dataset = data.unmatched
 
 # Some preprocessing
-#dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race, dep_binarized, unmatchedRows)
 dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized, dep_binarized, unmatchedRows)
 
-#dataset = dplyr::filter(dataset, !is.na(group))
 # Dep: 1, Health = 0 
 dataset$dep_binarized = 1*(dataset$dep_binarized==1) 
 
 #"male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
-# Remove subjects with NA for maternal edu, new N = 3256, males = 1539, females 1717
+# Remove subjects with NA for maternal edu
 dataset <- dataset[!is.na(dataset$medu1),]
 
 # Plot prematch
@@ -357,10 +413,7 @@ m_medu.out <-matchit(dep_binarized ~ medu1, data=dataset, method="nearest", dist
 m_race.out <-matchit(dep_binarized ~ race_binarized, data=dataset, method="nearest", distance="mahalanobis")
 m_age_and_sex.out <-matchit(dep_binarized ~ age_in_years + sex, data=dataset, method="nearest", distance="mahalanobis")
 
-
-#going back to old match
-#m.out <-matchit(dep_binarized ~ age_in_years + medu1, exact=c("race_binarized","sex"), data=dataset, method="nearest", distance="mahalanobis")
-
+#plot
 
 plot(m_all.out)
 plot(m_age.out)
@@ -369,17 +422,7 @@ plot(m_medu.out)
 plot(m_race.out)
 plot(m_age_and_sex.out)
 
-#return the matched dataset 
-#(with race binarized, before binarized, N = 1518, males 518, females 1000). 
-#All 4 binarized, N = , males = , females = 
-#age:  males = , females = 
-#sex:  males = , females = 
-#medu:  males = , females = 
-#race :  males = , females = 
-#age and sex:  males = , females = 
-
-#WIth race binarized, N = 1530, males = 522, females = 1008 (both largest and random for m.order)
-#with medu1 in formula, and exact on race and sex, N = 1542 (male 522, female 1020)
+#return the matched dataset
 m_all.data <- match.data(m_all.out)
 m_age.data <- match.data(m_age.out)
 m_sex.data <- match.data(m_sex.out)
@@ -437,14 +480,7 @@ saveRDS(data_age_and_sex.matched, file='/Users/eballer/BBL/from_chead/ballerDepH
 ##############
 #Demo Tablets#
 ##############
-#Make table 1 (demographics) for matched data after removing imaging (525 depressed, 525 non-depressed)
-
-#data_all : dep: m/f 165/360, non-dep: m/f 165/360
-#data_age : dep: m/f 165/360, non-dep: m/f 280/245
-#data_sex : dep: m/f 165/360, non-dep: m/f 165/360
-#data_medu : dep: m/f 165/360, non-dep: m/f 265/260
-#data_race : dep: m/f 165/360, non-dep: m/f 287/238
-#data_age_and_sex : dep: m/f 165/360, non-dep: m/f 165/360
+#Make table 1 (demographics) for matched data after removing imaging 
 
 #subset demographics
 listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
@@ -478,8 +514,7 @@ for(vers in matched_versions) {
 }
 ###############Combine imaging matched and imaging non-matched groups ####################
 
-#first remove imaging info from the imaging group
-#Gets you a group of 1424 , just like original.... YAY!
+#first remove imaging info from the imaging group (the columns to remove are specific to my analysis
 data_all.matched_imaging_without_imaging_data_in_data_frame <- data_all.matched_imaging[,-c(77:89)]
 data_age.matched_imaging_without_imaging_data_in_data_frame <- data_age.matched_imaging[,-c(77:89)]
 data_sex.matched_imaging_without_imaging_data_in_data_frame <- data_sex.matched_imaging[,-c(77:89)]
@@ -529,5 +564,3 @@ for(vers in matched_versions) {
 
 --------------------------------------------------
 
-**Possible bugs/fixes:**
--Make sure the variables you are trying to match on are in "numeric" and not factor format
