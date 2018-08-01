@@ -1,5 +1,7 @@
 _**Author**_: Erica Baller, MD, MS
+
 _**Date**_: 7/31/2018
+
 _**Replicator**_: TBD
 
 **Goal**: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
