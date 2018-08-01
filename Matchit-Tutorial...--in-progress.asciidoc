@@ -223,7 +223,7 @@ for(vers in matched_versions) {
 
 Steps for this section:
 
-1. Match depress w/ imaging to controls w/imaging
+1. Match depressed w/ imaging to controls w/imaging
 
 2. Removed these from full group
 
@@ -231,9 +231,10 @@ Steps for this section:
 
 4. Combine depressed w/imaging to depressed w/out imaging and controls w/imaging to controls w/out imaging
 
-5. Check distribution of these groups
+5. Check distribution of these groups and make sure you get the same # of people in each group as you would in Step A or B
 
 *of note, the rest of this script assumes that df is subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED
+
 --------------------------------------------------
 #########Let's start by matching only depressed people with imaging to controls with imaging###
 #This match tries 6 versions (matching on age+medu+race+sex, age alone, sex alone, medu alone, race alone, age_and_sex together
