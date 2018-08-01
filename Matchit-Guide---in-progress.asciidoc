@@ -126,19 +126,24 @@ for(vers in matched_versions) {
 }
 
 --------------------------------------------------
+
 ## B) A Simple Match on MULTIPLE variables (example age and sex)
 
 --------------------------------------------------
 
 --------------------------------------------------
-## C) A complex, 2 step match for enriching a data set with imaging subjects 
-#Steps for this section
-####1. Match depress w/ imaging to controls w/imaging
-####2. Removed these from full group
-####3. Match remaining depressed without imaging to controls who weren't previously matched
-####4. Combine depressed w/imaging to depressed w/out imaging and controls w/imaging to controls w/out imaging
-####5. Check distribution of these groups
 
+## C) A complex, 2 step match for enriching a data set with imaging subjects 
+
+
+Steps for this section:
+1. Match depress w/ imaging to controls w/imaging
+2. Removed these from full group
+3. Match remaining depressed without imaging to controls who weren't previously matched
+4. Combine depressed w/imaging to depressed w/out imaging and controls w/imaging to controls w/out imaging
+5. Check distribution of these groups
+
+--------------------------------------------------
 #########Let's start by matching only depressed people with imaging to controls with imaging###
 #match with matchit depressed n =187
 #### matching on all: dep: m/f (70/117), non dep:m/f (71/116)
