@@ -6,16 +6,16 @@ _**Replicator**_: TBD
 
 **Goal**: Matchit is a great tool to use when you have two groups you'd like to match on a particular feature (or multiple features).
 
-**Published examples**: From Kristin Linn (https://upenncnip.slack.com/messages/C0833QVM1/files/F0ET1PVUH/[MatchIt_Rmarkdown_From_JAMA])
+**Published examples**: From Kristin Linn (https://upenncnip.slack.com/messages/C0833QVM1/files/F0ET1PVUH/[MatchIt Rmarkdown From JAMA])
 
 **References for R code**:
-[SourceCode](https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit)
+(https://www.rdocumentation.org/packages/MatchIt/versions/1.0-1/topics/matchit) [RMarkdown Documentation]
 
 **Input data format**:  Please make sure you have a data frame read in to a variable (for example, one of the BBL .csv files)
 
 **Sample input data**: /data/joy/BBL/projects/ballerDepHeterogen/data/n9498_demographics_go1_20161212.csv
 
-**Sample script**: take a look at [MatchitScript](https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)
+**Sample script**: take a look (https://github.com/PennBBL/ballerDepHeterogenScripts/blob/master/ballerDepHeterogenScripts/Prep_for_hydra_double_matching.Rmd)[Erica's MatchIt Script]
 
 **In this tutorial, I'll provide basic code for** 
 
