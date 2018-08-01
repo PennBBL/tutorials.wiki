@@ -296,5 +296,5 @@ for(vers in matched_versions) {
 
 --------------------------------------------------
 
-Possible bugs/fixes:
+**Possible bugs/fixes:**
 -Make sure the variables you are trying to match on are in "numeric" and not factor format
