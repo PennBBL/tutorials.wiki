@@ -44,8 +44,14 @@ library(plm)
 --------------------------------------------------
 ## A) A Simple Match on ONE variable 
 <for the rest of this pseudocode, df = data frame your data are contained in>
+
 <I'll use age as my variable to match on>
-<My groups are depressed versus non_depressed.  dep_binarized is my variable that is a 0 if TD, 1 if depressed>
+
+<My groups are depressed versus non_depressed>  
+
+<dep_binarized is my variable that is a 0 if TD, 1 if depressed>
+
+#Set your unmatched data frame to your original data frame
 
 data.unmatched = df
 data.unmatched$unmatchedRows =rownames(data.unmatched)
@@ -86,6 +92,39 @@ legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "Whit
 data_age.matched = data.unmatched[data.unmatched$unmatchedRows%in%m_age.data$unmatchedRows,]
 data_age.matched$unmatchedRows = NULL
 saveRDS(data_age.matched, file = "whatever your filename is")
+
+### Print a demographics table to check that your values are matched correctly
+
+#subset demographics
+listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
+#matched_versions <- c("data_all", "data_age", "data_sex", "data_medu", "data_race", "data_age_and_sex")
+matched_versions <- c("data_age")
+
+for(vers in matched_versions) {
+  demo_string_to_eval <- paste("data.frame(", vers , ".matched$race_binarized, ", vers, ".matched$sex, ", vers, ".matched$medu1, ", vers, ".matched$age_in_years, ", vers, ".matched$dep_binarized)", sep ="")
+  demo_data.matched <- eval(parse(text=as.name(demo_string_to_eval)))
+  names(demo_data.matched) <- c(listVars)
+  
+  #Change categorical values to have names
+  demo_data.matched$Depression <- ifelse(demo_data.matched$Depression == 1, "Depressed", "Non-depressed")
+  demo_data.matched$Race <- ifelse(demo_data.matched$Race == 1, "Caucasian", "Non-caucasian")
+  demo_data.matched$Sex <- ifelse(demo_data.matched$Sex == 1, "Male", "Female")
+  
+  #make variable list
+  table_titles <- c("Non-depressed", "Depressed", "P-value")
+  
+  #Define Categorical Variables
+  cat_variables <- c("Race", "Depression", "Sex")
+  
+  #create demographics table
+  demo_data.matched_table <- CreateTableOne(vars = listVars, data = demo_data.matched, factorVars = cat_variables, strata = c("Depression"))
+  print(paste("Version matching on ", vers))
+  print(demo_data.matched_table, showAllLevels = TRUE)
+  
+  #rename the data***.matched to have an imaging end to it, so we can use it to combine
+  rename_string_to_eval <- paste(vers, ".matched_imaging <- ", vers, ".matched", sep = "")
+  eval(parse(text = as.name(rename_string_to_eval)))
+}
 
 --------------------------------------------------
 ## B) A Simple Match on MULTIPLE variables (example age and sex)
