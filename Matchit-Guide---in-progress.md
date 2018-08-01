@@ -26,13 +26,19 @@ B. a simple match on MULTIPLE variables
 C. a complex, 2 step match for enriching a data set with imaging subjects 
 
 --------------------------------------------------
-Libraries to include:
+
+**Libraries to include:**
 
 library(MatchIt)
+
 library(visreg)
+
 library(mgcv)
+
 library(tableone)
+
 library(dplyr)
+
 library(plm)
 --------------------------------------------------
 ## A) A Simple Match on ONE variable 
