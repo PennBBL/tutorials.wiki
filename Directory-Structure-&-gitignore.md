@@ -31,7 +31,7 @@ myproject/			        # the project directory; the home of your project
 |
 +-- results			        # the results directory contains any useful results outputs
 	|			        # from your notebooks or scripts, such as long .csv's, plots,
-	+--	scan_results.csv	# or images that are too verbose for a notebok; ideally, you might
+	+-- scan_results.csv	        # or images that are too verbose for a notebok; ideally, you might
 	|				# create a new notebook where you comment on and analyze your results
 	+-- scan_plot.png
 ```
@@ -75,7 +75,7 @@ myproject/
 |
 +-- Struct_analysis_GAM_20181008.ipynb	# the same analysis but modified on today's date
 |
-+--	scripts/
++-- scripts/
 |
 +-- data/
 +-- results/
@@ -141,7 +141,7 @@ It's recommended to initialize your repository in your projects folder, like so:
 myproject/				# the project directory; initialize git here so as to capture 
 |					# everything that happens with your project in version control,
 +-- Notebook_n.ipynb			# but also create .gitignore here, hiding 'data' and 'results'
-+--	scripts/				
++-- scripts/				
 +-- data/
 +-- results/
 ```
