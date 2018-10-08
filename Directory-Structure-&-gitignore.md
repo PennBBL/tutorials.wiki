@@ -152,4 +152,4 @@ See [this tutorial](https://www.atlassian.com/git/tutorials/setting-up-a-reposit
 
 This tutorial covered recommended directory structure in BBL, including why it's important to have a uniform directory structure across projects and why we use notebooks. We also covered a little bit of git and how to organize your directories with git, including how to use the `.gitignore` file to hide sensitive data from public repositories.
 
-Here is a .gitignore template with common filetypes we want to ignore in BBL: [template](./code/.gitignore)
+Here is a .gitignore template with common filetypes we want to ignore in BBL: [template](../code/.gitignore)
