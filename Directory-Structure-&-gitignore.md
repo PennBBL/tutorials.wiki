@@ -19,7 +19,7 @@ myproject/			        # the project directory; the home of your project
 |
 +-- Notebook_n.ipynb		        # your analysis notebooks (.ipynb, .rmd) live in the project directory
 |
-+--	scripts			        # any scripts you write to automate large processes go in the scripts directory
++--scripts			        # any scripts you write to automate large processes go in the scripts directory
 |	|
 |	+-- script1.sh
 |	|
