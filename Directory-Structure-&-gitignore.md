@@ -26,7 +26,7 @@ myproject/			        # the project directory; the home of your project
 |	+-- script2.py
 |
 +-- data		                # any data sources you work with for the project, such as .csv
-|	|		 	        # files, .dicom files, etc. that you read into your project notebook(s)
+|	|		 	        # symlinked files, .dicom files, etc. that you read into your project notebook(s)
 |	+-- participants.csv	        # go into the data directory
 |
 +-- results			        # the results directory contains any useful results outputs
@@ -128,7 +128,7 @@ There are lots of templates available for ignoring particular files/directories 
 
 To create a `.gitignore` file in your repository, just type into any editor or use the terminal/command line; simply name it `.gitignore`.
 ```
-echo ".data/" >> .gitignore #to create a .gitignore that ignores the data directory
+echo "data/" >> .gitignore #to create a .gitignore that ignores the data directory
 ```
 
 ## What About the Git Repository?
