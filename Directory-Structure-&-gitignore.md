@@ -6,11 +6,18 @@
 
 ***
 
-BBL lab members and affiliates work on a number of varied projects and can come from a range of backgrounds. It can be difficult to communicate, collaborate, and share our knowledge if we don't speak a common language; hence, it would be helpful to implement a few systems of uniformity that help us interact. In this tutorial, we demonstrate the typical directory structure of a new project including the recommendations for using git (or your preferred version control system).
+BBL lab members and affiliates work on a number of varied projects and can come from a range of backgrounds. It can be difficult to communicate, collaborate, and share our knowledge if we don't speak a common language; hence, it would be helpful to implement a few systems of uniformity that help us interact. In this tutorial, we demonstrate the typical directory structure of a new project including the recommendations for using git and Github in the lab.
+
+# Table of Contents
+
+1. [The Directory Structure](#part-1-the-directory-structure)
+2. [Git & `.gitignore`](#part-2-git-github--gitignore)
+3. [Project Setup Walkthrough](#part-3-project-setup-walkthrough)
+4. [Conclusion & Template Link](#conclusion)
 
 # Part 1: The Directory Structure
 
-**NB: Before you set this up, remember that we do not disclose PHI on Github or any other public forum. It's important to use a .gitignore file to make sure that we don't accidentally disclose PHI. Read this entire document first before you push anything to a Github repository.**
+**NB: Before you set this up, remember that we do not disclose PHI on Github or any other public forum. You must use a .gitignore file to make sure that we don't accidentally disclose PHI. Read this entire document first before you push anything to a Github repository.**
 
 It's important to have a template for directory structure; this makes it easy to navigate foreign projects, transfer projects over to others, or simply for your own organizational benefit. Here's the recommended directory structure for BBL projects:
 
@@ -31,7 +38,7 @@ myproject/			        # the project directory; the home of your project
 |
 +-- results			        # the results directory contains any useful results outputs
 	|			        # from your notebooks or scripts, such as long .csv's, plots,
-	+-- scan_results.csv	        # or images that are too verbose for a notebok; ideally, you might
+	+-- scan_results.csv	        # or images that are too verbose for a notebook; ideally, you might
 	|				# create a new notebook where you comment on and analyze your results
 	+-- scan_plot.png
 ```
@@ -83,14 +90,14 @@ myproject/
 
 If you're sure that the old versions of a notebook are obsolete, it is fine to delete them so that your project directory doesn't become bloated. It only helps to keep multiple notebooks so that:
 
--1 Your train of thought is consistent and compartmentalized
--2 Your analyses don't become too long
+1. Your train of thought is consistent and compartmentalized
+2. Your analyses don't become too long
 
-There are many benefits to using notebooks in [Python](https://unidata.github.io/online-python-training/introduction.html) or [R](https://www.r-bloggers.com/why-i-love-r-notebooks-2/) as opposed to a smattering of short scripts and notes files. They're highly recommended.
+There are many benefits to using notebooks in [Python](https://unidata.github.io/online-python-training/introduction.html) or [R](https://www.r-bloggers.com/why-i-love-r-notebooks-2/) as opposed to a smattering of short scripts and notes. They're highly recommended.
 
 # Part 2: Git, Github, & .gitignore
 
-We want to document our work online, as there are many benefits to this to the lab; we also want to maintain version control that we can go back to different versions of a project. However, we do not want to violate HIPPA and/or disclose PHI. Therefore, when using git, it's important to use a `.gitignore` file in order to make sure that git never puts PHI onto Github. Generally speaking, PHI will likely be in the `data` and `results` directories. We'll talk about it first before we get into git, since it's very important not to skip this step.
+Git is a version control system used to track file changes and allow collaboration. Github is a publicly accessible repository where you can store and share your git repository so that others may see it, clone it, and work on it alongside you or on their own. We want to document our work online, as there are many benefits of this to the lab; we also want to maintain version control that we can go back to different versions of a project. However, we do not want to violate HIPPA and/or disclose PHI. Therefore, when using Github, it's important to use a `.gitignore` file in order to make sure that git never puts PHI onto Github. Generally speaking, PHI will likely be in the `data` and `results` directories. We'll talk about it first before we get into git, since it's very important not to skip this step.
 
 ## How Does .gitignore Work?
 
@@ -131,25 +138,99 @@ To create a `.gitignore` file in your repository, just type into any editor or u
 echo "data/" >> .gitignore #to create a .gitignore that ignores the data directory
 ```
 
-## What About the Git Repository?
+# Part 3: Project Setup Walkthrough
 
-Now that we've covered how to structure your project directory and how to ignore sensitive data, we have to talk about git itself. Git is a version control system used to track file changes and allow collaboration. Github is a publicly accessible repository where you can store and share your git repository so that others may see it, clone it, and work on it alongside you or on their own. 
+Now that you know your project directory structure, what you want to publish to Github, and what you must ignore from publishing, we can start a project. Follow these steps as they are the most straightforward and will have the least amount of overhead when it comes to configuration the bits and pieces.
 
-It's recommended to initialize your repository in your projects folder, like so:
+**0. Create SSH Key**
+
+In CHEAD, create an ssh key that will allow Github to communicate with your git directory. *This step is only necessary once*, and once it's done, your key persists until you remove it. See [here](https://jumpcloud.com/blog/what-are-ssh-keys/) for more on ssh keys.
+
+First, log into CHEAD:
 
 ```
-myproject/				# the project directory; initialize git here so as to capture 
-|					# everything that happens with your project in version control,
-+-- Notebook_n.ipynb			# but also create .gitignore here, hiding 'data' and 'results'
-+-- scripts/				
+ssh -Y YOUR-USERNAME@chead
+```
+
+Then, input this command:
+
+```
+ssh-keygen
+```
+
+The above command will initiate the process of generating a private, secure key that will allow crosstalk with Github. Press `enter` when asked where to place the file (i.e. leave it in the default location), and using a passphrase is optional. You'll notice after this that a hidden directory in your home folder is created `~/.ssh`, and in it, are two files `~/.ssh/id_rsa` and `~/.ssh/id_rsa.pub`. Open the second file for viewing:
+
+```
+cat `~/.ssh/id_rsa.pub`
+```
+
+Copy everything in this file to your clipboard. Now, go back to Github, and in the top-right, click on your profile button, and in the drop-down, click **Settings**.
+
+In the settings page, select **SSH and GPG Keys** on the left, and click the green button **New SSH Key**. In the **Key** box, paste the SSH data you just copied from CHEAD, and give your SSH key a relevant title like "CHEAD-Key1". Click **Add SSH Key** to finish this step.
+
+
+**1. Create the Empty Github Repository**
+
+You'll start by creating an empty repo on Github. In the [PennBBL organization Github](https://github.com/PennBBL), click the green button **New** (if you don't see it, ask to be added to the organization with the right permissions from a supervisor). Name and describe the repository whatever you'd like, so long as it is descriptive. Keep the repository as public, and tick the box for "Initialize this repository with a README". No .gitignore or license is necessary yet. Click **Create Repository**. There should be a new repository with an empty README file.
+
+**2. Clone the Github Repository to Your CHEAD**
+
+In Github, click the green **Clone or Download** button, and in the dropdown, click *Use SSH*; copy the string `git@github.com:PennBBL/<<MYPROJECT>>.git` to your clipboard.
+
+Go to the directory in CHEAD where you'd like your project to live. In this directory, type `git clone git@github.com:PennBBL/MYPROJECT.git`. There should be a new subdirectory called MYPROJECT (whatever your project is called on Github) now that you can work in, with an empty README file.
+
+**3. The All-Important `.gitignore`**
+
+Now, it's recommended to take the necessary steps to mask PHI from publication and setup your `.gitignore` file *BEFORE* you add anything important. We recommend first starting out with a test. Set your directory up as below, and create two test files; one that would live in a PHI directory, and one that wouldn't.
+
+```
+MYPROJECT
+|
++-- scripts/
 +-- data/
 +-- results/
 ```
 
-See [this tutorial](https://www.atlassian.com/git/tutorials/setting-up-a-repository) on how to initialize a git repository, and see [here](https://www.atlassian.com/git/tutorials/what-is-git) to learn more about what git is.
+You may want to move patient files to `data/`, which means it will contain potential PHI. Test this first by adding one file to the `data` directory, one file to the `scripts` directory, and then adding the `data` directory to your `.gitignore`, either using an editor, or appending to a file:
+
+```
+echo "THIS IS NOT PHI AND CAN BE PUBLISHED" >> scripts/TEST.txt
+echo "THIS IS PHI" >> data/TEST.txt
+echo "data/" >> .gitignore
+```
+
+**4. Test Git**
+
+Now, test if your setup works. Type the following command:
+
+```
+git status
+```
+
+This command asks the version control to report on what changes it has seen. If you've done this correctly, git will report back that there has been a `.gitignore` added, and `scripts` and `results` directories added. **Note that the `data` directory is not being tracked.**
+
+Use the `add` command to ensure git adds this new content to its list of files to track.
+
+```
+git add . #use a period to add everything, regex to glob multiple files, or add files by name
+```
+
+Next, commit these changes to the git repository, like creating a save point that you could come back to if need be.
+
+```
+git commit -m "this is my test commit"
+```
+
+Finally, if you're happy with your work, you can push these changes to Github to publish them for others to see and access.
+
+```
+git push origin master
+```
+
+Check your now updated project on Github! From here, you can go back to CHEAD and do whatever work you need, hiding PHI with a .gitignore, writing scripts and analysis notebooks, and publishing your work to Github using `add`, `commit`, and `push`.
 
 # Conclusion
 
-This tutorial covered recommended directory structure in BBL, including why it's important to have a uniform directory structure across projects and why we use notebooks. We also covered a little bit of git and how to organize your directories with git, including how to use the `.gitignore` file to hide sensitive data from public repositories.
+This tutorial covered recommended directory structure in BBL, including why it's important to have a uniform directory structure across projects and why we use notebooks. We also covered a little bit of git and how to organize your directories with git, including how to use the `.gitignore` file to hide sensitive data from public repositories. Lastly, we practiced the best method of setting up a git repository for your projects on CHEAD, as well as how to publish your work on Github. See [here](https://www.atlassian.com/git/tutorials/what-is-git) to learn more about what git is.
 
 Here is a .gitignore template with common filetypes we want to ignore in BBL: [template](https://github.com/PennBBL/tutorials/blob/master/code/.gitignore)
