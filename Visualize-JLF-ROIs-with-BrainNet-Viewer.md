@@ -31,7 +31,7 @@ Run the function `AssignTValueToAtlas` using the script [`Run_AssignTValueToAtla
 ```
    Run_AssignTValueToAtlas  
 ```  
-This will output an image file (e.g. `ImageWithSignificantROIs.nii`) in the folder you specified.  
+This will output an image file (e.g. `JLFvol_signifROIs_mood.nii`) in the folder you specified.  
 
 ## Create a color palette  
 Use the function [`SetColormap.m`]() to create a custom color palette. Check that the paths are correctly specified before running  [`Run_SetColormap.m`]()  
@@ -58,7 +58,7 @@ NOTE: this colormap is specific to your results. If you run a new analysis, you 
 2. The BrainNet Viewer GUI will open.  
    a. File -> Load File  
    b. Surface: Select `/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv`  
-   c. Mapping: Select `ImageWithSignificantROIs.nii` from the directory where you saved it  
+   c. Mapping: Select `JLFvol_signifROIs_mood.nii` from the directory where you saved it  
    d. Ok  
 
 3. The BrainNet Option box will open.  
