@@ -47,10 +47,10 @@ NOTE: this colormap is specific to your results. If you run a new analysis, you 
 ## Visualize in BrainNet Viewer  
 1. To open BrainNet Viewer on the server:  
 ```
-   cd /data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031
+   matlab -nodesktop
 ```  
 ```
-   matlab -nodesktop
+   addpath(genpath('/data/joy/BBL/tutorials/code/BrainNetViewer/BrainNetViewer_20171031'))
 ```  
 ```
    BrainNet
