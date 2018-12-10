@@ -3,7 +3,7 @@
 **Replicator**: Zaixu Cui  
 **Goal**: To generate brain images using BrainNet Viewer (a software application used to view structures in 3D).
 
-NOTE: All code and data can be found here: /data/joy/BBL/tutorials/code/BrainNetViewer/JLF_BrainNet  
+NOTE: All code and data can be found here: `/data/joy/BBL/tutorials/code/BrainNetViewer/JLF_BrainNet`  
 
 ## Create a file with a list of the significant t-values and atlas index numbers  
 
