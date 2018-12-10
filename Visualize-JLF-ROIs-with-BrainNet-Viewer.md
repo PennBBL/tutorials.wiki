@@ -7,7 +7,7 @@ NOTE: All code and data can be found here: /data/joy/BBL/tutorials/code/BrainNet
 
 ## Create a file with a list of the significant t-values and atlas index numbers  
 
-Use the script [`GamAnalyses.R`]() to:  
+Use the script [`GamAnalyses.R`](https://github.com/PennBBL/tutorials/blob/master/code/JLF_BrainNet_scripts/GamAnalyses.R) to:  
    a. Load the subject data and JLF atlas labels  
    b. Run GAM models with the JLF ROIs  
    c. Pull the FDR-corrected significant ROI names and t-values into a data frame  
@@ -15,7 +15,7 @@ Use the script [`GamAnalyses.R`]() to:
    e. Save just the t-values and index numbers as a .csv file  
 
 ## Create an image with t-values assigned to each significant region
-Use the function [`AssignTValueToAtlas.m`]() to assign the significant t-values to the JLF atlas [`mniJLF_LabelsWithWM.nii`]() for input into BrainNet Viewer.   
+Use the function [`AssignTValueToAtlas.m`](https://github.com/PennBBL/tutorials/blob/master/code/JLF_BrainNet_scripts/AssignTValueToAtlas.m) to assign the significant t-values to the JLF atlas for input into BrainNet Viewer.   
 
 First, make sure your atlas is in .nii format (not .nii.gz).  
 ```
@@ -24,7 +24,7 @@ First, make sure your atlas is in .nii format (not .nii.gz).
 ```
    fslchfiletype NIFTI *.nii.gz  
 ```  
-Run the function `AssignTValueToAtlas` using the script [`Run_AssignTValueToAtlas.m`]() but check that the paths are correctly specified before running  
+Run the function `AssignTValueToAtlas` using the script [`Run_AssignTValueToAtlas.m`](https://github.com/PennBBL/tutorials/blob/master/code/JLF_BrainNet_scripts/Run_AssignTValueToAtlas.m) but check that the paths are correctly specified before running  
 ```
    matlab -nodesktop
 ```  
@@ -34,7 +34,7 @@ Run the function `AssignTValueToAtlas` using the script [`Run_AssignTValueToAtla
 This will output an image file (e.g. `JLFvol_signifROIs_mood.nii`) in the folder you specified.  
 
 ## Create a color palette  
-Use the function [`SetColormap.m`]() to create a custom color palette. Check that the paths are correctly specified before running  [`Run_SetColormap.m`]()  
+Use the function [`SetColormap.m`](https://github.com/PennBBL/tutorials/blob/master/code/JLF_BrainNet_scripts/SetColormap.m) to create a custom color palette. Check that the paths are correctly specified before running  [`Run_SetColormap.m`](https://github.com/PennBBL/tutorials/blob/master/code/JLF_BrainNet_scripts/Run_SetColormap.m)  
 ```
    matlab -nodesktop
 ```  
