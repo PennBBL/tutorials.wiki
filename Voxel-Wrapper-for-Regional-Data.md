@@ -29,7 +29,7 @@ Script: `/data/joy/BBL/projects/jirsaraieStructuralIrrit/scripts/jirsaraieStruct
 
 The variables in this RDS file will comprise of the predictors, including demographics, psychometrics, diagnosis, and quality assurance. To make an RDS file use the following script, which will essentially merge the data into one spreadsheet and define the nominal variables as factors.
 
-Script: `/data/joy/BBL/tutorials/code/tutorials/roiWrapper/generateRDS_ROIWrapper.R`
+Script: `/data/joy/BBL/tutorials/code/roiWrapper/generateRDS_ROIWrapper.R`
 
 ## Example Call
 
