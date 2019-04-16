@@ -126,6 +126,7 @@ This script will:
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/edge_gams.R)
 
 Syntax: `Rscript edge_gams.R`
+
 This script will:
 * Load in QA data for inclusion as a covariate in models
 * Utilize the concatenated matrix of all possible structural connections in all subjects to run construct a generalized additive model around each one
