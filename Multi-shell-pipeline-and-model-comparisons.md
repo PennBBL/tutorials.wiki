@@ -9,7 +9,9 @@ Path to example input data (BBL INTERNAL ONLY): /data/joy/BBL/tutorials/exampleD
 [Code Repository](https://github.com/PennBBL/multishell_diffusion)
 
 ## **1. Preprocessing (Raw --> Distortion corrected image)**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PreProc/wrap_MultiShell_PreProc.sh)
+
 Syntax: `wrap_MultiShell_PreProc.sh`
 
 This script will:
@@ -26,7 +28,9 @@ This script will:
 Output: topup, motion, and eddy corrected data with t1 mask. Also includes coregistrations (transforms via .mat files and needed coregistered images) for each subject. NODDI scalars (and their coregs) are also included in preproc - should output to an AMICO/NODDI folder within subject directory.
 
 ## **2. MAPL Fitting**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/wrap_MultiShell_mapl.sh)
+
 Syntax: `wrap_MultiShell_mapl.sh`
 
 This script will:
@@ -37,7 +41,9 @@ This script will:
 Output: RTAP,RTPP, and RTOP for subjects. Also can output basis function fits.
 
 ## **3. Tractography**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/wrap_determTract.sh)
+
 Syntax: `wrap_determTract.sh`
 
 This script will:
@@ -56,7 +62,9 @@ Output: Camino FA map, scalar weighted connectivity matrices.
 _Here we have to extract the mean white matter value of each scalar. This is done in standard space using a standardized white matter mask for a basis of equivalence between subjects. First you have to_:
 
 **4a) transform all subject scalar maps to the PNC template using ANTs.**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/wrap_MultiShell_std_space.sh)
+
 Syntax: `wrap_MultiShell_std_space.sh`
 
 This script will:
@@ -66,7 +74,9 @@ This script will:
 Output: RTOP and FA in Standard PNC space in each subjects `/norm/` folder. ICVF Should already be there from the preproc steps.
 
 **4b) mean values of all scalars from white matter mask in standard/PNC space**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/wm_mask_stats.sh)
+
 Syntax: `wm_mask_stats.sh`
 
 This script will:
@@ -78,7 +88,9 @@ Output: .txt files with mean scalar values of subjects' white matter
 **4c) Voxelwise analyses**
 
 _This step utilizes the voxel package in R (https://cran.r-project.org/web/packages/voxel/voxel.pdf). Example listed is for FA._
+
 [Script](https://github.com/PennBBL/groupAnalysis/blob/master/version2/gam_voxelwise.R)
+
 Syntax: `/data/joy/BBL/applications/R-3.5.1/bin/Rscript /data/jux/BBL/applications-from-joy/groupAnalysis/gam_voxelwise.R -c /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/Voxelwise/rdsFiles/fa_voxelwise.rds -o /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/Voxelwise/voxelwise_fa -p "path.val" -m /data/joy/BBL/tutorials/exampleData/AMICO_NODDI/templates/pnc_wm_prior_bin2mm.nii.gz -i include -u 'bblid' -f '~s(age,k=4)+meanRELrms.x' -n 1 -s 0 -r true -a "fdr" -k 1`
 
 This script will:
@@ -94,19 +106,25 @@ Output: Voxelwise maps of GAM evaluations of input terms. Map used for manuscrip
 _Here we use scalar weighted tractography edges to run analyses. This involves taking the squareform of each matrix (vectorizing), stacking them into one 2-D matrix, making a generalized additive model on each possible edge, and FDR-correcting them_
 
 **5a) Squareforming and stacking**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/squareform_new.m)
+
 Syntax: `matlab -nodisplay -r 'run squareform_new.m' -r 'exit'`
 
 This script will:
 * Vectorize and saves connectivity values to subject directories (in Matlab)
 
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/SQcombine.sh)
+
 Syntax: `SQcombine.sh`
+
 This script will:
 * Combine values from squareform_new.m and print them out concatenated in the user's home directory
 
 **5b) GAM/p-val correction**
+
 [Script](https://github.com/PennBBL/multishell_diffusion/blob/master/PostProc/edge_gams.R)
+
 Syntax: `Rscript edge_gams.R`
 This script will:
 * Load in QA data for inclusion as a covariate in models
