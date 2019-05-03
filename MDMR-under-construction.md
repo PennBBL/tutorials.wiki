@@ -11,8 +11,9 @@
 
 # Run Script
 1. Call: /cbica/projects/GURLAB/tutorial/mdmr/cwas_mdmr_network.R -m [YOUR MODELFILE] -r [YOUR FORMULA] -s [ YOUR SUBJECT LIST] -p [NUMBER of PERMUTATIONS] -f [FACTOR2PERM] -o [FULL PATH TO OUTPUT DIRECTORY]
+
 2.  Summary of arguments:
-  - [YOUR MODELFILE] - full path to your **modelfile**
+  - [YOUR MODELFILE] - full path to your **modelfile***
   - [YOUR SUBJECTLIST] - full path to your **subjectlist***
   - [YOUR FORMULA] - this is the analysis you'd like to run (example "~group+age+sex")
   - [YOUR FACTOR2PERM] - which factor in your model you'd like to permute on (example: group)
