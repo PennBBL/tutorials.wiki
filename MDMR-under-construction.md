@@ -10,7 +10,7 @@
   - Contains paths to each individual's time series in the _SAME ORDER_ as the modelfile
 
 # Modify Script
-1. Copy <file> into your local directory
+1. Copy </cbica/projects/GURLAB/projects/pncitc/scripts/network/cwas_mdmr_network.R> into your local directory
 2. Change the following variables in the file
   - [YOUR MODELFILE] - full path to your **modelfile**
   - [YOUR SUBJECTLIST] - full path to your **subjectlist***
@@ -23,4 +23,5 @@
 # Run
 1. Within R, run script
 2. Results (p values or z values) will be in output csv
+
 
