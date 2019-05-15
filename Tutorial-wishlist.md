@@ -10,13 +10,12 @@
 
 @zaixu: ridge regression
 
-@azeez: MDMR/CWAS
-
 @cieslak: getting data from xnat and into bids
 
 @cieslak: best practices for notebooks
 
 @erica: matching samples with MATCHIT - DONE (just waiting for replication/replicator)
+MDMR/CWAS - DONE (awaiting replication)
 
 @antoinak: hydra
 
