@@ -1,6 +1,6 @@
 Author: Adam Pines | Date: 4/12/19 | Replicator: Matthew Cieslak
 
-Goal: To replicate comparative developmental and head-motion analyses of FA, ICVF, and RTOP in **five** subjects
+Goal: To replicate comparative developmental and head-motion analyses of DTI, NODDI, and MAPL in **five** subjects
 
 Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000 in this instance). Pre-calculated transformation matrices are also utilized, as well as study templates.
 
@@ -22,8 +22,8 @@ This script will:
 * Run FSL's _topup_ to calculate distortion estimations for phase encoding direction induced distortions
 * Feed this correction is fed into FSL 5.0.11's _eddy_, the GPU version of this program can be accessed with a `1` flag (will require editing the wrapper to submit this flag)
 * Register subject's T1s to diffusion sequence space using flirt Boundary based registration and ANTs, and use this T1 for masking purposes
+* Estimate a DTI fit on the single-shelled scheme (b = 800) and multi shell (all shells) via mrtrix (https://mrtrix.readthedocs.io/en/latest/index.html)
 * Estimate the NODDI model via AMICO (https://github.com/daducci/AMICO)
-* Transform NODDI outputs to template space
 
 Output: topup, motion, and eddy corrected data with t1 mask. Also includes coregistrations (transforms via .mat files and needed coregistered images) for each subject. NODDI scalars (and their coregs) are also included in preproc - should output to an AMICO/NODDI folder within subject directory.
 
@@ -71,7 +71,7 @@ This script will:
 
 * Use previously calculated transforms to bring scalar maps to template space
 
-Output: RTOP and FA in Standard PNC space in each subjects `/norm/` folder. ICVF Should already be there from the preproc steps.
+Output: MAPL, NODDI, and DTI metrics in Standard PNC space in each subjects `/norm/` folder. 
 
 **4b) mean values of all scalars from white matter mask in standard/PNC space**
 
