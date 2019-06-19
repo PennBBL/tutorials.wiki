@@ -1,6 +1,6 @@
 Author: Adam Pines | Date: 4/12/19 | Replicator: Matthew Cieslak
 
-Goal: To replicate comparative developmental and head-motion analyses of DTI, NODDI, and MAPL in **five** subjects
+Goal: To replicate comparative developmental and head-motion analyses of DTI, NODDI, and MAPL in five subjects
 
 Input data: Initial Data consists of subjects' T1's, topup reference scan, and multi-shell DWI's (b=0, 300, 800, and 2000 in this instance). Pre-calculated transformation matrices are also utilized, as well as study templates.
 
