@@ -51,10 +51,9 @@ This script will:
 * Fit a diffusion tensor model in Camino (http://camino.cs.ucl.ac.uk/) using the wdt weighted tensor option(Jones & Basser, 2004)
 * Utilize various T1 features to guide tractography (CSF as exclusion mask, white matter as inclusion mask)
 * Run deterministic tractography on processed diffusion images
-* Generate a fractional anisotropy (FA) map from Camino
-* Generate weighted connectivity matrices for ICVF, FA, and RTOP
+* Generate weighted connectivity matrices for diffusion metrics of interest
 
-Output: Camino FA map, scalar weighted connectivity matrices.
+Output: Scalar weighted connectivity matrices.
 
 
 ## **4. Standard Space Developmental Effects (Mean White matter, voxelwise)**
@@ -97,7 +96,7 @@ This script will:
 * Calculate a generalized additive model at each voxel in standard space using the specified covariates.
 * Output calculations (spatial P, P adjusted for multiple comparisons, T, and Z statistics)
 
-To run on ICVF and RTOP, replace fa_voxelwise.rds with icvf_voxelwise.rds and rtop_voxelwise.rds. Additionally, replace the output directory (`Voxelwise/voxelwise_fa` -> `Voxelwise/voxelwise_icvf`), etc.
+For example, to run on ICVF and RTOP, replace fa_voxelwise.rds with icvf_voxelwise.rds and rtop_voxelwise.rds. Additionally, replace the output directory (`Voxelwise/voxelwise_fa` -> `Voxelwise/voxelwise_icvf`), etc.
 
 Output: Voxelwise maps of GAM evaluations of input terms. Map used for manuscript was gamPadjusted_fdr_sage.nii.gz. 
 
